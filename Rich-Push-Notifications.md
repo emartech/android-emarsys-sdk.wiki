@@ -20,7 +20,7 @@ The payload has the following format:
 {
 	"title":"Game Request",
 	"body":"Bob wants to play poker",
-	"image_url":"https://www.xxx.jpg" //if we want an image
+	"image_url":"https://www.xxx.jpg" //if_we_want_an_image
 }
 ```
 
@@ -38,13 +38,13 @@ The service has some limitations in its usage.
         <td>Image</td>
     </tr>
     <tr>
-        <td white-space: nowrap>Notification panel collapsed</td>
-        <td>Title is one line and it is truncated if too long. Body is one line and it is truncated if too long. Title length varies between 20 and 55 characters, based on screen density. Title and body length varies between 20 and 55 characters, based on screen density.</td>
+        <td>Notification panel collapsed</td>
+        <td>Title is one line and it is truncated if too long.  <br/>Body is one line and it is truncated if too long.  <br/>Title length varies between 20 and 55 characters, based on screen density.  <br/>Title and body length varies between 20 and 55 characters, based on screen density.</td>
         <td>The small image preview is shown center-cropped. <br/> Title is one line and it is truncated if too long. <br/>Body is one line and it is truncated if too long. <br/>Title length varies between 20 and 55 characters, based on screen density. <br/>Title and body length varies between 20 and 55 characters, based on screen density.</td>
     </tr>
     <tr>
-        <td white-space: nowrap>Notification panel expanded</td>
-        <td>Title length varies between 20 and 55 characters, based on screen density. Body length varies between 200 and 700 characters, based on screen density.</td>
+        <td>Notification panel expanded</td>
+        <td>Title length varies between 20 and 55 characters, based on screen density. <br/> Body length varies between 200 and 700 characters, based on screen density.</td>
         <td>The image is shown in larger. The preview image disappears. <br/> Title is one line and it is truncated if too long. <br/>Body is one line and it is truncated if too long. <br/>Title length varies between 20 and 55 characters, based on screen density. <br/>Title and body length varies between 20 and 55 characters, based on screen density.</td>
     </tr>
     <tr>
