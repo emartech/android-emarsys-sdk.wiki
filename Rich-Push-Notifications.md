@@ -24,6 +24,10 @@ The payload has the following format:
 }
 ```
 
+> __`Note`__
+>  
+>  The image url must be https.
+
 ### Restrictions and limitations
 
 The service has some limitations in its usage.
