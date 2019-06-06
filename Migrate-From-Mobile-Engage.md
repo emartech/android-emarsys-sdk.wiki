@@ -92,7 +92,7 @@ android {
 
 ## Default Channels
 
-On android, the android notification channels must be set up, there is no longer the functionality of a default android channel: the app developer is expected to setup the appropriate channels instead, and match what the marketers use to send push notifications. This means that `.enableDefaultChannel()` should be removed when building the configuration. If you were explicitly disabling the default channel the `.disableDefaultChannel()` call when building the config can also be removed.
+On android, the android notification channels must be set up, there is no longer the functionality of a default android channel: the app developer is expected to setup the appropriate channels instead, and match what the marketers use to send push notifications. This means that `enableDefaultChannel` should be removed when building the configuration. If you were explicitly disabling the default channel the `disableDefaultChannel` call when building the config can also be removed.
 
 ## Methods
 
@@ -102,7 +102,7 @@ A call of `MobileEngage.appLogin` without parameters is no longer necessary. You
 
 ### appLogin(contactFieldId, contactFieldvalue)
 
-The workflow for linking a device to a contact was changed slightly. Instead of passing both the *contactFieldId* and the *contactFieldValue* when the user logs in, you now only need to send the *contactFieldValue*. The *contactFieldId* is set once during the configuration of the EmarsysSDK.
+The workflow for linking a device to a contact was changed slightly. Instead of passing both the `contactFieldId` and the `contactFieldValue` when the user logs in, you now only need to send the *contactFieldValue*. The *contactFieldId* is set once during the configuration of the EmarsysSDK.
 ###### Java
 ```java
 MobileEngage.appLogin(contactFieldId, contactFieldvalue)
