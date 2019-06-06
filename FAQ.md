@@ -1,6 +1,3 @@
-
-# FAQ
-
 #### The Firebase dependencies are outdated in the Emarsys SDK.  When will you release a new version with up-to-date dependencies?
 
 We are trying our best to keep our dependencies up-to-date by periodically releasing new SDK versions with updated dependency versions.
