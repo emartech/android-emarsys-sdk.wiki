@@ -41,14 +41,12 @@ Please follow the guide here if you want to use full potential of Android Oreoâ€
 * Assign a Channel ID and Channel Name to your channels.
 * In your Emarsys account, go to __Campaigns > Mobile Engage > Apps__ and select the application you want to edit.
  
- ---
- Insert screenshot here
- ---
+![Select the application you want to edit](images/oreo_channels_applications.png)
  
 * On __General Settings__, under __Platforms__, click the edit icon to edit the Android Platform.
- ---
- Insert screenshot here
- ---
+
+![Click edit icon](images/oreo_channels_platforms.png)
+
  
 #### Channel ID and Channel Name
 Set up the channel ID and channel name of your application.
@@ -66,12 +64,10 @@ If you are using the Mobile Engage SDK default channel, the channel ID will be a
 If channels are not set, the app will not crash, but your __push message will not be delivered__ and you will find an error in your application logs similar to this one:
 
 `No Channel found for pkg=com.emarsys.sample, channelId=null...`
- ---
- Insert screenshot here
- ---
+
+![Select a channel](images/oreo_channels_channel_settings.png)
+
 ### Sending out a push message through Notification Channels
 Once your channels are set up, you can select them in the push message interface on __Content Creation__ tab under Android while creating your push message, selectable by __Channel name:__
 
- ---
- Insert screenshot here
- ---
+![Send push to correct channel](images/oreo_channels_select_channel.png)

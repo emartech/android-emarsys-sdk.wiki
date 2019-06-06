@@ -18,9 +18,9 @@ If customers do not want the application name as title, they can provide a title
 The payload has the following format:
 ```json
 {
-	"title":"Game Request",
-	"body":"Bob wants to play poker",
-	"image_url":"https://www.xxx.jpg" //if_we_want_an_image
+    "title":"Game Request",
+    "body":"Bob wants to play poker",
+    "image_url":"https://www.xxx.jpg" //if_we_want_an_image
 }
 ```
 
