@@ -1,6 +1,3 @@
-# Rich Notifications
-
-
 ### What are rich notifications?
 Rich notifications enable you to send images within push messages. It is also possible to have a Title and a Body element of your message.
 
