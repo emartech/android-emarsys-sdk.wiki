@@ -1,6 +1,6 @@
 ### 1. First steps
 #### 1.1 Initialization
-To configure the SDK, we should do the following in the `onCreate` method in the application class:
+To configure the SDK, we should do the following in the `onCreate` method in the **application class**:
 
 ###### Java
 ```java
