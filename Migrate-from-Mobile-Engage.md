@@ -1,17 +1,17 @@
 #### Contents
-- [Why Emarsys SDK over Mobile Engage SDK?](##why-emarsys-sdk-over-mobile-engage-sdk)
+- [Why Emarsys SDK over Mobile Engage SDK?](#why-emarsys-sdk-over-mobile-engage-sdk)
 - [Migrate from Mobile Engage SDK](#migrate-from-mobile-engage-sdk)
     - [Project Configuration](#project-configuration)
-    - [Default Channels](##default-channels)
+    - [Default Channels](#default-channels)
     - [Methods](#methods)
         - [enableExperimentalFeatures](#enableexperimentalfeatures)
-        - [Credentials](#credentials)
+        - [credentials](#credentials)
         - [appLogin()](#applogin)
-        - [appLogin(contactFieldId, contactFieldvalue)](#applogin(contactfieldid,-contactfieldvalue))
+        - [appLogin(contactFieldId, contactFieldvalue)](#applogincontactfieldid-contactfieldvalue)
         - [appLogout](#applogout)
         - [setPushToken](#setpushtoken)
-        - [setPushToken(null)](#setpushtoken(null))
-        - [trackMessageOpen(info)](#trackmessageopen(info))
+        - [setPushToken(null)](#setpushtokennull)
+        - [trackMessageOpen(info)](#trackmessageopeninfo)
         - [setStatusListener](#setstatuslistener)
     
 ## Why Emarsys SDK over Mobile Engage SDK?
