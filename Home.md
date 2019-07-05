@@ -1,6 +1,6 @@
 ### 1. First steps
 #### 1.1 Initialization
-To configure the SDK, we should do the following in the `onCreate` method in the application class:
+To configure the SDK, we should do the following in the `onCreate` method in the **application class**:
 
 ###### Java
 ```java
@@ -229,7 +229,7 @@ Emarsys.InApp.resume()
 
 #### 4.3 setEventHandler
 
-In order to get an event, triggered from the InApp message, you can register for it using the `setEventHandler` method.
+In order to react to an event, triggered from the InApp message, you can register for it using the `setEventHandler` method.
 
 ###### Java
 ```java
@@ -345,7 +345,7 @@ Emarsys.trackCustomEvent(eventName: String, attributes: Map<String,String>?, com
 
 ### 6. DeepLink
 #### 6.1 Handle DeepLink tracking
-Emasrys SDK automatically handles deep link tracking with most use cases, with only one exception: manual tracking is needed when your Activity has onNewIntent overriden. In that case, you can track the deep link using the `trackDeepLink` method like below:
+Emasrys SDK automatically tracks email link clicks that opens the application directly in most use cases, with only one exception: manual tracking is needed when your Activity has onNewIntent overriden. In that case, you can track the deep link using the `trackDeepLink` method like below:
 
 ###### Java
 ```java
