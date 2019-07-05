@@ -96,6 +96,54 @@ On android, the android notification channels must be set up, there is no longer
 
 ## Methods
 
+### setExperimentalFeatures
+
+The Emarsys SDK integrates **InApp**, **Predict** by default, there is no need for setting experimental features if you had them set.
+
+### setCredentialsWithApplicationCode
+
+###### Java
+```java
+EmarsysConfig config = new EmarsysConfig.Builder()
+  ...
+  .credentials(applicationCode, applicationPassword)
+  ...
+  .build();
+
+  Emarsys.setup(config);
+```
+↓
+```java
+EmarsysConfig config = new EmarsysConfig.Builder()
+  ...
+  .mobileEngageApplicationCode(applicationCode)
+  ...
+  .build();
+
+  Emarsys.setup(config);
+```
+###### Kotlin
+
+```kotlin
+EmarsysConfig config = EmarsysConfig.Builder()
+  ...
+  .credentials(applicationCode, applicationPassword)
+  ...
+  .build()
+
+  Emarsys.setup(config)
+```
+↓
+```kotlin
+EmarsysConfig config = EmarsysConfig.Builder()
+  ...
+  .mobileEngageApplicationCode(applicationCode)
+  ...
+  .build()
+
+  Emarsys.setup(config)
+```
+
 ### appLogin()
 
 A call of `MobileEngage.appLogin` without parameters is no longer necessary. You no longer login anonymously, instead upon registering your device, we will automatically create an anonymous contact if we never saw this device.
