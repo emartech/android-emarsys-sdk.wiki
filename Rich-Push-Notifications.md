@@ -1,3 +1,11 @@
+#### Contents
+- [What are rich notifications?](#what-are-rich-notifications)
+- [How to send Rich Notifications?](#how-to-send-rich-notifications)
+- [How to implement the rich notifications feature?](#how-to-implement-the-rich-notifications-feature)
+- [The JSON format for rich notifications](#the-json-format-for-rich-notifications)
+- [Restrictions and limitations](#restrictions-and-limitations)
+- [Images](#images)
+
 ### What are rich notifications?
 Rich notifications enable you to send images within push messages. It is also possible to have a Title and a Body element of your message.
 
