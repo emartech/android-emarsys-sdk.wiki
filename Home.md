@@ -143,6 +143,11 @@ Emarsys.Push.setPushToken(pushToken: String, completionListener: CompletionListe
 #### 2.2 clearPushToken
 If you want to remove `pushToken` for the Contact, please use `clearPushToken()` method where [CompletionListener](#12-completionlistener) parameter is optional
 
+> __`Note`__
+>  
+> To use `clearPushToken` you have to disable the automatic setPushTokenHandling, using `disableAutomaticPushTokenSending` during the setup or the SDK is going to eventually set a new push token automatically.
+> Please consider it that in this case you have to set push token manually like in the [MyMessagingService example](https://github.com/emartech/android-emarsys-sdk#22-firebase "MyMessagingService")
+
 ###### Java
 ```java
 Emarsys.Push.removePushToken(CompletionListener completionListener);
