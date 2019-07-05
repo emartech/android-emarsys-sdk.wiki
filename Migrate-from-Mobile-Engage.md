@@ -1,3 +1,19 @@
+#### Contents
+- [Why Emarsys SDK over Mobile Engage SDK?](##why-emarsys-sdk-over-mobile-engage-sdk)
+- [Migrate from Mobile Engage SDK](#migrate-from-mobile-engage-sdk)
+    - [Project Configuration](#project-configuration)
+    - [Default Channels](##default-channels)
+    - [Methods](#methods)
+        - [enableExperimentalFeatures](#enableexperimentalfeatures)
+        - [Credentials](#credentials)
+        - [appLogin()](#applogin)
+        - [appLogin(contactFieldId, contactFieldvalue)](#applogin(contactfieldid,-contactfieldvalue))
+        - [appLogout](#applogout)
+        - [setPushToken](#setpushtoken)
+        - [setPushToken(null)](#setpushtoken(null))
+        - [trackMessageOpen(info)](#trackmessageopen(info))
+        - [setStatusListener](#setstatuslistener)
+    
 ## Why Emarsys SDK over Mobile Engage SDK?
 
 We learned a lot from running Mobile Engage SDK in the past 2 years and managed to apply these learnings and feedbacks in our new SDK.
@@ -96,11 +112,11 @@ On android, the android notification channels must be set up, there is no longer
 
 ## Methods
 
-### setExperimentalFeatures
+### enableExperimentalFeatures
 
 The Emarsys SDK integrates **InApp**, **Predict** by default, there is no need for setting experimental features if you had them set.
 
-### setCredentialsWithApplicationCode
+### credentials
 
 ###### Java
 ```java

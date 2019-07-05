@@ -1,3 +1,33 @@
+#### Contents
+- [1. First steps](#1-first-steps)
+    - [1.1 Initialization](#11-initialization)
+    - [1.2 Completion Listener](#12-completionlistener)
+    - [1.3 setContact](#13-setcontact)
+    - [1.4 clearContact](#14-clearcontact)
+    - [1.5 trackCustomEvent](#15-trackcustomevent)
+- [2. Push](#2-push)
+    - [2.1 setPushToken](#21-setpushtoken)
+    - [2.2 clearPushToken](#22-clearpushtoken)
+    - [2.3 trackMessageOpen](#23-trackmessageopen)
+- [3. Inbox](#3-inbox)
+    - [3.1 fetchNotifications](#31-fetchnotifications)
+    - [3.2 resetBadgeCount](#32-resetbadgecount)
+    - [3.3 trackNotificationOpen](#33-tracknotificationopen)
+- [4. InApp](#4-inapp)
+    - [4.1 pause](#41-pause)
+    - [4.2 resume](#42-resume)
+    - [4.3 setEventHandler](#43-seteventhandler)
+- [5. Predict](#5-predict)
+    - [5.1 Initialization](#51-initialization)
+    - [5.2 trackCart](#52-trackcart)
+    - [5.3 trackPurchase](#53-trackpurchase)
+    - [5.4 trackItemView](#54-trackitemview)
+    - [5.5 trackCategoryView](#55-trackcategoryview)
+    - [5.6 trackSearchTerm](#56-tracksearchterm)
+    - [5.7 trackCustomEvent](#57-trackcustomevent)
+- [6. DeepLink](#6-deeplink)
+    - [6.1 Handle DeepLink tracking](#61-handle-deeplink-tracking)
+
 ### 1. First steps
 #### 1.1 Initialization
 To configure the SDK, we should do the following in the `onCreate` method in the **application class**:
@@ -248,7 +278,6 @@ Emarsys.InApp.setEventHandler { eventName, payload -> ...}
 ```
 
 ### 5. Predict
-> Please be informed that Predict is not available with the current version of the Emarsys SDK
 
 We won't go into the details to introduce how Predict works, and what are the capabilities, but here we aim to explain the mapping between the Predict commands and our interface.
 Please visit Predict's [documentation](https://dev.emarsys.com/v2/web-extend-command-reference "Predict documentation") for more details.
@@ -344,6 +373,11 @@ Emarsys.trackCustomEvent(eventName: String, attributes: Map<String,String>?, com
 ```
 
 ### 6. DeepLink
+
+> __`Note`__
+>  
+> For further information please check our DeepLink [page](https://github.com/emartech/android-emarsys-sdk/wiki/DeepLink "DeepLink")
+
 #### 6.1 Handle DeepLink tracking
 Emasrys SDK automatically tracks email link clicks that opens the application directly in most use cases, with only one exception: manual tracking is needed when your Activity has onNewIntent overriden. In that case, you can track the deep link using the `trackDeepLink` method like below:
 

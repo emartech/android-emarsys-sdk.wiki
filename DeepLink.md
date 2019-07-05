@@ -1,3 +1,8 @@
+#### Contents
+- [What is deep linking?](#what-is-deep-linking?)
+- [What does deep link tracking mean in Emarsys?](#what-does-deep-link-tracking-mean-in-emarsys?)
+- [What is NOT deep linking?](#what-is-not-deep-linking?)
+
 ## What is deep linking?
 In the context of mobile apps, deep linking is a term which describes the flow when a user tap a link the mobile application opens instead of the page in browser.
 #### Requirements
@@ -11,8 +16,8 @@ In the context of mobile apps, deep linking is a term which describes the flow w
    * for __iOS__, the `com.apple.developer-associated-domains` should be added as an `appLink`. The app will receive the URL as an activity. For more information, read the iOS documentation for [Support of Universal Links](https://developer.apple.com/library/content/documentation/General/Conceptual/AppSearch/UniversalLinks.html#//apple_ref/doc/uid/TP40016308-CH12-SW1 "Support Universal Links")
    * for __Android__, an intent should be added with the link domain. For more information, see the Android documentation for creating [Intent Handlers](https://developer.android.com/training/app-links/index.html#intent-handler "Intent Handlers")
 4. The well set application installed on the device already
-## What does deep link tracking means in Emarsys?
-When Emarsys provides link which trackable (usually in emails), and user clicks on it, the click is reported to Emarsys by the SDK.
+## What does deep link tracking mean in Emarsys?
+When Emarsys provides a link which is trackable (usually in emails), and the user clicks on it, the click can be reported to Emarsys by the SDK.
 
 > `Note`
 >

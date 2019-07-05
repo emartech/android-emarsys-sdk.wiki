@@ -1,3 +1,13 @@
+#### Contents
+
+- [The Firebase dependencies are outdated in the Emarsys SDK.  When will you release a new version with up-to-date dependencies?](#the-firebase-dependencies-are-outdated-in-the-emarsys-sdk--when-will-you-release-a-new-version-with-up-to-date-dependencies)
+- [The default EmarsysMessagingService that ships with the Emarsys SDK does not suite our requirements, we need extra features. How can these features be included in the service?](#the-default-emarsysmessagingservice-that-ships-with-the-emarsys-sdk-does-not-suite-our-requirements-we-need-extra-features-how-can-these-features-be-included-in-the-service)
+- [I get a 'Could not find firebase-core' error in gradle when trying to integrate the SDK.](#i-get-a-could-not-find-firebase-core-error-in-gradle-when-trying-to-integrate-the-sdk)
+- [Push messages don't arrive to the device](#push-messages-dont-arrive-to-the-device)
+- [Missing Push tokens](#missing-push-tokens)
+- [Missing messageOpen events](#missing-messageopen-events)
+
+
 #### The Firebase dependencies are outdated in the Emarsys SDK.  When will you release a new version with up-to-date dependencies?
 
 We are trying our best to keep our dependencies up-to-date by periodically releasing new SDK versions with updated dependency versions.
