@@ -114,7 +114,7 @@ On android, the android notification channels must be set up, there is no longer
 
 ### enableExperimentalFeatures
 
-The Emarsys SDK integrates **InApp**, **Predict** by default, there is no need for setting experimental features if you had them set.
+The Emarsys SDK integrates **InApp** by default, there is no need for any additional settings.
 
 ### credentials
 
