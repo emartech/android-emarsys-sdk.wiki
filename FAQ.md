@@ -40,7 +40,7 @@ This is not a Emarsys, but a Firebase issue, consult the Firebase [documentation
 
 #### Push messages don't arrive to the device
 
-Did you download `google-services.json`? If not please follow the Firebase [documentation](https://firebase.google.com/docs/cloud-messaging/android/client "FCM Documentation") to setup your app with firebase first.
+Did you download `google-services.json`? If not please follow the Firebase [documentation](https://firebase.google.com/docs/cloud-messaging/android/client "FCM Documentation") to setup your app with Firebase first.
 Make sure the connection to Firebase is not limited by company firewall rules.
 Make sure you see push tokens in your SDK Logs inside Mobile Engage UI
 

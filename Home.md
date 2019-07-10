@@ -101,7 +101,7 @@ Emarsys.setContact(contactFieldValue: String, completionListener: CompletionList
 ```
 
 #### 1.4 clearContact
-When the user sign out, we should use the `clearContact` method with the [CompletionListener](#12-completionlistener) which is optional. The method is going to automatically log in an anonymous user instead of the one leaving. 
+When the user signs out, we should use the `clearContact` method with the [CompletionListener](#12-completionlistener) which is optional. The method is going to automatically log in an anonymous user instead of the one leaving. 
 
 ###### Java
 ```java
@@ -128,7 +128,7 @@ Emarsys.trackCustomEvent(eventName: String, attributes: Map<String, String>?, co
 ### 2. Push
 
 #### 2.1 setPushToken
-Emarsys SDK automatically handles `setPushToken` for the device and it is recommended to leave this to the SDK. However if you have your custom implementation of [MessagingService](#22-firebase), please use `setPushToken()` method where [CompletionListener](#12-completionlistener) parameter is optional, to set the `pushToken`.
+Emarsys SDK automatically handles `setPushToken` for the device and it is recommended to leave this to the SDK. However if you have your custom implementation of  [MessagingService](https://github.com/emartech/android-emarsys-sdk#java), please use `setPushToken()` method where [CompletionListener](#12-completionlistener) parameter is optional, to set the `pushToken`.
 
 ###### Java
 ```java
@@ -222,7 +222,7 @@ Emarsys.Inbox.resetBadgeCount(completionListener: CompletionListener? = null)
 
 #### 3.3 trackNotificationOpen
 
-To track the notification opens in inbox, use the following `trackNotificationOpen` method Where the `notification` that's being viewed is required but the [CompletionListener](#12-completionlistener) is optional.
+To track the notification opens in inbox, use the following `trackNotificationOpen` method, where the `notification` that's being viewed is required, but the [CompletionListener](#12-completionlistener) is optional.
 
 ###### Java
 ```java

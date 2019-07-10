@@ -16,17 +16,15 @@
     
 ## Why Emarsys SDK over Mobile Engage SDK?
 
-We learned a lot from running Mobile Engage SDK in the past 2 years and managed to apply these learnings and feedbacks in our new SDK.
+We learned a lot from running Mobile Engage SDK in the past 2 years and managed to apply these learnings and feedbacks in our new SDK. We would like to make sure we understand end to end the experience of your app users and give you some insights through the data platform.
 
 ##### The workflow for linking/unlinking a contact to a device was too complex:
 
 * We removed anonymous contacts from our API. This way you can always send behaviour events, opens without having the complexity to login first with an identified contact or use hard-to-understand anonymous contact concept.
 
-##### The API was stateful and limited our scalability
+##### The API is stateless
 
 * We can scale with our new stateless APIs in the backend We now include anonymous inapp metrics support
-
-* We would like to make sure we understand end to end the experience of your app users and give you some insights through the data platform
 
 ##### Kotlin first approach
 
