@@ -92,3 +92,5 @@ Using the __Emarsys SDK__'s __rich notification__ feature the customer can send 
 Using the __Emarsys SDK__'s __in app messaging__ feature the customer can set action in the __inApp message__ which contains a name a payload and when being triggered by the user the registered __inApp event handler__ will be called by the SDK with the given name and payload parameters.
 #### `inApp` to `external url` event
 Using the __Emarsys SDK__'s __in app messaging__ feature the customer can set action in the __inApp message__ which contains an url and when being triggered by the user the url will be opened outside of the application.
+#### `custom data fields`
+On the __Mobile Engage / Push__ page there is an option to set __custom data fields__ which are traveling in the __push payload__ and which are extractable when the push arrives into the application.
