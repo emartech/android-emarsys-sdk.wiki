@@ -24,7 +24,7 @@ We learned a lot from running Mobile Engage SDK in the past 2 years and managed 
 
 ##### The API is stateless
 
-* We can scale with our new stateless APIs in the backend We now include anonymous inapp metrics support
+* We can scale with our new stateless APIs in the backend. We now include anonymous in-app metrics support.
 
 ##### Kotlin first approach
 
@@ -32,11 +32,11 @@ We learned a lot from running Mobile Engage SDK in the past 2 years and managed 
 
 #####  Repetition of arguments
 
-* We have improved the implementation workflow, so the energy is spent during the initial integration but not repeated during the life time of the app
+* We have improved the implementation workflow, so the energy is spent during the initial integration, but not repeated during the life time of the app.
 
 #####  Unification of github projects
 
-* The Predict SDK, The Emarsys core SDK, the Mobile Engage SDK and the corresponding sample app are all now in a single repository. You can now find up to date and tested usage examples easily
+* The Predict SDK, The Emarsys core SDK, the Mobile Engage SDK and the corresponding sample app are all now in a single repository. You can now find up-to-date and tested usage examples easily.
 
 # Migrate from Mobile Engage SDK
 
@@ -106,7 +106,7 @@ android {
 
 ## Default Channels
 
-On android, the android notification channels must be set up, there is no longer the functionality of a default android channel: the app developer is expected to setup the appropriate channels instead, and match what the marketers use to send push notifications. This means that `enableDefaultChannel` should be removed when building the configuration. If you were explicitly disabling the default channel the `disableDefaultChannel` call when building the config can also be removed.
+On android, the android notification channels must be set up, there is no longer the functionality of a default android channel: the app developer is expected to set up the appropriate channels instead, and match what the marketers use to send push notifications. This means that `enableDefaultChannel` should be removed when building the configuration. If you were explicitly disabling the default channel the `disableDefaultChannel` call can also be removed when building the config.
 
 ## Methods
 
@@ -164,7 +164,7 @@ A call of `MobileEngage.appLogin` without parameters is no longer necessary. You
 
 ### appLogin(contactFieldId, contactFieldvalue)
 
-The workflow for linking a device to a contact was changed slightly. Instead of passing both the `contactFieldId` and the `contactFieldValue` when the user logs in, you now only need to send the *contactFieldValue*. The *contactFieldId* is set once during the configuration of the EmarsysSDK.
+The workflow for linking a device to a contact was changed slightly. Instead of passing both the `contactFieldId` and the `contactFieldValue` when the user logs in, you now only need to send the *contactFieldValue*. The *contactFieldId* is set once during the configuration of the Emarsys SDK.
 ###### Java
 ```java
 MobileEngage.appLogin(contactFieldId, contactFieldvalue)
