@@ -10,7 +10,7 @@
 
 Coming with Android Oreo, Notification Channels provide you with the ability to group the notifications that your application sends into manageable groups. Once your notifications are in these channels, you no longer have input into their functionality — so it is up to the user to manage these channels.
 
-See the following links for more detailed intro:
+See the following links for more information:
 
 [Android Central - Notification Channels](https://developer.android.com/guide/topics/ui/notifiers/notifications#ManageChannels)
 
@@ -59,7 +59,7 @@ If you are using the Mobile Engage SDK default channel, the channel ID will be a
 
 > __`Note`__ 
 > 
-> In Emarsys SDK we removed the default channels, you have to create it for yourself!
+> In Emarsys SDK we removed the default channels, you have to create them for yourself!
 
 If channels are not set, the app will not crash, but your __push message will not be delivered__ and you will find an error in your application logs similar to this one:
 
