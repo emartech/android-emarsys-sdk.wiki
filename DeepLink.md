@@ -4,18 +4,18 @@
 - [What is NOT deep linking?](#what-is-not-deep-linking)
 
 ## What is deep linking?
-In the context of mobile apps, deep linking is a term which describes the flow when a user tap a link the mobile application opens instead of the page in browser.
+In the context of mobile apps, deep linking is a term which describes the flow when a user taps a link, the mobile application opens instead of the page in a browser.
 #### Requirements
-1. Enable HTTPS on existing link domains by adding certificates
+1. Enable HTTPS on existing link domains by adding certificates.
 
    The first task here is to enable HTTPS on your existing link domains. You should also add certificates to them.
-2. Serve JSON files on the link domain
+2. Serve JSON files on the link domain.
 
    Now, you should provide JSON configuration files to these link domains, which create the direct relationship with the apps. These files are checked at app install. For more information, check [here for iOS](https://developer.apple.com/library/content/documentation/General/Conceptual/AppSearch/UniversalLinks.html "iOS Universal Links") and [here for Android](https://developer.android.com/training/app-links/index.html "Android App Links").
-3. Enable link domains in the app
+3. Enable link domains in the app.
    * for __iOS__, the `com.apple.developer-associated-domains` should be added as an `appLink`. The app will receive the URL as an activity. For more information, read the iOS documentation for [Support of Universal Links](https://developer.apple.com/library/content/documentation/General/Conceptual/AppSearch/UniversalLinks.html#//apple_ref/doc/uid/TP40016308-CH12-SW1 "Support Universal Links")
    * for __Android__, an intent should be added with the link domain. For more information, see the Android documentation for creating [Intent Handlers](https://developer.android.com/training/app-links/index.html#intent-handler "Intent Handlers")
-4. The well set application installed on the device already
+4. The well set application already installed on the device.
 ## What does deep link tracking mean in Emarsys?
 When Emarsys provides a link which is trackable (usually in emails), and the user clicks on it, the click can be reported to Emarsys by the SDK.
 
@@ -24,8 +24,8 @@ When Emarsys provides a link which is trackable (usually in emails), and the use
 > Deep linking or deep link tracking doesn't mean that any screen/content will be automatically opened in the application. If it's a case for you, you should do it manually.
 
 #### Requirements
-1. __All__ of the points above are set correctly
-2. Add deep links as trackable links in email
+1. __All__ of the points above are set correctly.
+2. Add deep links as trackable links in email.
 
    The next step is using the __UniversalLinks__ in iOS and the __URL schemes__ in Android as trackable links in emails.
 3. Process links in the app
@@ -87,10 +87,10 @@ In the context of mobile apps, there is a common mistake to use the deep link te
 #### `push` to `app` event
 Using the __Emarsys SDK__'s __rich notification__ feature the customer can send notification which contains application event as (default)__action__ when user triggers it the registered __push event handler__ will be called with the given name and payload parameters.
 #### `push` to `external url` event
-Using the __Emarsys SDK__'s __rich notification__ feature the customer can send notification which contains an url as (default)__action__ when user triggers it the url will be opened outside of the application.
+Using the __Emarsys SDK__'s __rich notification__ feature the customer can send notification which contains a url as (default)__action__ when user triggers it, the url will be opened outside of the application.
 #### `inApp` to `app` event
 Using the __Emarsys SDK__'s __in app messaging__ feature the customer can set action in the __inApp message__ which contains a name a payload and when being triggered by the user the registered __inApp event handler__ will be called by the SDK with the given name and payload parameters.
 #### `inApp` to `external url` event
-Using the __Emarsys SDK__'s __in app messaging__ feature the customer can set action in the __inApp message__ which contains an url and when being triggered by the user the url will be opened outside of the application.
+Using the __Emarsys SDK__'s __in app messaging__ feature the customer can set action in the __inApp message__ which contains a url and when being triggered by the user the url will be opened outside of the application.
 #### `custom data fields`
 On the __Mobile Engage / Push__ page there is an option to set __custom data fields__ which are traveling in the __push payload__ and which are extractable when the push arrives into the application.
