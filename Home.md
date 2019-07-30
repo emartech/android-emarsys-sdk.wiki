@@ -43,9 +43,9 @@ public void onCreate() {
 super.onCreate();
     EmarsysConfig config = new EmarsysConfig.Builder()
     .application(this)
-    .mobileEngageCredentials(<applicationCode:String>, <applicationPassword: String>)
+    .mobileEngageApplicationCode(<applicationCode:String>)
     .contactFieldId(<contactFieldId: Integer>)
-    .merchantId(<predictMerchantId:String>)
+    .predictMerchantId(<predictMerchantId:String>)
     .inAppEventHandler(getInAppEventHandler())
     .notificationEventHandler(getNotificationEventHandler())
     .build();
@@ -63,9 +63,9 @@ class SampleApplication: Application() {
     super.onCreate()
     val config = EmarsysConfig.Builder()
     .application(this)
-    .mobileEngageCredentials(<applicationCode: String>, <applicationPassword: String>)
+    .mobileEngageApplicationCode(<applicationCode:String>)
     .contactFieldId(<contactFieldId: Integer>)
-    .merchantId(<predictMerchantId:String>)
+    .predictMerchantId(<predictMerchantId:String>)
     .inAppEventHandler(getInAppEventHandler())
     .notificationEventHandler(getNotificationEventHandler())
     .build()
