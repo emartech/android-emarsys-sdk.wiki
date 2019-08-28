@@ -49,13 +49,15 @@ Please follow the guide here if you want to use full potential of Android Oreoâ€
 
  
 #### Channel ID and Channel Name
-Set up the channel ID and channel name of your application.
+Set up the `channel ID` and `channel name` of your application.
 
 > __`Note`__
 >  
 >  The channels specified here need to be present in the application already.
+> 
+> Also make sure that the `Channel name` in the Mobile Engage frontend is the same as the `channel ID` in the Notification Channel setup.
 
-If you are using the Mobile Engage SDK default channel, the channel ID will be always `ems_me_default`.
+If you are using the Mobile Engage SDK default channel, the `channel ID` will be always `ems_me_default`.
 
 > __`Note`__ 
 > 
