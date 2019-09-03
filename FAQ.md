@@ -32,6 +32,37 @@ dependencies {
 
 The main purpose of the default FCM services in the SDK is to provide an implementation that works for you out of the box when integrating the SDK. We try to keep the services generic so that they suite the default use cases of our customers. If you have special requirements, we suggest implementing your own Firebase services based on our default implementation. When implementing your own FCM service, make sure to handle messageOpens correctly.
 
+Here is a detailed example of how your implementation should look like:
+```java
+
+public class CustomMessagingService extends FirebaseMessagingService {
+
+    @Override
+    public void onNewToken(String token) {
+        super.onNewToken(token);
+
+        Emarsys.Push.setPushToken(token);
+    }
+
+    @Override
+    public void onMessageReceived(RemoteMessage remoteMessage) {
+        super.onMessageReceived(remoteMessage);
+
+        boolean handledByEmarsysSDK = EmarsysMessagingServiceUtils.handleMessage(
+                this,
+                remoteMessage);
+
+        if (!handledByEmarsysSDK) {
+            //handle your custom push message here
+        }
+    }
+}
+```
+Emarsys SDK handles push messages received from Emarsys by default, if you have the same implementation as in the above example, otherwise you have to track message opens by calling `trackMessageOpen` method and also make sure of displaying the push.
+
+In addition make sure that in `AndroidManifest.xml` you register your own custom messaging service instead of the Emarsys one, see the example [here](https://github.com/emartech/android-emarsys-sdk/blob/master/sample/src/main/AndroidManifest.xml#L39).
+
+
 
 #### I get a 'Could not find firebase-core' error in gradle when trying to integrate the SDK.
 
