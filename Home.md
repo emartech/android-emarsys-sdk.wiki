@@ -371,7 +371,7 @@ Emarsys.Predict.trackSearchTerm(searchTerm: String)
 
 #### 5.7 trackTag
 
-When we want to track custom tags, we should use the `trackTag` method, where, the `eventName` parameter is required, but the `attributes` and [CompletionListener](#12-completionlistener) are optional.
+To track custom tags, use the `trackTag` method, where, the `eventName` parameter is required, but the `attributes` is optional.
 
 ###### Java
 ```java
