@@ -36,7 +36,7 @@
 
 ### 1. First steps
 #### 1.1 Initialization
-To configure the SDK, we should do the following in the `onCreate` method in the **application class**:
+To configure the SDK, you should do the following in the `onCreate` method in the **application class**:
 
 ###### Java
 ```java
@@ -49,7 +49,7 @@ public void onCreate() {
 super.onCreate();
     EmarsysConfig config = new EmarsysConfig.Builder()
     .application(this)
-    .mobileEngageCredentials(<applicationCode:String>, <applicationPassword: String>)
+    .mobileEngageApplicationCode(<applicationCode:String>)
     .contactFieldId(<contactFieldId: Integer>)
     .merchantId(<predictMerchantId:String>)
     .inAppEventHandler(getInAppEventHandler())
@@ -69,7 +69,7 @@ class SampleApplication: Application() {
     super.onCreate()
     val config = EmarsysConfig.Builder()
     .application(this)
-    .mobileEngageCredentials(<applicationCode: String>, <applicationPassword: String>)
+    .mobileEngageApplicationCode(<applicationCode: String>)
     .contactFieldId(<contactFieldId: Integer>)
     .merchantId(<predictMerchantId:String>)
     .inAppEventHandler(getInAppEventHandler())
@@ -81,7 +81,7 @@ class SampleApplication: Application() {
 ```
 
 #### 1.2 CompletionListener
-Most calls can receive a `completionListener` as parameter, that we could use to track our calls. The `CompletionListener` defines one
+Most calls can receive a `completionListener` as parameter, that you can use to track our calls. The `CompletionListener` defines one
 method:
 
 ###### Java
@@ -95,7 +95,7 @@ public void onCompleted(@Nullable Throwable errorCause) {
 ```
 
 #### 1.3 setContact
-After application setup is finished, you can use `setContact` method to identify the user with a `contactFieldValue`. Without `setContact` all event will be tracked as anonymous usage. Please note that `contactFieldValue` parameter is required but the [CompletionListener](#32-completionlistener) is optional
+After application setup is finished, you can use `setContact` method to identify the user with a `contactFieldValue`. Without `setContact` all events will be tracked as anonymous usage. Please note that `contactFieldValue` parameter is required, but the [CompletionListener](#32-completionlistener) is optional.
 
 ###### Java
 ```java
@@ -107,7 +107,7 @@ Emarsys.setContact(contactFieldValue: String, completionListener: CompletionList
 ```
 
 #### 1.4 clearContact
-When the user sign out, we should use the `clearContact` method with the [CompletionListener](#12-completionlistener) which is optional. The method is going to automatically log in an anonymous user instead of the one leaving. 
+When the user signs out, we should use the `clearContact` method with the [CompletionListener](#12-completionlistener) which is optional. The method is going to automatically log in an anonymous user instead of the one leaving. 
 
 ###### Java
 ```java
@@ -134,7 +134,7 @@ Emarsys.trackCustomEvent(eventName: String, attributes: Map<String, String>?, co
 ### 2. Push
 
 #### 2.1 setPushToken
-Emarsys SDK automatically handles `setPushToken` for the device and it is recommended to leave this to the SDK. However if you have your custom implementation of [MessagingService](#22-firebase), please use `setPushToken()` method where [CompletionListener](#12-completionlistener) parameter is optional, to set the `pushToken`.
+The Emarsys SDK automatically handles `setPushToken` for the device and it is recommended to leave this to the SDK. However if you have your custom implementation of  [MessagingService](https://github.com/emartech/android-emarsys-sdk#java), please use the `setPushToken()` method, where [CompletionListener](#12-completionlistener) parameter is optional, to set the `pushToken`.
 
 ###### Java
 ```java
@@ -147,12 +147,12 @@ Emarsys.Push.setPushToken(pushToken: String, completionListener: CompletionListe
 ```
 
 #### 2.2 clearPushToken
-If you want to remove `pushToken` for the Contact, please use `clearPushToken()` method where [CompletionListener](#12-completionlistener) parameter is optional
+If you want to remove `pushToken` for the Contact, please use `clearPushToken()` method where [CompletionListener](#12-completionlistener) parameter is optional.
 
 > __`Note`__
 >  
 > To use `clearPushToken` you have to disable the automatic setPushTokenHandling, using `disableAutomaticPushTokenSending` during the setup or the SDK is going to eventually set a new push token automatically.
-> Please consider it that in this case you have to set push token manually like in the [MyMessagingService example](https://github.com/emartech/android-emarsys-sdk#22-firebase "MyMessagingService")
+> Please consider that in this case you have to set the push token manually, like in the [MyMessagingService example](https://github.com/emartech/android-emarsys-sdk#22-firebase "MyMessagingService").
 
 ###### Java
 ```java
@@ -165,7 +165,7 @@ Emarsys.Push.removePushToken(completionListener: CompletionListener? = null)
 ```
 
 #### 2.3 trackMessageOpen
-Emasrys SDK automatically handles whether the push messages have been opened, however if you want to track it manually the `trackMessageOpen` method should be used, where the `intent` parameter is required but the [CompletionListener](#12-completionlistener) is optional
+The Emarsys SDK automatically handles whether the push messages have been opened, however, if you want to track it manually the `trackMessageOpen` method should be used, where the `intent` parameter is required but the [CompletionListener](#12-completionlistener) is optional.
 
 ###### Java
 ```java
@@ -214,7 +214,7 @@ Emarsys.Inbox.fetchNotifications(new ResultListener<Try<NotificationInboxStatus>
 
 #### 3.2 resetBadgeCount
 
-When your user opened the application inbox you might want to reset the unread count (badge). To do so you can use the `resetBadgeCount` method with an optional [CompletionListener](#12-completionlistener).
+When your user opened the application inbox, you might want to reset the unread count (badge). To do so, you can use the `resetBadgeCount` method with an optional [CompletionListener](#12-completionlistener).
 
 ###### Java
 ```java
@@ -228,7 +228,7 @@ Emarsys.Inbox.resetBadgeCount(completionListener: CompletionListener? = null)
 
 #### 3.3 trackNotificationOpen
 
-To track the notification opens in inbox, use the following `trackNotificationOpen` method Where the `notification` that's being viewed is required but the [CompletionListener](#12-completionlistener) is optional.
+To track the notification opens in inbox, use the following `trackNotificationOpen` method, where the `notification` that is being viewed is required, but the [CompletionListener](#12-completionlistener) is optional.
 
 ###### Java
 ```java
@@ -256,7 +256,7 @@ Emarsys.InApp.pause()
 
 #### 4.2 resume
 
-In order to show inApp messages after being paused use the `resume` method.
+In order to show inApp messages after being paused, use the `resume` method.
 
 ###### Java
 ```java
@@ -290,16 +290,16 @@ Emarsys.InApp.setEventHandler { eventName, payload -> ...}
 
 ### 5. Predict
 
-We won't go into the details to introduce how Predict works, and what are the capabilities, but here we aim to explain the mapping between the Predict commands and our interface.
-Please visit Predict's [documentation](https://dev.emarsys.com/v2/web-extend-command-reference "Predict documentation") for more details.
+We won't go into the details to introduce how Predict works, and what its capabilities are, rather we aim to explain the mapping between the Predict commands and our interface.
+Please visit Predict's [documentation](https://dev.emarsys.com/v2/web-extend-command-reference "Predict documentation") for more information.
 
 #### 5.1 Initialization
-To use Predict functionality you have to setup your `merchantId` during the initialization of the SDK.
+To use the Predict functionality you have to setup your `merchantId` during the initialization of the SDK.
 In order to track Predict events you can use the methods available on our Predict interface.
 
 
 #### 5.2 trackCart
-When you want to track the cart items in the basket you can call the `trackCart` method with a list of CartItems. `CartItem` is an interface
+When you want to track the cart items in the basket, you can call the `trackCart` method with a list of CartItems. `CartItem` is an interface
 which can be used in your application for your own CartItems and then simply use the same items with the SDK.
 
 ###### Java
@@ -314,7 +314,7 @@ Emarsys.Predict.trackCart(items: List<CartItem>)
 
 #### 5.3 trackPurchase
 
-To report a purchase event you should call `trackPurchase` with the items purchased and with an `orderId`.
+To report a purchase event, you should call `trackPurchase` with the items purchased and with an `orderId`.
 
 ###### Java
 ```java
@@ -328,7 +328,7 @@ Emarsys.Predict.trackPurchase(orderId: String, items: List<CartItem>)
 
 #### 5.4 trackItemView
 
-If an item was viewed use the `trackItemView` method with an `itemId` as required parameter
+If an item was viewed, use the `trackItemView` method with an `itemId` as required parameter.
 
 ###### Java
 ```java
@@ -342,7 +342,7 @@ Emarsys.Predict.trackItemView(itemId: String)
 
 #### 5.5 trackCategoryView
 
-When the user navigates between the categories you should call `trackCategoryView` in every navigation. Be aware to send `categoryPath`
+When the user navigates between the categories, you should call `trackCategoryView` in every navigation. Be aware to send `categoryPath`
 in the required format. Please visit [Predict's documentation]((https://dev.emarsys.com/v2/web-extend-command-reference) "Predict documentation") for more information .
 
 ###### Java
@@ -357,7 +357,7 @@ Emarsys.Predict.trackCategoryView(categoryPath: String)
 
 #### 5.6 trackSearchTerm
 
-To report search terms entered by the contact use `trackSearchTerm` method.
+To report search terms entered by the contact, use `trackSearchTerm` method.
 
 ###### Java
 ```java
@@ -489,10 +489,10 @@ Emarsys.Predict.trackRecommendationClick(clickedProduct: Product)
 
 > __`Note`__
 >  
-> For further information please check our DeepLink [page](https://github.com/emartech/android-emarsys-sdk/wiki/DeepLink "DeepLink")
+> Please check our DeepLink [page](https://github.com/emartech/android-emarsys-sdk/wiki/DeepLink "DeepLink") for more information.
 
 #### 6.1 Handle DeepLink tracking
-Emasrys SDK automatically tracks email link clicks that opens the application directly in most use cases, with only one exception: manual tracking is needed when your Activity has onNewIntent overriden. In that case, you can track the deep link using the `trackDeepLink` method like below:
+The Emarsys SDK automatically tracks email link clicks that open the application directly in most use cases, with only one exception: manual tracking is needed when your Activity has onNewIntent overridden. In that case, you can track the deep link using the `trackDeepLink` method like below:
 
 ###### Java
 ```java
