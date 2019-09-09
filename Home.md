@@ -37,6 +37,11 @@
 ### 1. First steps
 #### 1.1 Initialization
 To configure the SDK, you should do the following in the `onCreate` method in the **application class**:
+> __`Note`__
+>  
+> mobileEngageApplicationCode: is needed if you want to use Mobile Engage features
+>
+> predictMerchantId: is needed if you want to use Predict features
 
 ###### Java
 ```java
@@ -51,7 +56,7 @@ super.onCreate();
     .application(this)
     .mobileEngageApplicationCode(<applicationCode:String>)
     .contactFieldId(<contactFieldId: Integer>)
-    .merchantId(<predictMerchantId:String>)
+    .predictMerchantId(<predictMerchantId:String>)
     .inAppEventHandler(getInAppEventHandler())
     .notificationEventHandler(getNotificationEventHandler())
     .build();
@@ -71,7 +76,7 @@ class SampleApplication: Application() {
     .application(this)
     .mobileEngageApplicationCode(<applicationCode: String>)
     .contactFieldId(<contactFieldId: Integer>)
-    .merchantId(<predictMerchantId:String>)
+    .predictMerchantId(<predictMerchantId:String>)
     .inAppEventHandler(getInAppEventHandler())
     .notificationEventHandler(getNotificationEventHandler())
     .build()
@@ -107,7 +112,10 @@ Emarsys.setContact(contactFieldValue: String, completionListener: CompletionList
 ```
 
 #### 1.4 clearContact
-When the user signs out, we should use the `clearContact` method with the [CompletionListener](#12-completionlistener) which is optional. The method is going to automatically log in an anonymous user instead of the one leaving. 
+When the user signs out, we should use the `clearContact` method with the [CompletionListener](#12-completionlistener) which is optional. The method is going to automatically log in an anonymous user instead of the one leaving.
+> __`Note`__
+>  
+> No need to call `clearContact` every time, even if the use isn't logged in. Just make sure it is called when the user logs out of the application.
 
 ###### Java
 ```java
