@@ -303,12 +303,12 @@ Please visit Predict's [documentation](https://dev.emarsys.com/v2/web-extend-com
 
 #### 5.1 Initialization
 To use the Predict functionality you have to setup your `merchantId` during the initialization of the SDK.
-In order to track Predict events you can use the methods available on our Predict interface.
+In order to track Predict events, you can use the methods available on our Predict interface.
 
 
 #### 5.2 trackCart
 When you want to track the cart items in the basket, you can call the `trackCart` method with a list of CartItems. `CartItem` is an interface
-which can be used in your application for your own CartItems and then simply use the same items with the SDK.
+that can be used in your application for your own CartItems and then simply use the same items with the SDK.
 
 ###### Java
 ```java
@@ -393,7 +393,7 @@ Emarsys.Predict.trackTag(eventName: String, attributes: Map<String,String>?)
 
 #### 5.8 recommendProducts
 
-With Emarsys SDK you are able to ask for `product recommendations` based on different recommendation `logics`.
+With the Emarsys SDK you are able to ask for `product recommendations` based on different recommendation `logics`.
 
 > __`Note`__
 >  
@@ -435,12 +435,12 @@ In every case there are four types of comparators you can use to compare your ch
 This is an optional parameter of the `recommendProducts` method.
 
 You can limit the number of recommended `products` received by defining a limit. 
-This is an optional parameter, by default it's value is `5`.
+This is an optional parameter, by default its value is `5`.
 
 
 ##### 5.8.4 resultListener
 
-This is an required parameter of the `recommendProducts` method.
+This is a required parameter of the `recommendProducts` method.
 
 The SDK is going to retrieve recommended `products` via it's `resultListener`
 
@@ -480,7 +480,7 @@ Emarsys.recommendProducts(RecommendationLogic.category(), listOf(filter)){
 
 #### 5.9 trackRecommendationClick
 
-Emarsys SDK doesn't track automatically __recommendationClicks__, so you have to call __manually__ `trackRecommendationClick` when an interaction happens with any of the recommended `products`.
+The Emarsys SDK doesn't track automatically __recommendationClicks__, so you have to call __manually__ `trackRecommendationClick` when an interaction happens with any of the recommended `products`.
 
 
 ###### Java
