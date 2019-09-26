@@ -42,6 +42,10 @@ To configure the SDK, you should do the following in the `onCreate` method in th
 > mobileEngageApplicationCode: is needed if you want to use Mobile Engage features
 >
 > predictMerchantId: is needed if you want to use Predict features
+>
+> inAppEventHandler: is needed if you want to handle user actions on the inApp messages
+>
+> notificationEventHandler: is needed if you want to handle user actions on the push messages
 
 ###### Java
 ```java
