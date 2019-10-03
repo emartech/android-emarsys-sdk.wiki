@@ -33,6 +33,7 @@
     - [5.9 trackRecommendationClick](#59-trackrecommendationclick)
 - [6. DeepLink](#6-deeplink)
     - [6.1 Handle DeepLink tracking](#61-handle-deeplink-tracking)
+- [7. ApplicationCode and merchantId change](#7-ApplicationCode-and-merchantId-change)
 
 ### 1. First steps
 #### 1.1 Initialization
@@ -528,3 +529,5 @@ override fun onNewIntent(intent:Intent) {
     Emarsys.trackDeepLink(this, intent) {throwable -> ...}
 }
 ```
+### 7. ApplicationCode and merchantId change
+Emarsys SDK provides a solution for applicationCode and merchantId change in a convenient way without restarting the SDK. Please check our Config [page](https://github.com/emartech/ios-emarsys-sdk/wiki/Config "Config") for more information.
