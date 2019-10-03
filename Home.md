@@ -58,9 +58,9 @@ public void onCreate() {
 super.onCreate();
     EmarsysConfig config = new EmarsysConfig.Builder()
     .application(this)
-    .mobileEngageApplicationCode(<applicationCode:String>)
+    .mobileEngageApplicationCode(<applicationCode:String?>)
     .contactFieldId(<contactFieldId: Integer>)
-    .predictMerchantId(<predictMerchantId:String>)
+    .predictMerchantId(<predictMerchantId:String?>)
     .inAppEventHandler(getInAppEventHandler())
     .notificationEventHandler(getNotificationEventHandler())
     .build();
@@ -78,9 +78,9 @@ class SampleApplication: Application() {
     super.onCreate()
     val config = EmarsysConfig.Builder()
     .application(this)
-    .mobileEngageApplicationCode(<applicationCode: String>)
+    .mobileEngageApplicationCode(<applicationCode: String?>)
     .contactFieldId(<contactFieldId: Integer>)
-    .predictMerchantId(<predictMerchantId:String>)
+    .predictMerchantId(<predictMerchantId:String?>)
     .inAppEventHandler(getInAppEventHandler())
     .notificationEventHandler(getNotificationEventHandler())
     .build()
@@ -150,12 +150,12 @@ The Emarsys SDK automatically handles `setPushToken` for the device and it is re
 
 ###### Java
 ```java
-Emarsys.Push.setPushToken(String pushToken,CompletionListener completionListener);
+Emarsys.getPush().setPushToken(String pushToken,CompletionListener completionListener);
 ```
 
 ###### Kotlin
 ```kotlin
-Emarsys.Push.setPushToken(pushToken: String, completionListener: CompletionListener? = null)
+Emarsys.push.setPushToken(pushToken: String, completionListener: CompletionListener? = null)
 ```
 
 #### 2.2 clearPushToken
@@ -168,12 +168,12 @@ If you want to remove `pushToken` for the Contact, please use `clearPushToken()`
 
 ###### Java
 ```java
-Emarsys.Push.removePushToken(CompletionListener completionListener);
+Emarsys.getPush().removePushToken(CompletionListener completionListener);
 ```
 
 ###### Kotlin
 ```kotlin
-Emarsys.Push.removePushToken(completionListener: CompletionListener? = null)
+Emarsys.push.removePushToken(completionListener: CompletionListener? = null)
 ```
 
 #### 2.3 trackMessageOpen
@@ -181,12 +181,12 @@ The Emarsys SDK automatically handles whether the push messages have been opened
 
 ###### Java
 ```java
-Emarsys.Push.trackMessageOpen(Intent intent, CompletionListener completionListener);
+Emarsys.getPush().trackMessageOpen(Intent intent, CompletionListener completionListener);
 ```
 
 ###### Kotlin
 ```kotlin
-Emarsys.Push.trackMessageOpen(intent: Intent, completionListener: CompletionListener? = null)
+Emarsys.push.trackMessageOpen(intent: Intent, completionListener: CompletionListener? = null)
 ```
 
 ### 3. Inbox
@@ -196,7 +196,7 @@ In order to receive the inbox content, you can use the `fetchNotifications` meth
 
 ###### Java
 ```java
-Emarsys.Inbox.fetchNotifications(new ResultListener<Try<NotificationInboxStatus>>() {
+Emarsys.getInbox().fetchNotifications(new ResultListener<Try<NotificationInboxStatus>>() {
     @Override
     public void onResult(@NonNull
     Try<NotificationInboxStatus> result) {
@@ -214,7 +214,7 @@ Emarsys.Inbox.fetchNotifications(new ResultListener<Try<NotificationInboxStatus>
 
 ###### Kotlin
 ```kotlin 
-    Emarsys.Inbox.fetchNotifications { result ->
+    Emarsys.inbox.fetchNotifications { result ->
         result.result?.let { inboxStatus ->
             Log.i(TAG, "Badge count: ${inboxStatus.badgeCount}")
         }
@@ -230,12 +230,12 @@ When your user opened the application inbox, you might want to reset the unread 
 
 ###### Java
 ```java
-Emarsys.Inbox.resetBadgeCount(CompletionListener completionListener);
+Emarsys.getInbox().resetBadgeCount(CompletionListener completionListener);
 ```
 
 ###### Kotlin
 ```kotlin
-Emarsys.Inbox.resetBadgeCount(completionListener: CompletionListener? = null)
+Emarsys.inbox.resetBadgeCount(completionListener: CompletionListener? = null)
 ```
 
 #### 3.3 trackNotificationOpen
@@ -244,12 +244,12 @@ To track the notification opens in inbox, use the following `trackNotificationOp
 
 ###### Java
 ```java
-Emarsys.Inbox.trackNotificationOpen(Notification notification, CompletionListener completionListener);
+Emarsys.getInbox().trackNotificationOpen(Notification notification, CompletionListener completionListener);
 ```
 
 ###### Kotlin
 ```kotlin
-Emarsys.Inbox.trackNotificationOpen(notification: Notification, completionListener: CompletionListener? = null)
+Emarsys.inbox.trackNotificationOpen(notification: Notification, completionListener: CompletionListener? = null)
 ```
 
 ### 4. InApp
@@ -258,12 +258,12 @@ When a critical activity starts and should not be interrupted by InApp, use `pau
 
 ###### Java
 ```java
-Emarsys.InApp.pause();
+Emarsys.getInApp().pause();
 ```
 
 ###### Kotlin
 ```kotlin
-Emarsys.InApp.pause()
+Emarsys.inApp.pause()
 ```
 
 #### 4.2 resume
@@ -272,12 +272,12 @@ In order to show inApp messages after being paused, use the `resume` method.
 
 ###### Java
 ```java
-Emarsys.InApp.resume();
+Emarsys.getInApp().resume();
 ```
 
 ###### Kotlin
 ```kotlin
-Emarsys.InApp.resume()
+Emarsys.inApp.resume()
 ```
 
 #### 4.3 setEventHandler
@@ -286,7 +286,7 @@ In order to react to an event, triggered from the InApp message, you can registe
 
 ###### Java
 ```java
-Emarsys.InApp.setEventHandler(EventHandler() {
+Emarsys.getInApp().setEventHandler(EventHandler() {
     
     @Override
     public void handleEvent(String eventName, @Nullable JSONObject payload) {
@@ -297,7 +297,7 @@ Emarsys.InApp.setEventHandler(EventHandler() {
 
 ###### Kotlin
 ```kotlin
-Emarsys.InApp.setEventHandler { eventName, payload -> ...}
+Emarsys.inApp.setEventHandler { eventName, payload -> ...}
 ```
 
 ### 5. Predict
@@ -316,12 +316,12 @@ that can be used in your application for your own CartItems and then simply use 
 
 ###### Java
 ```java
-Emarsys.Predict.trackCart(List<CartItem> items);
+Emarsys.getPredict().trackCart(List<CartItem> items);
 ```
 
 ###### Kotlin
 ```kotlin
-Emarsys.Predict.trackCart(items: List<CartItem>)
+Emarsys.predict.trackCart(items: List<CartItem>)
 ```
 
 #### 5.3 trackPurchase
@@ -330,12 +330,12 @@ To report a purchase event, you should call `trackPurchase` with the items purch
 
 ###### Java
 ```java
-Emarsys.Predict.trackPurchase(String orderId, List<CartItem> items);
+Emarsys.getPredict().trackPurchase(String orderId, List<CartItem> items);
 ```
 
 ###### Kotlin
 ```kotlin
-Emarsys.Predict.trackPurchase(orderId: String, items: List<CartItem>)
+Emarsys.predict.trackPurchase(orderId: String, items: List<CartItem>)
 ```
 
 #### 5.4 trackItemView
@@ -344,12 +344,12 @@ If an item was viewed, use the `trackItemView` method with an `itemId` as requir
 
 ###### Java
 ```java
-Emarsys.Predict.trackItemView(String itemId);
+Emarsys.getPredict().trackItemView(String itemId);
 ```
 
 ###### Kotlin
 ```kotlin
-Emarsys.Predict.trackItemView(itemId: String)
+Emarsys.predict.trackItemView(itemId: String)
 ```
 
 #### 5.5 trackCategoryView
@@ -359,12 +359,12 @@ in the required format. Please visit [Predict's documentation]((https://dev.emar
 
 ###### Java
 ```java
-Emarsys.Predict.trackCategoryView(String categoryPath)
+Emarsys.getPredict().trackCategoryView(String categoryPath)
 ```
 
 ###### Kotlin
 ```kotlin
-Emarsys.Predict.trackCategoryView(categoryPath: String)
+Emarsys.predict.trackCategoryView(categoryPath: String)
 ```
 
 #### 5.6 trackSearchTerm
@@ -373,12 +373,12 @@ To report search terms entered by the contact, use `trackSearchTerm` method.
 
 ###### Java
 ```java
-Emarsys.Predict.trackSearchTerm(String searchTerm)
+Emarsys.getPredict().trackSearchTerm(String searchTerm)
 ```
 
 ###### Kotlin
 ```kotlin
-Emarsys.Predict.trackSearchTerm(searchTerm: String)
+Emarsys.predict.trackSearchTerm(searchTerm: String)
 ```
 
 #### 5.7 trackTag
@@ -387,12 +387,12 @@ To track custom tags, use the `trackTag` method, where, the `eventName` paramete
 
 ###### Java
 ```java
-Emarsys.Predict.trackTag(String eventName, Map<String,String> attributes);
+Emarsys.getPredict().trackTag(String eventName, Map<String,String> attributes);
 ```
 
 ###### Kotlin
 ```kotlin
-Emarsys.Predict.trackTag(eventName: String, attributes: Map<String,String>?)
+Emarsys.predict.trackTag(eventName: String, attributes: Map<String,String>?)
 ```
 
 #### 5.8 recommendProducts
@@ -454,7 +454,7 @@ RecommendationFilter filter = RecommendationFilter.exclude("category").isValue("
 List<RecommendationFilter> filters = new ArrayList();
 filters.add(filter);
 
-Emarsys.recommendProducts(RecommendationLogic.category(), filters, new ResultListener<Try<List<Product>>>() {
+Emarsys.getPredict().recommendProducts(RecommendationLogic.category(), filters, new ResultListener<Try<List<Product>>>() {
     @Override
     public void onResult(@NonNull Try<List<Product>> result) {
         if (result.getResult() != null) {
@@ -472,7 +472,7 @@ Emarsys.recommendProducts(RecommendationLogic.category(), filters, new ResultLis
 ###### Kotlin
 ```kotlin
 val filter = RecommendationFilter.exclude("category").isValue("SHIRT")
-Emarsys.recommendProducts(RecommendationLogic.category(), listOf(filter)){
+Emarsys.predict.recommendProducts(RecommendationLogic.category(), listOf(filter)){
     it.result?.let { result ->
         val recommendedProducts = result.result
     }
@@ -489,12 +489,12 @@ The Emarsys SDK doesn't track automatically __recommendationClicks__, so you hav
 
 ###### Java
 ```java
-Emarsys.Predict.trackRecommendationClick(Product clickedProduct);
+Emarsys.getPredict().trackRecommendationClick(Product clickedProduct);
 ```
 
 ###### Kotlin
 ```kotlin
-Emarsys.Predict.trackRecommendationClick(clickedProduct: Product)
+Emarsys.predict.trackRecommendationClick(clickedProduct: Product)
 ```
 
 ### 6. DeepLink
