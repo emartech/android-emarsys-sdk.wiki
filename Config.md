@@ -49,10 +49,6 @@ Errors can be handled inside an optional [CompletionListener](./home/#12-complet
 
 #### changeMerchantId
 
-> `Note`
->
-> If any error occurs during the change process the __Predict__ feature will be turned off.
-
 ###### Java
 ```java
 Emarsys.getConfig().changeMerchantId(String merchantId);
