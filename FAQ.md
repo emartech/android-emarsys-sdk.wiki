@@ -13,7 +13,7 @@
 
 Trying to support reaching a large portion of the Android device base while also increasing the quality and efficiency of the SDK by incorporating newer and newer platform features is a delicate balancing act. We track our own SDK user base and if the share of a given API level falls below 3%, we may increase the minimum API level and cease supporting devices running an API level having less than 3% share. When this happens we issue a notice at least 3 month in advance about the planned change in platform support. To be transparent, we publish a monthly update of the device level statistics from our user base here.
 
-![](https://api.media.atlassian.com/file/76d487a3-c19e-437e-b4cc-247cd30c246c/binary?token=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiI0NWRkNmFjNS1iMjUzLTQ5MmYtOTk2Zi1mMzVlNDg2NDM0ODEiLCJhY2Nlc3MiOnsidXJuOmZpbGVzdG9yZTpmaWxlOjc2ZDQ4N2EzLWMxOWUtNDM3ZS1iNGNjLTI0N2NkMzBjMjQ2YyI6WyJyZWFkIl19LCJleHAiOjE1NjgzNzUyNzgsIm5iZiI6MTU2ODI5MjI5OH0.ew_JexiZguQKy3ojx2joFTgwlMJ81fJVZiC6wQ7aKqY&client=45dd6ac5-b253-492f-996f-f35e48643481&name=Android%20version%20distribution%202019.08.png&max-age=2940&width=600&height=371)
+
 
 #### Which version of the SDK do we support?
 
