@@ -1,1 +1,98 @@
-###Config
+## What is Config?
+Emarsys SDK now provides a solution for `applicationCode` and `merchantId` change in a convenient way without restarting the SDK.
+
+> `Note`
+>
+> Please keep in mind, if any error occurs during the change process the involved feature will be turned off.
+
+#### Use cases of applicationCode change
+1. Turn on __Mobile Engage__ feature
+
+   There was no `applicationCode` set in the SDK before and with `Config` it can be set from null to a valid code.
+   
+2. Turn off __Mobile Engage__ feature
+
+   Erase a previously set `applicationCode` and disable the feature by setting it to null
+
+3. Use a different `applicationCode`
+
+   Change a previously set `applicationCode` to a new one
+   
+#### Use cases of merchantId change
+1. Turn on __Predict__ feature
+
+   There was no `merchantId` set in the SDK before and with `Config` it can be set from null to a valid `merchantId`.
+   
+2. Turn off __Predict__ feature
+    
+   Erase a previously set `merchantId` and disable the feature by setting it to null
+   
+3. Use a different `merchantId`
+
+   Change a previously set `merchantId` to a new one
+   
+
+#### changeApplicationCode
+
+> `Note`
+>
+> If any error occurs during the change process the __Mobile Engage__ feature will be turned off.
+###### Java
+```java
+Emarsys.getConfig().changeApplicationCode(String applicationCode);
+```
+###### Kotlin
+```kotlin
+Emarsys.config.changeApplicationCode(applicationCode: String?, completionListener: CompletionListener? = null)
+```
+Errors can be handled inside an optional [CompletionListener](./home/#12-completionlistener) added to the method call.
+
+#### changeMerchantId
+
+> `Note`
+>
+> If any error occurs during the change process the __Predict__ feature will be turned off.
+
+###### Java
+```java
+Emarsys.getConfig().changeMerchantId(String merchantId);
+```
+###### Kotlin
+```kotlin
+Emarsys.config.changeMerchantId(merchantId: String?)
+```
+
+#### applicationCode
+
+Provides what is the actual `applicationCode` set in the SDK
+###### Java
+```java
+Emarsys.getConfig().getApplicationCode();
+```
+###### Kotlin
+```kotlin
+Emarsys.config.applicationCode
+```
+#### merchantId
+
+Provides what is the actual `merchantId` set in the SDK
+###### Java
+```java
+Emarsys.getConfig().getMerchantId();
+```
+###### Kotlin
+```kotlin
+Emarsys.config.merchantId
+```
+
+#### contactFieldId
+
+Provides what is the actual `contactFieldId` set in the SDK
+###### Java
+```java
+Emarsys.getConfig().getContactFieldId();
+```
+###### Kotlin
+```kotlin
+Emarsys.config.contactFieldId
+```
