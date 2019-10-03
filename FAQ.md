@@ -1,5 +1,7 @@
 #### Contents
-
+- [When do we increase the minimum Android version requeired for the SDK?](#when-do-we-increase-the-minimum-android-version-required-for-the-SDK)
+- [Which version of the SDK do we support?](#which-version-of-the-SDK-do-we-support)
+- [Can the Emarsys Mobile SDK be integrated with React Native apps?](#can-the-Emarsys-Mobile-SDK-be-integrated-with-React-Native-apps)
 - [The Firebase dependencies are outdated in the Emarsys SDK.  When will you release a new version with up-to-date dependencies?](#the-firebase-dependencies-are-outdated-in-the-emarsys-sdk--when-will-you-release-a-new-version-with-up-to-date-dependencies)
 - [The default EmarsysMessagingService that ships with the Emarsys SDK does not suite our requirements, we need extra features. How can these features be included in the service?](#the-default-emarsysmessagingservice-that-ships-with-the-emarsys-sdk-does-not-suite-our-requirements-we-need-extra-features-how-can-these-features-be-included-in-the-service)
 - [I get a 'Could not find firebase-core' error in gradle when trying to integrate the SDK.](#i-get-a-could-not-find-firebase-core-error-in-gradle-when-trying-to-integrate-the-sdk)
@@ -7,6 +9,18 @@
 - [Missing Push tokens](#missing-push-tokens)
 - [Missing messageOpen events](#missing-messageopen-events)
 
+#### When do we increase the minimum Android version required for the SDK?
+
+Trying to support reaching a large portion of the Android device base while also increasing the quality and efficiency of the SDK by incorporating newer and newer platform features is a delicate balancing act. We track our own SDK user base and if the share of a given API level falls below 3%, we may increase the minimum API level and cease supporting devices running an API level having less than 3% share. When this happens we issue a notice at least 3 month in advance about the planned change in platform support. To be transparent, we publish a monthly update of the device level statistics from our user base here.
+
+![](https://api.media.atlassian.com/file/76d487a3-c19e-437e-b4cc-247cd30c246c/binary?token=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiI0NWRkNmFjNS1iMjUzLTQ5MmYtOTk2Zi1mMzVlNDg2NDM0ODEiLCJhY2Nlc3MiOnsidXJuOmZpbGVzdG9yZTpmaWxlOjc2ZDQ4N2EzLWMxOWUtNDM3ZS1iNGNjLTI0N2NkMzBjMjQ2YyI6WyJyZWFkIl19LCJleHAiOjE1NjgzNzUyNzgsIm5iZiI6MTU2ODI5MjI5OH0.ew_JexiZguQKy3ojx2joFTgwlMJ81fJVZiC6wQ7aKqY&client=45dd6ac5-b253-492f-996f-f35e48643481&name=Android%20version%20distribution%202019.08.png&max-age=2940&width=600&height=371)
+
+#### Which version of the SDK do we support?
+
+We only offer support for the latest version of the SDK. If you run an earlier version of the SDK and report a bug, we will fix the bug only if it is still reproducible with the latest SDK version and ask you to upgrade to the newest version when released with the bug fix. In order to minimise disturbance when upgrading to a new version, we have a comprehensive regression test suite and we do our utmost best to maintain backward compatibility. In the rare case when maintaining backward compatibility is not possible, we will provide clear indication of the functionality impacted and suggestions to mitigate the problem.
+
+#### Can the Emarsys Mobile SDK be integrated with React Native apps?
+As React Native gives good support for building wrappers around platform native SDKs, using our Emarsys Mobile SDK in this way is doable but we can not currently offer help to debug problems specific to using the Emarsys Mobile SDK in React Native applications.
 
 #### The Firebase dependencies are outdated in the Emarsys SDK.  When will you release a new version with up-to-date dependencies?
 
@@ -31,6 +45,37 @@ dependencies {
 #### The default `EmarsysMessagingService` that ships with the Emarsys SDK does not suite our requirements, we need extra features. How can these features be included in the service?
 
 The main purpose of the default FCM services in the SDK is to provide an implementation that works for you out of the box when integrating the SDK. We try to keep the services generic so that they suite the default use cases of our customers. If you have special requirements, we suggest implementing your own Firebase services based on our default implementation. When implementing your own FCM service, make sure to handle messageOpens correctly.
+
+Here is a detailed example of how your implementation should look like:
+```java
+
+public class CustomMessagingService extends FirebaseMessagingService {
+
+    @Override
+    public void onNewToken(String token) {
+        super.onNewToken(token);
+
+        Emarsys.Push.setPushToken(token);
+    }
+
+    @Override
+    public void onMessageReceived(RemoteMessage remoteMessage) {
+        super.onMessageReceived(remoteMessage);
+
+        boolean handledByEmarsysSDK = EmarsysMessagingServiceUtils.handleMessage(
+                this,
+                remoteMessage);
+
+        if (!handledByEmarsysSDK) {
+            //handle your custom push message here
+        }
+    }
+}
+```
+Emarsys SDK handles push messages received from Emarsys by default, if you have the same implementation as in the above example, otherwise you have to track message opens by calling `trackMessageOpen` method and also make sure of displaying the push.
+
+In addition make sure that in `AndroidManifest.xml` you register your own custom messaging service instead of the Emarsys one, see the example [here](https://github.com/emartech/android-emarsys-sdk/blob/master/sample/src/main/AndroidManifest.xml#L39).
+
 
 
 #### I get a 'Could not find firebase-core' error in gradle when trying to integrate the SDK.

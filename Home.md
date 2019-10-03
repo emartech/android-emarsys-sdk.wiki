@@ -24,13 +24,28 @@
     - [5.4 trackItemView](#54-trackitemview)
     - [5.5 trackCategoryView](#55-trackcategoryview)
     - [5.6 trackSearchTerm](#56-tracksearchterm)
-    - [5.7 trackCustomEvent](#57-trackcustomevent)
+    - [5.7 trackTag](#57-tracktag)
+    - [5.8 recommendProducts](#58-recommendproducts)
+        - [5.8.1 recommendationLogic](#581-recommendationlogic)
+        - [5.8.2 recommendationFilters](#582-recommendationfilters)
+        - [5.8.3 limit](#583-limit)
+        - [5.8.4 resultListener](#584-resultlistener)
+    - [5.9 trackRecommendationClick](#59-trackrecommendationclick)
 - [6. DeepLink](#6-deeplink)
     - [6.1 Handle DeepLink tracking](#61-handle-deeplink-tracking)
 
 ### 1. First steps
 #### 1.1 Initialization
 To configure the SDK, you should do the following in the `onCreate` method in the **application class**:
+> __`Note`__
+>  
+> mobileEngageApplicationCode: is needed if you want to use Mobile Engage features
+>
+> predictMerchantId: is needed if you want to use Predict features
+>
+> inAppEventHandler: is needed if you want to handle user actions on the inApp messages
+>
+> notificationEventHandler: is needed if you want to handle user actions on the push messages
 
 ###### Java
 ```java
@@ -63,7 +78,7 @@ class SampleApplication: Application() {
     super.onCreate()
     val config = EmarsysConfig.Builder()
     .application(this)
-    .mobileEngageApplicationCode(<applicationCode:String>)
+    .mobileEngageApplicationCode(<applicationCode: String>)
     .contactFieldId(<contactFieldId: Integer>)
     .predictMerchantId(<predictMerchantId:String>)
     .inAppEventHandler(getInAppEventHandler())
@@ -101,7 +116,10 @@ Emarsys.setContact(contactFieldValue: String, completionListener: CompletionList
 ```
 
 #### 1.4 clearContact
-When the user signs out, we should use the `clearContact` method with the [CompletionListener](#12-completionlistener) which is optional. The method is going to automatically log in an anonymous user instead of the one leaving. 
+When the user signs out, we should use the `clearContact` method with the [CompletionListener](#12-completionlistener) which is optional. The method is going to automatically log in an anonymous user instead of the one leaving.
+> __`Note`__
+>  
+> No need to call `clearContact` every time, even if the user isn't logged in. Just make sure it is called when the user logs out of the application.
 
 ###### Java
 ```java
@@ -289,12 +307,12 @@ Please visit Predict's [documentation](https://dev.emarsys.com/v2/web-extend-com
 
 #### 5.1 Initialization
 To use the Predict functionality you have to setup your `merchantId` during the initialization of the SDK.
-In order to track Predict events you can use the methods available on our Predict interface.
+In order to track Predict events, you can use the methods available on our Predict interface.
 
 
 #### 5.2 trackCart
 When you want to track the cart items in the basket, you can call the `trackCart` method with a list of CartItems. `CartItem` is an interface
-which can be used in your application for your own CartItems and then simply use the same items with the SDK.
+that can be used in your application for your own CartItems and then simply use the same items with the SDK.
 
 ###### Java
 ```java
@@ -363,18 +381,120 @@ Emarsys.Predict.trackSearchTerm(String searchTerm)
 Emarsys.Predict.trackSearchTerm(searchTerm: String)
 ```
 
-#### 5.7 trackCustomEvent
+#### 5.7 trackTag
 
-When we want to track custom events, we should use the `trackCustomEvent` method, where the `eventName` parameter is required, but the `attributes` and [CompletionListener](#12-completionlistener) are optional.
+To track custom tags, use the `trackTag` method, where, the `eventName` parameter is required, but the `attributes` is optional.
 
 ###### Java
 ```java
-Emarsys.trackCustomEvent(String eventName, Map<String,String> attributes,CompletionListener completionListener);
+Emarsys.Predict.trackTag(String eventName, Map<String,String> attributes);
 ```
 
 ###### Kotlin
 ```kotlin
-Emarsys.trackCustomEvent(eventName: String, attributes: Map<String,String>?, completionListener: CompletionListener? = null)
+Emarsys.Predict.trackTag(eventName: String, attributes: Map<String,String>?)
+```
+
+#### 5.8 recommendProducts
+
+With the Emarsys SDK you are able to ask for `product recommendations` based on different recommendation `logics`.
+
+> __`Note`__
+>  
+> `recommendProducts` __is also going to track__ the `value` attached to the `logic` on the backend, so no additional tracking needed when using recommendation!
+
+##### 5.8.1 recommendationLogic
+
+This is a required parameter of the `recommendProducts` method.
+
+ The currently supported logics are:
+ 
+* `SEARCH` - based on `searchTerm`
+* `CART` - based on `cartItems`
+* `RELATED` - based on `itemViewId`
+* `CATEGORY` - based on `categoryPath`
+* `ALSO_BOUGHT` - based on `itemViewId`
+* `POPULAR` - based on `categoryPath`
+
+You can pass the values to the chosen recommendation logic, but if you leave it empty the SDK handles it and uses the last tracked values.
+
+##### 5.8.2 recommendationFilters
+
+This is an optional parameter of the `recommendProducts` method.
+
+You can filter `product recommendations` with the SDK by building `RecommendationFilters`. 
+There are two types of filters: `Exclude` or `Include`.
+
+In every case there are four types of comparators you can use to compare your chosen field to expectationValue:
+
+* `isValue` - checking if the `field` is matching the `value`
+* `inValues` - any of the `values` has a match with the `field`
+* `hasValue` - One of the `field` values is equal to `expectation value` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
+* `overlapsValues` - One or more of the `field` values are found in `expectation values` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
+
+ For further information please check the predict [documentation](https://dev.emarsys.com/v2/web-extend-command-reference/web-extend-exclude "Documentation of Exclude feature")
+ 
+##### 5.8.3 limit
+
+This is an optional parameter of the `recommendProducts` method.
+
+You can limit the number of recommended `products` received by defining a limit. 
+This is an optional parameter, by default its value is `5`.
+
+
+##### 5.8.4 resultListener
+
+This is a required parameter of the `recommendProducts` method.
+
+The SDK is going to retrieve recommended `products` via it's `resultListener`
+
+###### Java
+```java
+RecommendationFilter filter = RecommendationFilter.exclude("category").isValue("SHIRT");
+List<RecommendationFilter> filters = new ArrayList();
+filters.add(filter);
+
+Emarsys.recommendProducts(RecommendationLogic.category(), filters, new ResultListener<Try<List<Product>>>() {
+    @Override
+    public void onResult(@NonNull Try<List<Product>> result) {
+        if (result.getResult() != null) {
+            List<Product> recommendedProducts = result.getResult();
+        }
+        
+        if (result.getErrorCause() != null) {
+            Throwable cause = result.getErrorCause();
+            Log.e(TAG, "Error happened: " + cause.getMessage());
+        }
+    }
+});
+```
+
+###### Kotlin
+```kotlin
+val filter = RecommendationFilter.exclude("category").isValue("SHIRT")
+Emarsys.recommendProducts(RecommendationLogic.category(), listOf(filter)){
+    it.result?.let { result ->
+        val recommendedProducts = result.result
+    }
+    it.errorCause?.let { cause ->
+        Log.e(TAG, "Error happened: ${cause.message}")
+     }
+}
+```
+
+#### 5.9 trackRecommendationClick
+
+The Emarsys SDK doesn't track automatically __recommendationClicks__, so you have to call __manually__ `trackRecommendationClick` when an interaction happens with any of the recommended `products`.
+
+
+###### Java
+```java
+Emarsys.Predict.trackRecommendationClick(Product clickedProduct);
+```
+
+###### Kotlin
+```kotlin
+Emarsys.Predict.trackRecommendationClick(clickedProduct: Product)
 ```
 
 ### 6. DeepLink
