@@ -301,6 +301,11 @@ Emarsys.getInApp().setEventHandler(EventHandler() {
 Emarsys.inApp.setEventHandler { eventName, payload -> ...}
 ```
 
+# PILOT VERSION
+
+This Predict feature is still in pilot phase, please only use if you have a pilot agreement contract in place!
+If you need help with piloting, please contact István Szabó, PM of SDK @ Emarsys.
+
 ### 5. Predict
 
 We won't go into the details to introduce how Predict works, and what its capabilities are, rather we aim to explain the mapping between the Predict commands and our interface.
