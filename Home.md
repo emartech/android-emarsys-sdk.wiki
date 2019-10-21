@@ -36,7 +36,7 @@
 - [7. ApplicationCode and merchantId change](#7-ApplicationCode-and-merchantId-change)
 
 ### 1. First steps
-A Sample Application using the Emarsys SDK is available [here](https://github.com/emartech/android-emarsys-sdk/tree/master/sample). The Sample Application provides examples of how you can use the various features of the Emarsys SDK in a real application.
+A Sample Application using the Emarsys SDK is available [here](https://github.com/emartech/android-emarsys-sdk/tree/master/sample). The Sample Application provides examples of how you can use the various features of the Emarsys SDK in a real application and what steps are needed e.g. to be able to receive push messages.
 
 #### 1.1 Initialization
 To configure the SDK, you should do the following in the `onCreate` method in the **application class**:
