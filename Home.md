@@ -31,6 +31,7 @@
         - [5.8.3 limit](#583-limit)
         - [5.8.4 resultListener](#584-resultlistener)
     - [5.9 trackRecommendationClick](#59-trackrecommendationclick)
+    - [5.10 variants](#510-variants)
 - [6. DeepLink](#6-deeplink)
     - [6.1 Handle DeepLink tracking](#61-handle-deeplink-tracking)
 - [7. ApplicationCode and merchantId change](#7-ApplicationCode-and-merchantId-change)
@@ -423,6 +424,13 @@ This is a required parameter of the `recommendProducts` method.
 * `CATEGORY` - based on `categoryPath`
 * `ALSO_BOUGHT` - based on `itemViewId`
 * `POPULAR` - based on `categoryPath`
+* `PERSONAL` - based on current browsing and activity
+* `HOME` - based on most recent browsing behaviour
+
+> __`Note`__
+>  
+> For more information of the recommender logics, please visit [the official documentation](https://help.emarsys.com/hc/en-us/articles/115004662189-Web-Recommender-logics "The Official Documentation")
+
 
 You can pass the values to the chosen recommendation logic, but if you leave it empty the SDK handles it and uses the last tracked values.
 
@@ -504,6 +512,10 @@ Emarsys.getPredict().trackRecommendationClick(Product clickedProduct);
 ```kotlin
 Emarsys.predict.trackRecommendationClick(clickedProduct: Product)
 ```
+
+#### 5.10 variants
+
+Variants are used by the `HOME` and `PERSONAL` logic types. By adding a list of Strings used as suffixes to logic names, recommendations are grouped by the variants provided.
 
 ### 6. DeepLink
 

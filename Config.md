@@ -92,3 +92,38 @@ Emarsys.getConfig().getContactFieldId();
 ```kotlin
 Emarsys.config.contactFieldId
 ```
+
+#### hardwareId
+
+Provides what is the actual `hardwareId` used by the SDK
+###### Java
+```java
+Emarsys.getConfig().getHardwareId();
+```
+###### Kotlin
+```kotlin
+Emarsys.config.hardwareId
+```
+
+#### language
+
+Provides what is the actual `language` of the application
+###### Java
+```java
+Emarsys.getConfig().getLanguage();
+```
+###### Kotlin
+```kotlin
+Emarsys.config.language
+```
+#### notificationSettings
+
+Provides what is the actual `notificationSettings` set for the application
+###### Java
+```java
+Emarsys.getConfig().getNotificationSettings();
+```
+###### Kotlin
+```kotlin
+Emarsys.config.notificationSettings
+```
