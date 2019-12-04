@@ -1,5 +1,5 @@
 ## What is Config?
-Emarsys SDK now provides a solution for `applicationCode` and `merchantId` change in a convenient way without restarting the SDK.
+Emarsys SDK now provides a solution for `applicationCode` and `merchantId` change in a convenient way, without restarting the SDK.
 
 > `Note`
 >
@@ -12,11 +12,11 @@ Emarsys SDK now provides a solution for `applicationCode` and `merchantId` chang
    
 2. Turn off __Mobile Engage__ feature
 
-   Erase a previously set `applicationCode` and disable the feature by setting it to null
+   Erase a previously set `applicationCode` and disable the feature by setting it to null.
 
 3. Use a different `applicationCode`
 
-   Change a previously set `applicationCode` to a new one
+   Change a previously set `applicationCode` to a new one.
    
 #### Use cases of merchantId change
 1. Turn on __Predict__ feature
@@ -25,11 +25,11 @@ Emarsys SDK now provides a solution for `applicationCode` and `merchantId` chang
    
 2. Turn off __Predict__ feature
     
-   Erase a previously set `merchantId` and disable the feature by setting it to null
+   Erase a previously set `merchantId` and disable the feature by setting it to null.
    
 3. Use a different `merchantId`
 
-   Change a previously set `merchantId` to a new one
+   Change a previously set `merchantId` to a new one.
    
 
 #### changeApplicationCode
@@ -60,7 +60,7 @@ Emarsys.config.changeMerchantId(merchantId: String?)
 
 #### applicationCode
 
-Provides what is the actual `applicationCode` set in the SDK
+Provides what is the actual `applicationCode` set in the SDK.
 ###### Java
 ```java
 Emarsys.getConfig().getApplicationCode();
@@ -71,7 +71,7 @@ Emarsys.config.applicationCode
 ```
 #### merchantId
 
-Provides what is the actual `merchantId` set in the SDK
+Provides what is the actual `merchantId` set in the SDK.
 ###### Java
 ```java
 Emarsys.getConfig().getMerchantId();
@@ -83,7 +83,7 @@ Emarsys.config.merchantId
 
 #### contactFieldId
 
-Provides what is the actual `contactFieldId` set in the SDK
+Provides what is the actual `contactFieldId` set in the SDK.
 ###### Java
 ```java
 Emarsys.getConfig().getContactFieldId();
@@ -95,7 +95,7 @@ Emarsys.config.contactFieldId
 
 #### hardwareId
 
-Provides what is the actual `hardwareId` used by the SDK
+Provides what is the actual `hardwareId` used by the SDK.
 ###### Java
 ```java
 Emarsys.getConfig().getHardwareId();
@@ -107,7 +107,7 @@ Emarsys.config.hardwareId
 
 #### language
 
-Provides what is the actual `language` of the application
+Provides what is the actual `language` of the application.
 ###### Java
 ```java
 Emarsys.getConfig().getLanguage();
@@ -118,7 +118,7 @@ Emarsys.config.language
 ```
 #### notificationSettings
 
-Provides what is the actual `notificationSettings` set for the application
+Provides what is the actual `notificationSettings` set for the application.
 ###### Java
 ```java
 Emarsys.getConfig().getNotificationSettings();
