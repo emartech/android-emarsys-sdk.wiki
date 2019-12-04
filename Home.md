@@ -429,10 +429,10 @@ This is a required parameter of the `recommendProducts` method.
 
 > __`Note`__
 >  
-> For more information of the recommender logics, please visit [the official documentation](https://help.emarsys.com/hc/en-us/articles/115004662189-Web-Recommender-logics "The Official Documentation")
+> For more information of the recommender logics, please visit [the official documentation].(https://help.emarsys.com/hc/en-us/articles/115004662189-Web-Recommender-logics "The Official Documentation")
 
 
-You can pass the values to the chosen recommendation logic, but if you leave it empty the SDK handles it and uses the last tracked values.
+You can pass the values to the chosen recommendation logic, but if you leave it empty, the SDK handles it and uses the last tracked values.
 
 ##### 5.8.2 recommendationFilters
 
@@ -448,7 +448,7 @@ In every case there are four types of comparators you can use to compare your ch
 * `hasValue` - One of the `field` values is equal to `expectation value` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
 * `overlapsValues` - One or more of the `field` values are found in `expectation values` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
 
- For further information please check the predict [documentation](https://dev.emarsys.com/v2/web-extend-command-reference/web-extend-exclude "Documentation of Exclude feature")
+ For further information please check the [predict documentation](https://dev.emarsys.com/v2/web-extend-command-reference/web-extend-exclude "Documentation of Exclude feature").
  
 ##### 5.8.3 limit
 
