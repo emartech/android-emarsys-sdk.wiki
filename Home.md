@@ -410,7 +410,7 @@ With the Emarsys SDK you can ask for `product recommendations` based on differen
 
 > __`Note`__
 >  
-> `recommendProducts` __is also going to track__ the `value` attached to the `logic` on the backend, so no additional tracking needed when using recommendation!
+> `recommendProducts` __is also going to track__ the `value` attached to the `logic` on the backend, so no additional tracking needed when using recommendations!
 
 ##### 5.8.1 recommendationLogic
 
