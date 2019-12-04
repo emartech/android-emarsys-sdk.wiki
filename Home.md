@@ -406,7 +406,7 @@ Emarsys.predict.trackTag(eventName: String, attributes: Map<String,String>?)
 
 #### 5.8 recommendProducts
 
-With the Emarsys SDK you are able to ask for `product recommendations` based on different recommendation `logics`.
+With the Emarsys SDK you can ask for `product recommendations` based on different recommendation `logics`.
 
 > __`Note`__
 >  
