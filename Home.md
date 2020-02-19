@@ -9,6 +9,8 @@
     - [2.1 setPushToken](#21-setpushtoken)
     - [2.2 clearPushToken](#22-clearpushtoken)
     - [2.3 trackMessageOpen](#23-trackmessageopen)
+    - [2.4 setNotificationEventHandler](#24-setnotificationeventhandler)
+    - [2.5 setSilentMessageEventHandler](#25-setsilentmessageeventhandler)
 - [3. Inbox](#3-inbox)
     - [3.1 fetchNotifications](#31-fetchnotifications)
     - [3.2 resetBadgeCount](#32-resetbadgecount)
@@ -191,6 +193,36 @@ Emarsys.getPush().trackMessageOpen(Intent intent, CompletionListener completionL
 ###### Kotlin
 ```kotlin
 Emarsys.push.trackMessageOpen(intent: Intent, completionListener: CompletionListener? = null)
+```
+
+
+#### 2.4 setNotificationEventHandler
+In order to react to an event, triggered by a push notification message, you can register for it using the setNotificationEventHandler method.
+
+###### Java
+```java
+Emarsys.getPush().setNotificationEventHandler(EventHandler notificationEventHandler);
+```
+
+###### Kotlin
+```kotlin
+Emarsys.push.notificationEventHandler(notificationEventHandler: EventHandler)
+```
+
+
+#### 2.5 setSilentMessageEventHandler
+In order to react to an event triggered from the silent message, you can register for it using the `setSilentMessageEventHandler` method.
+The eventHandler is a callback for silent message event.
+
+
+###### Java
+```java
+Emarsys.getPush().setSilentMessageEventHandler(EventHandler silentMessageEventHandler);
+```
+
+###### Kotlin
+```kotlin
+Emarsys.push.silentMessageHandler(silentMessageEventHandler: EventHandler)
 ```
 
 ### 3. Inbox
