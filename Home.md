@@ -581,4 +581,4 @@ override fun onNewIntent(intent:Intent) {
 }
 ```
 ### 7. ApplicationCode and merchantId change
-Emarsys SDK provides a solution for applicationCode and merchantId change in a convenient way without restarting the SDK. Please check our Config [page](https://github.com/emartech/ios-emarsys-sdk/wiki/Config "Config") for more information.
+Emarsys SDK provides a solution for applicationCode and merchantId change in a convenient way without restarting the SDK. Please check our Config [page](https://github.com/emartech/android-emarsys-sdk/wiki/Config "Config") for more information.
