@@ -51,6 +51,10 @@ Emarsys.config.changeApplicationCode(applicationCode: String?, completionListene
 ```
 
 `contactFieldId` could also be changed in the same pattern, by defining it as a method parameter.
+> `Note`
+>
+> When `contactFieldId` has been changed, the SDK will log out the user and a `setContact(contactFieldValue)` must be called again with the correct `contactFieldValue`.
+
 ###### Java
 ```java
 Emarsys.getConfig().changeApplicationCode(String applicationCode, Int contactFieldId);
