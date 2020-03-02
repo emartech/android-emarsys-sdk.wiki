@@ -164,7 +164,7 @@ A call of `MobileEngage.appLogin` without parameters is no longer necessary. You
 
 ### appLogin(contactFieldId, contactFieldvalue)
 
-The workflow for linking a device to a contact was changed slightly. Instead of passing both the `contactFieldId` and the `contactFieldValue` when the user logs in, you now only need to send the *contactFieldValue*. The *contactFieldId* is set once during the configuration of the Emarsys SDK.
+The workflow for linking a device to a contact was changed slightly. Instead of passing both the `contactFieldId` and the `contactFieldValue` when the user logs in, you now only need to send the *contactFieldValue*. The *contactFieldId* is set once during the configuration of the Emarsys SDK. The *contactFieldId* is the Field ID in the Emarsys contact database of the field created for identifying mobile users. Check out [this guideline](https://help.emarsys.com/hc/en-us/articles/360004418234-Advanced-topics-Contact-authentication-from-mobile-devices) for more details.
 ###### Java
 ```java
 MobileEngage.appLogin(contactFieldId, contactFieldvalue)
