@@ -173,7 +173,7 @@ MobileEngage.appLogin(contactFieldId, contactFieldvalue)
 ```java
 EmarsysConfig config = new EmarsysConfig.Builder()
   ...
-  .contactFieldId(FieldId_for_externalID)
+  .contactFieldId(fieldId_for_identifying_mobile_users)
   ...
   .build();
 
@@ -189,7 +189,7 @@ MobileEngage.appLogin(contactFieldId, contactFieldvalue)
 ```kotlin
 val config = EmarsysConfig.Builder()
   ...
-  .contactFieldId(FieldId_for_externalID)
+  .contactFieldId(fieldId_for_identifying_mobile_users)
   ...
   .build()
   
