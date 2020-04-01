@@ -11,32 +11,42 @@
     - [2.3 trackMessageOpen](#23-trackmessageopen)
     - [2.4 setNotificationEventHandler](#24-setnotificationeventhandler)
     - [2.5 setSilentMessageEventHandler](#25-setsilentmessageeventhandler)
-- [3. Inbox](#3-inbox)
-    - [3.1 fetchNotifications](#31-fetchnotifications)
-    - [3.2 resetBadgeCount](#32-resetbadgecount)
-    - [3.3 trackNotificationOpen](#33-tracknotificationopen)
-- [4. InApp](#4-inapp)
-    - [4.1 pause](#41-pause)
-    - [4.2 resume](#42-resume)
-    - [4.3 setEventHandler](#43-seteventhandler)
-- [5. Predict](#5-predict)
-    - [5.1 Initialization](#51-initialization)
-    - [5.2 trackCart](#52-trackcart)
-    - [5.3 trackPurchase](#53-trackpurchase)
-    - [5.4 trackItemView](#54-trackitemview)
-    - [5.5 trackCategoryView](#55-trackcategoryview)
-    - [5.6 trackSearchTerm](#56-tracksearchterm)
-    - [5.7 trackTag](#57-tracktag)
-    - [5.8 recommendProducts](#58-recommendproducts)
-        - [5.8.1 recommendationLogic](#581-recommendationlogic)
-        - [5.8.2 recommendationFilters](#582-recommendationfilters)
-        - [5.8.3 limit](#583-limit)
-        - [5.8.4 resultListener](#584-resultlistener)
-    - [5.9 trackRecommendationClick](#59-trackrecommendationclick)
-    - [5.10 variants](#510-variants)
-- [6. DeepLink](#6-deeplink)
-    - [6.1 Handle DeepLink tracking](#61-handle-deeplink-tracking)
-- [7. ApplicationCode and merchantId change](#7-ApplicationCode-and-merchantId-change)
+- [3. InApp](#3-inapp)
+    - [3.1 pause](#31-pause)
+    - [3.2 resume](#32-resume)
+    - [3.3 setEventHandler](#33-seteventhandler)
+- [4. Predict](#4-predict)
+    - [4.1 Initialization](#41-initialization)
+    - [4.2 trackCart](#42-trackcart)
+    - [4.3 trackPurchase](#43-trackpurchase)
+    - [4.4 trackItemView](#44-trackitemview)
+    - [4.5 trackCategoryView](#45-trackcategoryview)
+    - [4.6 trackSearchTerm](#46-tracksearchterm)
+    - [4.7 trackTag](#47-tracktag)
+    - [4.8 recommendProducts](#48-recommendproducts)
+        - [4.8.1 recommendationLogic](#481-recommendationlogic)
+        - [4.8.2 recommendationFilters](#482-recommendationfilters)
+        - [4.8.3 limit](#483-limit)
+        - [4.8.4 resultListener](#484-resultlistener)
+    - [4.9 trackRecommendationClick](#49-trackrecommendationclick)
+    - [4.10 variants](#410-variants)
+- [5. DeepLink](#5-deeplink)
+    - [5.1 Handle DeepLink tracking](#51-handle-deeplink-tracking)
+- [6. ApplicationCode and merchantId change](#6-ApplicationCode-and-merchantId-change)
+- [7. Inbox](#7-inbox)
+    - [7.1 Device Centric Inbox](#71-device-centric-inbox) 
+        - [7.1.1 fetchNotifications](#711-fetchnotifications)
+        - [7.1.2 resetBadgeCount](#712-resetbadgecount)
+        - [7.1.3 trackNotificationOpen](#713-tracknotificationopen)
+    - [7.2 MessageInbox](#72-messageinbox) 
+        - [7.2.1 fetchMessages](#721-fetchmessages)
+        - [7.2.2 addTag](#722-addtag)
+        - [7.2.3 removeTag](#723-removetag)
+- [8. Geofence](#8-geofence)
+    - [8.1 enable](#81-enable)
+    - [8.2 disable](#82-disable)
+    - [8.3 isEnabled](#83-isenabled)
+    - [8.4 setEventHandler](#84-seteventhandler)
 
 ### 1. First steps
 A Sample Application using the Emarsys SDK is available [here](https://github.com/emartech/android-emarsys-sdk/tree/master/sample). The Sample Application provides examples of how you can use the various features of the Emarsys SDK in a real application and what steps are needed e.g. to be able to receive push messages.
@@ -151,6 +161,14 @@ Emarsys.trackCustomEvent(eventName: String, attributes: Map<String, String>?, co
 
 ### 2. Push
 
+> __`Note`__
+>  
+> The SDK sends an AppEvent action on every interaction with the push notification. (buttons click or click on the push itself)
+>
+> Event name is: `push:click`, and the payload is the whole rootParameters.
+>
+> If the push also contains an AppEvent, then the callback will be called twice, where the first one will be the `push:clicked`.
+
 #### 2.1 setPushToken
 The Emarsys SDK automatically handles `setPushToken` for the device and it is recommended to leave this to the SDK. However if you have your custom implementation of  [MessagingService](https://github.com/emartech/android-emarsys-sdk#java), please use the `setPushToken()` method, where [CompletionListener](#12-completionlistener) parameter is optional, to set the `pushToken`.
 
@@ -225,73 +243,8 @@ Emarsys.getPush().setSilentMessageEventHandler(EventHandler silentMessageEventHa
 Emarsys.push.silentMessageHandler(silentMessageEventHandler: EventHandler)
 ```
 
-### 3. Inbox
-> __`Under Development`__
-> Please be aware that the Inbox feature is under development and therefore should not be included in any SDK integration at present. We estimate that we will be able to accept pilot clients for this feature by Q3 2020.
-
-#### 3.1 fetchNotifications
-In order to receive the inbox content, you can use the `fetchNotifications` method.
-
-###### Java
-```java
-Emarsys.getInbox().fetchNotifications(new ResultListener<Try<NotificationInboxStatus>>() {
-    @Override
-    public void onResult(@NonNull
-    Try<NotificationInboxStatus> result) {
-        if (result.getResult() != null) {
-            NotificationInboxStatus inboxStatus = result.getResult();
-            Log.i(TAG, "Badge count: " + inboxStatus.badgeCount);
-        }
-        if (result.getErrorCause() != null) {
-            Throwable cause = result.getErrorCause();
-            Log.e(TAG, "Error happened: " + cause.getMessage());
-        }
-    }
-});
-```
-
-###### Kotlin
-```kotlin 
-    Emarsys.inbox.fetchNotifications { result ->
-        result.result?.let { inboxStatus ->
-            Log.i(TAG, "Badge count: ${inboxStatus.badgeCount}")
-        }
-        result.errorCause?.let {
-            Log.e(TAG, "Error happened: ${it.message}")
-        }
-    }
-```
-
-#### 3.2 resetBadgeCount
-
-When your user opened the application inbox, you might want to reset the unread count (badge). To do so, you can use the `resetBadgeCount` method with an optional [CompletionListener](#12-completionlistener).
-
-###### Java
-```java
-Emarsys.getInbox().resetBadgeCount(CompletionListener completionListener);
-```
-
-###### Kotlin
-```kotlin
-Emarsys.inbox.resetBadgeCount(completionListener: CompletionListener? = null)
-```
-
-#### 3.3 trackNotificationOpen
-
-To track the notification opens in inbox, use the following `trackNotificationOpen` method, where the `notification` that is being viewed is required, but the [CompletionListener](#12-completionlistener) is optional.
-
-###### Java
-```java
-Emarsys.getInbox().trackNotificationOpen(Notification notification, CompletionListener completionListener);
-```
-
-###### Kotlin
-```kotlin
-Emarsys.inbox.trackNotificationOpen(notification: Notification, completionListener: CompletionListener? = null)
-```
-
-### 4. InApp
-#### 4.1 pause
+### 3. InApp
+#### 3.1 pause
 When a critical activity starts and should not be interrupted by InApp, use `pause` to pause InApp messages.
 
 ###### Java
@@ -304,7 +257,7 @@ Emarsys.getInApp().pause();
 Emarsys.inApp.pause()
 ```
 
-#### 4.2 resume
+#### 3.2 resume
 
 In order to show inApp messages after being paused, use the `resume` method.
 
@@ -318,7 +271,7 @@ Emarsys.getInApp().resume();
 Emarsys.inApp.resume()
 ```
 
-#### 4.3 setEventHandler
+#### 3.3 setEventHandler
 
 In order to react to an event, triggered from the InApp message, you can register for it using the `setEventHandler` method.
 
@@ -338,7 +291,7 @@ Emarsys.getInApp().setEventHandler(EventHandler() {
 Emarsys.inApp.setEventHandler { eventName, payload -> ...}
 ```
 
-### 5. Predict
+### 4 Predict
 
 ### PILOT VERSION
 > __`Note`__
@@ -347,12 +300,12 @@ Emarsys.inApp.setEventHandler { eventName, payload -> ...}
 We won't go into the details to introduce how Predict works, and what its capabilities are, rather we aim to explain the mapping between the Predict commands and our interface.
 Please visit Predict's [documentation](https://dev.emarsys.com/v2/web-extend-command-reference "Predict documentation") for more information.
 
-#### 5.1 Initialization
+#### 4.1 Initialization
 To use the Predict functionality you have to setup your `merchantId` during the initialization of the SDK.
 In order to track Predict events, you can use the methods available on our Predict interface.
 
 
-#### 5.2 trackCart
+#### 4.2 trackCart
 When you want to track the cart items in the basket, you can call the `trackCart` method with a list of CartItems. `CartItem` is an interface
 that can be used in your application for your own CartItems and then simply use the same items with the SDK.
 
@@ -366,7 +319,7 @@ Emarsys.getPredict().trackCart(List<CartItem> items);
 Emarsys.predict.trackCart(items: List<CartItem>)
 ```
 
-#### 5.3 trackPurchase
+#### 4.3 trackPurchase
 
 To report a purchase event, you should call `trackPurchase` with the items purchased and with an `orderId`.
 
@@ -380,7 +333,7 @@ Emarsys.getPredict().trackPurchase(String orderId, List<CartItem> items);
 Emarsys.predict.trackPurchase(orderId: String, items: List<CartItem>)
 ```
 
-#### 5.4 trackItemView
+#### 4.4 trackItemView
 
 If an item was viewed, use the `trackItemView` method with an `itemId` as required parameter.
 
@@ -394,7 +347,7 @@ Emarsys.getPredict().trackItemView(String itemId);
 Emarsys.predict.trackItemView(itemId: String)
 ```
 
-#### 5.5 trackCategoryView
+#### 4.5 trackCategoryView
 
 When the user navigates between the categories, you should call `trackCategoryView` in every navigation. Be aware to send `categoryPath`
 in the required format. Please visit [Predict's documentation]((https://dev.emarsys.com/v2/web-extend-command-reference) "Predict documentation") for more information .
@@ -409,7 +362,7 @@ Emarsys.getPredict().trackCategoryView(String categoryPath)
 Emarsys.predict.trackCategoryView(categoryPath: String)
 ```
 
-#### 5.6 trackSearchTerm
+#### 4.6 trackSearchTerm
 
 To report search terms entered by the contact, use `trackSearchTerm` method.
 
@@ -423,7 +376,7 @@ Emarsys.getPredict().trackSearchTerm(String searchTerm)
 Emarsys.predict.trackSearchTerm(searchTerm: String)
 ```
 
-#### 5.7 trackTag
+#### 4.7 trackTag
 
 To track custom tags, use the `trackTag` method, where, the `eventName` parameter is required, but the `attributes` is optional.
 
@@ -437,7 +390,7 @@ Emarsys.getPredict().trackTag(String eventName, Map<String,String> attributes);
 Emarsys.predict.trackTag(eventName: String, attributes: Map<String,String>?)
 ```
 
-#### 5.8 recommendProducts
+#### 4.8 recommendProducts
 
 With the Emarsys SDK you can ask for `product recommendations` based on different recommendation `logics`.
 
@@ -445,7 +398,7 @@ With the Emarsys SDK you can ask for `product recommendations` based on differen
 >  
 > `recommendProducts` __is also going to track__ the `value` attached to the `logic` on the backend, so no additional tracking needed when using recommendations!
 
-##### 5.8.1 recommendationLogic
+##### 4.8.1 recommendationLogic
 
 This is a required parameter of the `recommendProducts` method.
 
@@ -467,7 +420,7 @@ This is a required parameter of the `recommendProducts` method.
 
 You can pass the values to the chosen recommendation logic, but if you leave it empty, the SDK handles it and uses the last tracked values.
 
-##### 5.8.2 recommendationFilters
+##### 4.8.2 recommendationFilters
 
 This is an optional parameter of the `recommendProducts` method.
 
@@ -483,7 +436,7 @@ In every case there are four types of comparators you can use to compare your ch
 
  For further information please check the [predict documentation](https://dev.emarsys.com/v2/web-extend-command-reference/web-extend-exclude "Documentation of Exclude feature").
  
-##### 5.8.3 limit
+##### 4.8.3 limit
 
 This is an optional parameter of the `recommendProducts` method.
 
@@ -491,7 +444,7 @@ You can limit the number of recommended `products` received by defining a limit.
 This is an optional parameter, by default its value is `5`.
 
 
-##### 5.8.4 resultListener
+##### 4.8.4 resultListener
 
 This is a required parameter of the `recommendProducts` method.
 
@@ -531,7 +484,7 @@ Emarsys.predict.recommendProducts(RecommendationLogic.category(), listOf(filter)
 }
 ```
 
-#### 5.9 trackRecommendationClick
+#### 4.9 trackRecommendationClick
 
 The Emarsys SDK doesn't track automatically __recommendationClicks__, so you have to call __manually__ `trackRecommendationClick` when an interaction happens with any of the recommended `products`.
 
@@ -546,17 +499,17 @@ Emarsys.getPredict().trackRecommendationClick(Product clickedProduct);
 Emarsys.predict.trackRecommendationClick(clickedProduct: Product)
 ```
 
-#### 5.10 variants
+#### 4.10 variants
 
 Variants are used by the `HOME` and `PERSONAL` logic types. By adding a list of Strings used as suffixes to logic names, recommendations are grouped by the variants provided.
 
-### 6. DeepLink
+### 5. DeepLink
 
 > __`Note`__
 >  
 > Please check our DeepLink [page](https://github.com/emartech/android-emarsys-sdk/wiki/DeepLink "DeepLink") for more information.
 
-#### 6.1 Handle DeepLink tracking
+#### 5.1 Handle DeepLink tracking
 The Emarsys SDK automatically tracks email link clicks that open the application directly in most use cases, with only one exception: manual tracking is needed when your Activity has onNewIntent overridden. In that case, you can track the deep link using the `trackDeepLink` method like below:
 
 ###### Java
@@ -571,6 +524,7 @@ protected void onNewIntent(Intent intent) {
          ...               
          }
     );
+    }
 }
 ```
 
@@ -581,5 +535,204 @@ override fun onNewIntent(intent:Intent) {
     Emarsys.trackDeepLink(this, intent) {throwable -> ...}
 }
 ```
-### 7. ApplicationCode and merchantId change
+### 6. ApplicationCode and merchantId change
 Emarsys SDK provides a solution for applicationCode and merchantId change in a convenient way without restarting the SDK. Please check our Config [page](https://github.com/emartech/android-emarsys-sdk/wiki/Config "Config") for more information.
+
+
+### 7. Inbox
+> __`Under Development`__
+> Please be aware that the Inbox feature is under development and therefore should not be included in any SDK integration at present. We estimate that we will be able to accept pilot clients for this feature by Q3 2020.
+
+### 7.1 Device Centric Inbox
+
+#### 7.1.1 fetchNotifications
+In order to receive the inbox content, you can use the `fetchNotifications` method.
+
+###### Java
+```java
+Emarsys.getInbox().fetchNotifications(new ResultListener<Try<NotificationInboxStatus>>() {
+    @Override
+    public void onResult(@NonNull
+    Try<NotificationInboxStatus> result) {
+        if (result.getResult() != null) {
+            NotificationInboxStatus inboxStatus = result.getResult();
+            Log.i(TAG, "Badge count: " + inboxStatus.badgeCount);
+        }
+        if (result.getErrorCause() != null) {
+            Throwable cause = result.getErrorCause();
+            Log.e(TAG, "Error happened: " + cause.getMessage());
+        }
+    }
+});
+```
+
+###### Kotlin
+```kotlin 
+    Emarsys.inbox.fetchNotifications { result ->
+        result.result?.let { inboxStatus ->
+            Log.i(TAG, "Badge count: ${inboxStatus.badgeCount}")
+        }
+        result.errorCause?.let {
+            Log.e(TAG, "Error happened: ${it.message}")
+        }
+    }
+```
+
+#### 7.1.2 resetBadgeCount
+
+When your user opened the application inbox, you might want to reset the unread count (badge). To do so, you can use the `resetBadgeCount` method with an optional [CompletionListener](#12-completionlistener).
+
+###### Java
+```java
+Emarsys.getInbox().resetBadgeCount(CompletionListener completionListener);
+```
+
+###### Kotlin
+```kotlin
+Emarsys.inbox.resetBadgeCount(completionListener: CompletionListener? = null)
+```
+
+#### 7.1.3 trackNotificationOpen
+
+To track the notification opens in inbox, use the following `trackNotificationOpen` method, where the `notification` that is being viewed is required, but the [CompletionListener](#12-completionlistener) is optional.
+
+###### Java
+```java
+Emarsys.getInbox().trackNotificationOpen(Notification notification, CompletionListener completionListener);
+```
+
+###### Kotlin
+```kotlin
+Emarsys.inbox.trackNotificationOpen(notification: Notification, completionListener: CompletionListener? = null)
+```
+
+### 7.2 MessageInbox
+
+User centric inbox solution.
+
+#### 7.2.1 fetchMessages
+In order to receive the messageInbox content, you can use the `fetchMessages` method.
+###### Java
+```java
+Emarsys.getMessageInbox().fetchMessages(result -> {
+    if (result.getResult() != null) {
+        InboxResult inboxResult = result.getResult();
+        Log.i(TAG, "Inbox result: " + inboxResult.toString());
+    }
+    if (result.getErrorCause() != null) {
+        Throwable cause = result.getErrorCause();
+        Log.e(TAG, "Error happened: " + cause.getMessage());
+    }
+});
+```
+###### Kotlin
+```kotlin
+Emarsys.messageInbox.fetchMessages {
+    it.result?.let { notificationStatus ->
+        notificationStatus.messages.forEach { notification ->
+            Log.i(TAG, "Messages: ${notification.title}")
+        }
+    }
+    it.errorCause?.let { cause ->
+        Log.e("Error fetching messages: ${cause.message}")
+    }
+}
+```
+
+#### 7.2.2 addTag
+To label a message with a tag, you can use `addTag` method. (for example: "READ", "SEEN" etc)
+###### Java
+```java
+Emarsys.getMessageInbox().addTag(String tag, String messageId, CompletionListener completionListener);
+```
+###### Kotlin
+```kotlin
+Emarsys.messageInbox.addTag(tag: String, message: String, completionListener: CompletionListener? = null);
+```
+
+#### 7.2.3 removeTag
+To remove a label from a message, you can use `removeTag` method.
+###### Java
+```java
+Emarsys.getMessageInbox().removeTag(String tag, String messageId, CompletionListener completionListener? = null);
+```
+###### Kotlin
+```kotlin
+Emarsys.messageInbox.removeTag(tag: String, message: String, completionListener: CompletionListener);
+```
+
+
+### 8. Geofence
+
+### PILOT VERSION
+ 
+This Geofence feature is still in pilot phase, please only use if you have a pilot agreement contract in place! If you need help with piloting, please contact István Szabó, PM of SDK @ Emarsys.
+
+
+Geofence makes it available to trigger certain actions based on the users location. When the user enters a predefined region 
+(represented by latitude, longitude and radius) EmarsysSDK fires a customEvent which can trigger an action, for example a push notification. 
+This requires permission for background locations from the user.
+
+> `Note`
+>
+> Based on our experiences so far, the accuracy of geofencing is inconsistent and can be different based on device types and the environment of usage.
+> We recommend to use at least 100m of radius, to ensure that the triggers happen.
+> Based on the Android documentation only 100 geofences/app can be used, so please be aware that our current geofencing solution only works well when there are no other geofencing solution used by the application.
+
+
+### Requirements
+For the location permissions the applications AndroidManifest.xml must be extended with the following permissions:
+```xml
+<uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+```
+Make sure that your app is requesting the required permissions from the user. 
+
+#### 8.1 enable
+The `enable` method is responsible for the activation of this feature
+
+###### Java
+```java
+Emarsys.getGeofence().enable(CompletionListener completionListener);
+```
+###### Kotlin
+```kotlin
+Emarsys.geofence.enable(completionListener: CompletionListener? = null)
+```
+
+#### 8.2 disable
+The `disable` method is responsible for disabling this feature
+
+###### Java
+```java
+Emarsys.getGeofence().disable();
+```
+###### Kotlin
+```kotlin
+Emarsys.geofence.disable()
+```
+
+#### 8.3 isEnabled
+The `isEnabled` method returns if the geofencing is currently enabled or not
+
+###### Java
+```java
+Emarsys.getGeofence().isEnabled();
+```
+###### Kotlin
+```kotlin
+Emarsys.geofence.isEnabled()
+```
+
+#### 8.4 setEventHandler
+In order to react to an event triggered by a geofence, you can register for it using the `setEventHandler` method.
+The eventHandler is a callback for a Geofence event.
+###### Java
+```java
+Emarsys.getGeofence().setGeofenceEventHandler(EventHandler geofenceEventHandler);
+```
+
+###### Kotlin
+```kotlin
+Emarsys.geofence.geofenceEventHandler(geofenceEventHandler: EventHandler)
+```
