@@ -120,7 +120,7 @@ public void onCompleted(@Nullable Throwable errorCause) {
 ```
 
 #### 1.3 setContact
-After application setup is finished, you can use `setContact` method to identify the user with a `contactFieldValue`. Without `setContact` all events will be tracked as anonymous usage. Please note that `contactFieldValue` parameter is required, but the [CompletionListener](#32-completionlistener) is optional.
+After application setup is finished, you can use `setContact` method to identify the user with a `contactFieldValue`. Without `setContact` all events will be tracked as anonymous usage using anonymous contacts for Mobile Engage and will rely on visitor cookies in case of Predict. Please note that `contactFieldValue` parameter is required, but the [CompletionListener](#32-completionlistener) is optional.
 
 ###### Java
 ```java
