@@ -1,5 +1,5 @@
 #### Contents
-- [When do we increase the minimum Android version requeired for the SDK?](#when-do-we-increase-the-minimum-android-version-required-for-the-SDK)
+- [When do we increase the minimum Android version required for the SDK?](#when-do-we-increase-the-minimum-android-version-required-for-the-SDK)
 - [Which version of the SDK do we support?](#which-version-of-the-SDK-do-we-support)
 - [Can the Emarsys Mobile SDK be integrated with React Native apps?](#can-the-Emarsys-Mobile-SDK-be-integrated-with-React-Native-apps)
 - [The Firebase dependencies are outdated in the Emarsys SDK. When will you release a new version with up-to-date dependencies?](#the-firebase-dependencies-are-outdated-in-the-emarsys-sdk--when-will-you-release-a-new-version-with-up-to-date-dependencies)
