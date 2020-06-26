@@ -16,6 +16,8 @@ Trying to support reaching a large portion of the Android device base while also
 
 Android version distribution 2019.08
 
+| Version | Percentage |
+| --- | --- |
 | 9.0.0	| 40.64% |
 | 8.1.0	| 14.29% | 
 | 8.0.0	| 11.63% |
