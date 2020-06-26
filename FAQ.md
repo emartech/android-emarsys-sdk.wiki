@@ -14,7 +14,27 @@
 
 Trying to support reaching a large portion of the Android device base while also increasing the quality and efficiency of the SDK by incorporating newer and newer platform features is a delicate balancing act. We track our own SDK user base and if the share of a given API level falls below 3%, we may increase the minimum API level and cease supporting devices running an API level having less than 3% share. When this happens we issue a notice at least 3 month in advance about the planned change in platform support. To be transparent, we publish updates of the device level statistics from our user base here.
 
-Android version distribution 2019.08
+Android version distribution 2020.05:
+
+| Version | Percentage |
+| --- | --- |
+| 9.0.0	| 36.82% |
+| 10.0.0 | 23.01% |
+| 8.0.0 | 10.77% |
+| 8.1.0 | 7.52% |
+| 7.0.0 | 6.67% |
+| 6.0.0 | 5.81% |
+| 6.0.1 | 3.52% |
+| 7.1.1 | 2.24% |
+| 5.1.1 | 1.40% |
+| 7.1.2 | 0.82% |
+| 5.1.0 | 0.59% |
+| 5.0.2 | 0.31% |
+| 5.0.0 | 0.12% |
+| 5.0.1 | 0.11% |
+| 4.4.2 | 0.10% |
+
+Android version distribution 2019.08:
 
 | Version | Percentage |
 | --- | --- |
