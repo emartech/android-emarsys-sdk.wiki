@@ -9,6 +9,10 @@ Emarsys SDK now provides a solution for `applicationCode`, `contactFieldId` and 
 1. Turn on __Mobile Engage__ feature
 
    There was no `applicationCode` set in the SDK before and with `Config` it can be set from null to a valid code.
+
+> __`Note`__
+>
+> In that case when the SDK was setup with null `applicationCode`, the developer is responsible to call `setPushToken` with the valid pushToken if it was received during when the SDK was in inactive state
    
 2. Turn off __Mobile Engage__ feature
 
