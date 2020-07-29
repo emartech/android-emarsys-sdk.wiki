@@ -11,6 +11,8 @@
     - [2.3 trackMessageOpen](#23-trackmessageopen)
     - [2.4 setNotificationEventHandler](#24-setnotificationeventhandler)
     - [2.5 setSilentMessageEventHandler](#25-setsilentmessageeventhandler)
+    - [2.6 setNotificationInformationListener](#26-setnotificationinformationlistener)
+    - [2.7 setSilentNotificationInformationListener](#27-setsilentnotificationinformationlistener)
 - [3. InApp](#3-inapp)
     - [3.1 pause](#31-pause)
     - [3.2 resume](#32-resume)
@@ -241,6 +243,36 @@ Emarsys.getPush().setSilentMessageEventHandler(EventHandler silentMessageEventHa
 ###### Kotlin
 ```kotlin
 Emarsys.push.silentMessageHandler(silentMessageEventHandler: EventHandler)
+```
+
+
+#### 2.6 setNotificationInformationListener
+In case you need information about the received message, you can set your `NotificationInformationListener` implementation as a callback to our Emarsys.push and we will call the method of the listener with a NotificationInformation object.
+
+
+###### Java
+```java
+Emarsys.getPush().setNotificationInformationListener(NotificationInformationListener notificationInformationListener);
+```
+
+###### Kotlin
+```kotlin
+Emarsys.push.notificationInformationListener(notificationInformationListener: NotificationInformationListener)
+```
+
+
+#### 2.7 setSilentNotificationInformationListener
+In case you need information about the received message, you can set your `NotificationInformationListener` implementation as a callback to our Emarsys.push and we will call the method of the listener with a NotificationInformation object.
+
+
+###### Java
+```java
+Emarsys.getPush().setSilentNotificationInformationListener(NotificationInformationListener silentNotificationInformationListener);
+```
+
+###### Kotlin
+```kotlin
+Emarsys.push.silentNotificationInformationListener(silentNotificationInformationListener: NotificationInformationListener)
 ```
 
 ### 3. InApp

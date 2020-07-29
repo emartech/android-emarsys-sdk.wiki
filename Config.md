@@ -6,6 +6,12 @@ Emarsys SDK now provides a solution for `applicationCode`, `contactFieldId` and 
 > Please keep in mind, if any error occurs during the change process the involved feature will be turned off.
 
 #### Use cases of applicationCode change
+
+> `Note`
+>
+> When `changeApplicationCode` has been called, the SDK will log out the user and a `setContact(contactFieldValue)` must be called again with the correct `contactFieldValue`.
+
+
 1. Turn on __Mobile Engage__ feature
 
    There was no `applicationCode` set in the SDK before and with `Config` it can be set from null to a valid code.
@@ -55,9 +61,6 @@ Emarsys.config.changeApplicationCode(applicationCode: String?, completionListene
 ```
 
 `contactFieldId` could also be changed in the same pattern, by defining it as a method parameter.
-> `Note`
->
-> When `contactFieldId` has been changed, the SDK will log out the user and a `setContact(contactFieldValue)` must be called again with the correct `contactFieldValue`.
 
 ###### Java
 ```java
