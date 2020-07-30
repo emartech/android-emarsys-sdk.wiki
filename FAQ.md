@@ -9,7 +9,7 @@
 - [Missing Push tokens](#missing-push-tokens)
 - [Missing messageOpen events](#missing-messageopen-events)
 - [What happens with the SDK events when the device is offline?](#What-happens-with-the-SDK-events-when-the-device-is-offline)
-- [What data is collected automatically by the Emarsys SDK?](#What-data-is-collected-automatically-by-the Emarsys-SDK)
+
 
 #### When do we increase the minimum Android version required for the SDK?
 
