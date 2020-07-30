@@ -119,7 +119,7 @@ In addition make sure that in `AndroidManifest.xml` you register your own custom
 
 
 
-#### I get a 'Could not find firebase-core' error in gradle when trying to integrate the SDK.
+#### I get a 'Could not find firebase-core' error in gradle when trying to integrate the SDK
 
 This is not a Emarsys, but a Firebase issue, consult the Firebase [documentation](https://firebase.google.com/docs/cloud-messaging/android/client "FCM Documentation") to solve the problem.
 
