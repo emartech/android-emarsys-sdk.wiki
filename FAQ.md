@@ -141,11 +141,10 @@ Make sure you registered our `EmarsysMessagingService` in your `AndroidManifest.
 Emarsys SDK features an offline queue. All SDK events including e.g. logins, logouts, custom events, Predict related view and click events and requests enter this queue first. As long as the device is online, this queue is processed and events get sent to the backend continuously. While the device is offline, the queue stores the SDK events temporarily and when the SDK detects that network connectivity is back, it restarts the event sending. The events stay in the queue until response from the server is received, so the SDK can resend events in case a network error or a timeout occurs during sending or the server responds with a recoverable error code. If the server responds with a non-recoverable error code, e.g. authentication failure, the event is discarded.
 
 #### What data is collected automatically by the Emarsys SDK?
-
 For globally available features:
 * push: open and action button click events
 * in-app: view and action button click events
 * trackDeepLink events but only in case your Activity has no onNewIntent overriden
 
-For feature requiring pilot agreement:
+For features requiring pilot agreement:
 * geofence: enter events
