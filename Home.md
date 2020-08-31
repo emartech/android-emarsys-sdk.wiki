@@ -334,7 +334,7 @@ In-App message, that takes place in the application's view hierarchy. Multiple i
 There are three ways to implement the inline In-App.
   - First way is from XML, this way onAppEventListener, onCompletionListener and onCloseListener cannot be set.
   - Secondly is completely from code, this way it could be set up by its constructor.
-  - The last one is the mixed setup, for this the view could be created XML, then the listeners should be set by code.
+  - The last one is the mixed setup, for this the view could be created in XML, then the listeners should be set by code.
 
 ##### 3.2.1 loadInAppWithViewId
 In order to load the inline In-App, the `loadInApp` must be called with the corresponding viewId. When the view is created from XML and this value has been set, this call is unnecessary.
