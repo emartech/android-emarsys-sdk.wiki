@@ -14,11 +14,11 @@
     - [2.6 setNotificationInformationListener](#26-setnotificationinformationlistener)
     - [2.7 setSilentNotificationInformationListener](#27-setsilentnotificationinformationlistener)
 - [3. InApp](#3-inapp)
-    - [3.1 Overlay In-App](#31-overlay-inapp)
-        - [3.1 pause](#31-pause)
-        - [3.2 resume](#32-resume)
-        - [3.3 setEventHandler](#33-seteventhandler)
-    - [3.2 Inline In-App](#32-inline-inapp)
+    - [3.1 Overlay In-App](#31-overlay-in-app)
+        - [3.1.1 pause](#311-pause)
+        - [3.1.2 resume](#312-resume)
+        - [3.1.3 setEventHandler](#313-seteventhandler)
+    - [3.2 Inline In-App](#32-inline-in-app)
 - [4. Predict](#4-predict)
     - [4.1 Initialization](#41-initialization)
     - [4.2 trackCart](#42-trackcart)
@@ -124,7 +124,7 @@ public void onCompleted(@Nullable Throwable errorCause) {
 ```
 
 #### 1.3 setContact
-After application setup is finished, you can use `setContact` method to identify the user with a `contactFieldValue`. Without `setContact` all events will be tracked as anonymous usage using anonymous contacts for Mobile Engage and will rely on visitor cookies in case of Predict. Please note that `contactFieldValue` parameter is required, but the [CompletionListener](#32-completionlistener) is optional.
+After the application setup is finished, you can use `setContact` method to identify the user with a `contactFieldValue`. Without `setContact` all events will be tracked as anonymous usage using anonymous contacts for Mobile Engage and will rely on visitor cookies in case of Predict. Please note that `contactFieldValue` parameter is required, but the [CompletionListener](#32-completionlistener) is optional.
 
 ###### Java
 ```java
@@ -192,7 +192,7 @@ If you want to remove `pushToken` for the Contact, please use `clearPushToken()`
 > __`Note`__
 >  
 > To use `clearPushToken` you have to disable the automatic setPushTokenHandling, using `disableAutomaticPushTokenSending` during the setup or the SDK is going to eventually set a new push token automatically.
-> Please consider that in this case you have to set the push token manually, like in the [MyMessagingService example](https://github.com/emartech/android-emarsys-sdk#22-firebase "MyMessagingService").
+> Please consider that in this case, you have to set the push token manually, like in the [MyMessagingService example](https://github.com/emartech/android-emarsys-sdk#22-firebase "MyMessagingService").
 
 ###### Java
 ```java
@@ -233,8 +233,8 @@ Emarsys.push.notificationEventHandler(notificationEventHandler: EventHandler)
 
 
 #### 2.5 setSilentMessageEventHandler
-In order to react to an event triggered from the silent message, you can register for it using the `setSilentMessageEventHandler` method.
-The eventHandler is a callback for silent message event.
+In order to react to an event triggered by the silent message, you can register for it using the `setSilentMessageEventHandler` method.
+The eventHandler is a callback for a silent message event.
 
 
 ###### Java
@@ -278,8 +278,8 @@ Emarsys.push.silentNotificationInformationListener(silentNotificationInformation
 ```
 
 ### 3. InApp
-#### 3.2 Overlay In-App
-#### 3.1 pause
+#### 3.1 Overlay In-App
+#### 3.1.1 pause
 When a critical activity starts and should not be interrupted by InApp, use `pause` to pause InApp messages.
 
 ###### Java
@@ -292,7 +292,7 @@ Emarsys.getInApp().pause();
 Emarsys.inApp.pause()
 ```
 
-#### 3.2 resume
+#### 3.1.2 resume
 
 In order to show inApp messages after being paused, use the `resume` method.
 
@@ -306,9 +306,9 @@ Emarsys.getInApp().resume();
 Emarsys.inApp.resume()
 ```
 
-#### 3.3 setEventHandler
+#### 3.1.3 setEventHandler
 
-In order to react to an event, triggered from the InApp message, you can register for it using the `setEventHandler` method.
+In order to react to an event, triggered by the InApp message, you can register for it using the `setEventHandler` method.
 
 ###### Java
 ```java
@@ -333,7 +333,7 @@ In-App message, that takes place in the application's view hierarchy. Multiple i
 ##### 3.2.1 Implementation
 There are three ways to implement the inline In-App.
   - First way is from XML, this way onAppEventListener, onCompletionListener and onCloseListener cannot be set.
-  - Secondly is completely from code, this way it could be set up by it's constructor.
+  - Secondly is completely from code, this way it could be set up by its constructor.
   - The last one is the mixed setup, for this the view could be created XML, then the listeners should be set by code.
 
 ##### 3.2.1 loadInAppWithViewId
@@ -401,7 +401,7 @@ We won't go into the details to introduce how Predict works, and what its capabi
 Please visit Predict's [documentation](https://dev.emarsys.com/v2/web-extend-command-reference "Predict documentation") for more information.
 
 #### 4.1 Initialization
-To use the Predict functionality you have to setup your `merchantId` during the initialization of the SDK.
+To use the Predict functionality you have to set up your `merchantId` during the initialization of the SDK.
 In order to track Predict events, you can use the methods available on our Predict interface.
 
 
@@ -435,7 +435,7 @@ Emarsys.predict.trackPurchase(orderId: String, items: List<CartItem>)
 
 #### 4.4 trackItemView
 
-If an item was viewed, use the `trackItemView` method with an `itemId` as required parameter.
+If an item was viewed, use the `trackItemView` method with an `itemId` as a required parameter.
 
 ###### Java
 ```java
