@@ -14,9 +14,11 @@
     - [2.6 setNotificationInformationListener](#26-setnotificationinformationlistener)
     - [2.7 setSilentNotificationInformationListener](#27-setsilentnotificationinformationlistener)
 - [3. InApp](#3-inapp)
-    - [3.1 pause](#31-pause)
-    - [3.2 resume](#32-resume)
-    - [3.3 setEventHandler](#33-seteventhandler)
+    - [3.1 Overlay In-App](#31-overlay-inapp)
+        - [3.1 pause](#31-pause)
+        - [3.2 resume](#32-resume)
+        - [3.3 setEventHandler](#33-seteventhandler)
+    - [3.2 Inline In-App](#32-inline-inapp)
 - [4. Predict](#4-predict)
     - [4.1 Initialization](#41-initialization)
     - [4.2 trackCart](#42-trackcart)
@@ -276,6 +278,7 @@ Emarsys.push.silentNotificationInformationListener(silentNotificationInformation
 ```
 
 ### 3. InApp
+#### 3.2 Overlay In-App
 #### 3.1 pause
 When a critical activity starts and should not be interrupted by InApp, use `pause` to pause InApp messages.
 
@@ -321,6 +324,75 @@ Emarsys.getInApp().setEventHandler(EventHandler() {
 ###### Kotlin
 ```kotlin
 Emarsys.inApp.setEventHandler { eventName, payload -> ...}
+```
+#### 3.2 Inline In-App
+In-App message, that takes place in the application's view hierarchy. Multiple inline In-App components are allowed in one screen.
+
+> `Note` The Inline In-App feature is still in pilot phase, please only use it if you have a pilot service order in place! If you need help with piloting, please contact your Client Success Manager @ Emarsys.
+
+##### 3.2.1 Implementation
+There are three ways to implement the inline In-App.
+  - First way is from XML, this way onAppEventListener, onCompletionListener and onCloseListener cannot be set.
+  - Secondly is completely from code, this way it could be set up by it's constructor.
+  - The last one is the mixed setup, for this the view could be created XML, then the listeners should be set by code.
+
+##### 3.2.1 loadInAppWithViewId
+In order to load the inline In-App, the `loadInApp` must be called with the corresponding viewId. When the view is created from XML and this value has been set, this call is unnecessary.
+###### Java
+```java
+InlineInAppView inlineInAppView = new InlineInappView(Context context);
+inlineInAppView.loadInApp(String viewId);
+```
+###### Kotlin
+```kotlin
+val inlineInAppView = InlineInAppView(context: Context)
+inlineInAppView.loadInApp(viewId: String)
+```
+##### 3.2.2 appEventListener
+In order to react to an event triggered from the In-App message, register an `onAppEventListener`. 
+The `onAppEventListener` is a callback for an In-App message event.
+
+###### Java
+```java
+inlineInAppView.setOnAppEventListener((<String property>, <JSONObject jsonObject>) -> {
+            ...
+        });
+```
+###### Kotlin
+```kotlin
+inlineInApp.onAppEventListener = { property: String?, json: jsonObject ->
+    ...
+}
+```
+##### 3.2.3 onCompletionListener
+The `onCompletionListener` is triggered when the inline In-App message is loaded.
+
+###### Java
+```java
+inlineInAppView.setOnCompletionListener(<Throwable errorCause> -> {
+            ...
+        });
+```
+###### Kotlin
+```kotlin
+inlineInApp.onCompletionListener = CompletionListener { throwable: Throwable? ->
+    ...
+}
+```
+##### 3.2.4 onCloseListener
+The `onCloseListener` is triggered when the close button has been clicked on the inline In-App message.
+
+###### Java
+```java
+inlineInAppView.setOnCloseListener(() -> {
+    ...
+});
+```
+###### Kotlin
+```kotlin
+inlineInApp.onCloseListener = {
+    ...
+}
 ```
 
 ### 4 Predict
