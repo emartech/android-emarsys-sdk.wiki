@@ -404,6 +404,11 @@ Please visit Predict's [documentation](https://dev.emarsys.com/v2/web-extend-com
 To use the Predict functionality you have to set up your `merchantId` during the initialization of the SDK.
 In order to track Predict events, you can use the methods available on our Predict interface.
 
+> __`Note`__
+>  
+> In case you don't use our Mobile Engage solution, please make sure that Firebase is set up because it is needed for device identification.
+>
+> Find help for Firebase integration [here](https://firebase.google.com/docs/android/setup "Firebase integration").
 
 #### 4.2 trackCart
 When you want to track the cart items in the basket, you can call the `trackCart` method with a list of CartItems. `CartItem` is an interface
