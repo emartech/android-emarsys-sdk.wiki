@@ -52,6 +52,7 @@
     - [8.2 disable](#82-disable)
     - [8.3 isEnabled](#83-isenabled)
     - [8.4 setEventHandler](#84-seteventhandler)
+- [9. Testing](#9-testing)
 
 ### 1. First steps
 A Sample Application using the Emarsys SDK is available [here](https://github.com/emartech/android-emarsys-sdk/tree/master/sample). The Sample Application provides examples of how you can use the various features of the Emarsys SDK in a real application and what steps are needed e.g. to be able to receive push messages.
@@ -849,3 +850,18 @@ Emarsys.getGeofence().setGeofenceEventHandler(EventHandler geofenceEventHandler)
 ```kotlin
 Emarsys.geofence.geofenceEventHandler(geofenceEventHandler: EventHandler)
 ```
+
+### 9. Testing
+The SDK supports [Espresso Idling Resources](https://developer.android.com/training/testing/espresso/idling-resource).
+
+Register the `EmarsysIdlingResources` class to the IdlingRegistry before running UI tests.
+
+```kotlin
+  IdlingRegistry.getInstance().register(EmarsysIdlingResources.countingIdlingResource)
+``` 
+
+Then use the following code sample to unregister it after running the tests
+
+```kotlin
+  IdlingRegistry.getInstance().unregister(EmarsysIdlingResources.countingIdlingResource)
+```  
