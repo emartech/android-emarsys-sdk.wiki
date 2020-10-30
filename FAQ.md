@@ -61,7 +61,7 @@ Android version distribution 2019.08:
 We only offer support for the latest version of the SDK. If you run an earlier version of the SDK and report a bug, we will fix the bug only if it is still reproducible with the latest SDK version and ask you to upgrade to the newest version when released with the bug fix. In order to minimise disturbance when upgrading to a new version, we have a comprehensive regression test suite and we do our utmost best to maintain backward compatibility. In the rare case when maintaining backward compatibility is not possible, we will provide clear indication of the functionality impacted and suggestions to mitigate the problem.
 
 #### Can the Emarsys Mobile SDK be integrated with React Native apps?
-As React Native gives good support for building wrappers around platform native SDKs, using our Emarsys Mobile SDK in this way is doable but we can not currently offer help to debug problems specific to using the Emarsys Mobile SDK in React Native applications.
+As React Native gives good support for building wrappers around platform native SDKs, using our Emarsys Mobile SDK in this way is doable, and we have an example repository [here](https://github.com/emartech/react-native-emarsys-sdk) but we can not currently offer help to debug problems specific to using the Emarsys Mobile SDK in React Native applications.
 
 #### The Firebase dependencies are outdated in the Emarsys SDK.  When will you release a new version with up-to-date dependencies?
 
