@@ -53,6 +53,8 @@
     - [8.3 isEnabled](#83-isenabled)
     - [8.4 setEventHandler](#84-seteventhandler)
 - [9. Testing](#9-testing)
+- [10. On Event Action](#10-on-event-action)
+    - [10.1 setOnEventActionEventHandler](#101-setoneventactioneventhandler)
 
 ### 1. First steps
 A Sample Application using the Emarsys SDK is available [here](https://github.com/emartech/android-emarsys-sdk/tree/master/sample). The Sample Application provides examples of how you can use the various features of the Emarsys SDK in a real application and what steps are needed e.g. to be able to receive push messages.
@@ -865,3 +867,20 @@ Then use the following code sample to unregister it after running the tests
 ```kotlin
   IdlingRegistry.getInstance().unregister(EmarsysIdlingResources.countingIdlingResource)
 ```  
+
+### 10. On Event Action
+
+Emarsys SDK supports a new way of creating actions in the applications by [tracking a customEvent](https://github.com/emartech/android-emarsys-sdk/wiki#15-trackcustomevent "Track custom event"), this trigger happens in a `silent way`, no in-app or push is needed. All of the action types known from rich push messages are supported.
+
+For this to work an eventHandler should be set up in the SDK.
+
+#### 10.1 setOnEventActionEventHandler
+
+###### Java
+```java
+Emarsys.getOnEventAction().setOnEventActionEventHandler(EventHandler eventHandler);
+```
+###### Kotlin
+```kotlin
+Emarsys.onEventAction.onEventActionEventHandler(eventHandler: EventHandler)
+```
