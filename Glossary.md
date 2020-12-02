@@ -1,5 +1,4 @@
 #### Contents
-- [Application password](#application-password)
 - [Application version](#application-version)
 - [Emarsys contact field/custom field](#emarsys-contact-fieldcustom-field)
 - [Emarsys contact ID](#emarsys-contact-id)
@@ -14,9 +13,6 @@
 
 The following list contains the most frequently used expressions in Mobile Engage.
 
-#### Application password
- An Emarsys-generated token used to authenticate Mobile Engage requests. The application password is available on the __App__ details page on the __Apps__ tab.
-
 #### Application version
  The version number of your app. We store the version in the major/minor/patch format and these values are available for segmentation using the `greater than` option.
 
@@ -30,7 +26,8 @@ The following list contains the most frequently used expressions in Mobile Engag
  An event in Mobile Engage is a message, sent from the mobile app. It consists of information about the device, the app and a certain operation completed in the app.
 
 #### Hardware ID
- A unique string to identify the device. (IDFA/IDFV on iOS and ANDROID_ID on Android. We use IDFA as default, but when ad tracking is limited and IDFA is not available, we fall back on IDFV).
+
+ A unique string to identify the device. (It's the Firebsae InstanceId.).
 
  The hardware IDs are stored in the Mobile Engage database, which means that they are not available in any contact fields of the Emarsys database. 
 
@@ -47,6 +44,7 @@ We also store device-level information in this database, such as:
 * device_model
 * application_version
 * os_version
+* notification_settings
 
 #### OS version
 The operating system version reported by the platform. We store the version in the major/minor/patch format and these values are available for segmentation using the `greater than` option.
