@@ -9,9 +9,22 @@
 ## What is shared hardware id?
 From 2.12.0 Emarsys SDK provides a solution to share the hardware identifier between your applications, that has Emarsys SDK integrated.
 
-#### Required steps at integration
-For this to work, some additional steps are required.
+## How does it work?
+The SDK uses a ContentProvider to share `encrypted hardware id` between the applications in a secure way. For this to work a shared secret is needed in every application what needs this `shared hardware id`.
 
+ 
+* If no secret is added to the Emarsys Config:
+    * and there is a stored `hardware id` already, the SDK works as before and uses the stored `hardware id` and doesn't provide it to other applications
+    * but there is no `hardware id` stored, the SDK generates a new one and stores it
+* If there is a secret added to the Emarsys Config:
+    * and there is a stored `hardware id`, the SDK uses that and makes it available through a ContentProvider and provides it in an encrypted form, to authorised applications
+    * the SDK asks for a `hardware id` from the other applications configured in `sharedPackageNames`, and uses the one it found, or
+    * if no `hardware id` found, the SDK generates one and works as it is described in the above point
+
+With the behaviour above the SDK works fine and compatible with every previous versions.
+The existing `hardware id` of an app will not be changed, if the secret is added later.
+
+### Required steps at integration
 > The following modifications must be done in all of your applications. 
 
 #### 1. Set your other application's packages in the Config 
