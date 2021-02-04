@@ -1,5 +1,5 @@
 ## Shared Hardware Id
-> `Feature in progress!!`
+> `The development of this feature is in progress, please do not use it in production releases!`
 
 > __`Note`__
 >  
