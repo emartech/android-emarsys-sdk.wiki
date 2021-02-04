@@ -1,8 +1,7 @@
 ## Shared Hardware Id
-> `The development of this feature is in progress, please do not use it in production releases!`
-
 > __`Note`__
 >  
+> `The development of this feature is in progress, please do not use it in production releases!`
 >  Shared Hardware Id is enabled from SDK version 2.12
 
 
@@ -19,7 +18,7 @@ The SDK uses a ContentProvider to share `encrypted hardware id` between the appl
 * If there is a secret added to the Emarsys Config:
     * and there is a stored `hardware id`, the SDK uses that and makes it available through a ContentProvider and provides it in an encrypted form, to authorised applications
     * the SDK asks for a `hardware id` from the other applications configured in `sharedPackageNames`, and uses the one it found, or
-    * if no `hardware id` found, the SDK generates one and works as it is described in the above point
+    * if no `hardware id` found, the SDK generates one and makes it available through a ContentProvider and provides it in an encrypted form, to authorised applications
 
 With the behaviour above the SDK works fine and compatible with every previous versions.
 The existing `hardware id` of an app will not be changed, if the secret is added later.
