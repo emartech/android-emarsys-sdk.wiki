@@ -27,10 +27,13 @@ The existing `hardware id` of an app will not be changed, if the secret is added
 ### Required steps at integration
 > The following modifications must be done in all of your applications. 
 
-#### 1. Set your other application's packages in the Config 
+#### 1. Set your other application' packages in the Config 
 Call `EmarsysConfig.Builder.sharedPackageNames(sharedPackageNames: List)` before the setup, where the `sharedPackageNames` is the list of the package names of your other applications.
 
-#### 2. Add `provider` and `queries` tag in your AndroidManifest.xml
+#### 2. Set your applications' secrets in the Config 
+Set your secret in the Config of your applications with the `EmarsysConfig.Builder.sharedSecret(sharedSecret: String)` method. This secret can be any String, and it's mandatory to be the same in all your applcications. 
+
+#### 3. Add `provider` and `queries` tag in your AndroidManifest.xml
 In your manifest file add the provider tag inside your application tag, and the queries tag inside the manifest tag. The content of these are listed below.
 
 
@@ -67,6 +70,7 @@ super.onCreate();
     .inAppEventHandler(getInAppEventHandler())
     .notificationEventHandler(getNotificationEventHandler())
     .sharedPackageNames(<sharedPackageNames: List<String>>)
+    .sharedSecret(<sharedSecret: String>)
     .build();
 
     Emarsys.setup(config);
@@ -87,6 +91,7 @@ class SampleApplication: Application() {
     .inAppEventHandler(getInAppEventHandler())
     .notificationEventHandler(getNotificationEventHandler())
     .sharedPackageNames(<sharedPackageNames: List<String>>)
+    .sharedSecret(<sharedSecret: String>)
     .build()
 
     Emarsys.setup(config)
