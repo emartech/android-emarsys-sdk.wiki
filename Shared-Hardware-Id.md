@@ -1,8 +1,9 @@
 ## Shared Hardware Id
 > __`Note`__
 >  
-> `The development of this feature is in progress, please do not use it in production releases!`
->  Shared Hardware Id is enabled from SDK version 2.12
+> The development of this feature is in progress, please do not use it in production releases!
+>
+> Shared Hardware Id is enabled from SDK version 2.12
 
 
 ## What is shared hardware id?
@@ -30,7 +31,7 @@ The existing `hardware id` of an app will not be changed, if the secret is added
 Call `EmarsysConfig.Builder.sharedPackageNames(sharedPackageNames: List)` before the setup, where the `sharedPackageNames` is the list of the package names of your other applications.
 
 #### 2. Set your applications' secrets in the Config 
-Set your secret in the Config of your applications with the `EmarsysConfig.Builder.sharedSecret(sharedSecret: String)` method. This secret can be any String, and it's mandatory to be the same in all your applcications. 
+Set your secret in the Config of your applications with the `EmarsysConfig.Builder.sharedSecret(sharedSecret: String)` method. This secret can be any String, and it's mandatory to be the same in all your applications. 
 
 #### 3. Add `provider` and `queries` tag in your AndroidManifest.xml
 In your manifest file add the provider tag inside your application tag, and the queries tag inside the manifest tag. The content of these are listed below.
