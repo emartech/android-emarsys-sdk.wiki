@@ -10,6 +10,7 @@
 - [Missing messageOpen events](#missing-messageopen-events)
 - [What happens with the SDK events when the device is offline?](#What-happens-with-the-SDK-events-when-the-device-is-offline)
 - [What data is collected automatically by the Emarsys SDK?](https://github.com/emartech/android-emarsys-sdk/wiki/FAQ#what-data-is-collected-automatically-by-the-emarsys-sdk)
+- [Emarsys SDK uses an other version of Kotlin than my Application, should I be concerned?](#emarsys-sdk-uses-an-other-version-of-kotlin-than-my-application-should-i-be-concerned)
 
 
 #### When do we increase the minimum Android version required for the SDK?
@@ -172,3 +173,12 @@ For globally available features:
 
 For features requiring pilot agreement:
 * geofence: enter events
+
+
+#### Emarsys SDK uses an other version of Kotlin than my Application, should I be concerned?
+In case your application uses Kotlin 1.3, while Emarsys SDK uses Kotlin 1.4 once your application is built your binary will contain both versions of Kotlin.
+In this case the Emarsys SDK is using the the Kotlin 1.4, while your own application is using Kotlin 1.3. 
+
+The same rule applies to patch version differences on any other dependencies as well. 
+
+We generally update all the SDK dependencies to the latest available backward compatible version at the time of every new SDK release. This is to ensure that the Emarsys SDK always uses the latest, most stable, most up-to-date version available of all its dependencies.
