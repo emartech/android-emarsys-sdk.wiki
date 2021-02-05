@@ -175,7 +175,7 @@ For features requiring pilot agreement:
 * geofence: enter events
 
 
-#### Emarsys SDK uses an other version of Kotlin than my Application, should I be concerned?
+#### Emarsys SDK uses an other version of Kotlin than my application, should I be concerned?
 In case your application uses Kotlin 1.3, while Emarsys SDK uses Kotlin 1.4 once your application is built your binary will contain both versions of Kotlin.
 In this case the Emarsys SDK is using Kotlin 1.4, while your own application is using Kotlin 1.3. 
 
