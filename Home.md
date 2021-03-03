@@ -5,7 +5,7 @@
     - [1.3 setContact](#13-setcontact)
     - [1.4 clearContact](#14-clearcontact)
     - [1.5 trackCustomEvent](#15-trackcustomevent)
-    - [1.6 enableVerboseConsoleLogging](#15-enableverboseconsolelogging)
+    - [1.6 enableVerboseConsoleLogging](#16-enableverboseconsolelogging)
 - [2. Push](#2-push)
     - [2.1 setPushToken](#21-setpushtoken)
     - [2.2 clearPushToken](#22-clearpushtoken)
