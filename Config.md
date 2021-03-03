@@ -153,3 +153,27 @@ Emarsys.getConfig().getNotificationSettings();
 ```kotlin
 Emarsys.config.notificationSettings
 ```
+
+#### automaticPushSendingEnabled
+
+Provides if `automaticPushSendingEnabled` is enabled for the application.
+###### Java
+```java
+Emarsys.getConfig().isAutomaticPushSendingEnabled();
+```
+###### Kotlin
+```kotlin
+Emarsys.config.automaticPushSendingEnabled
+```
+
+#### sdkVersion
+
+Provides the `sdkVersion` of the application.
+###### Java
+```java
+Emarsys.getConfig().getSdkVersion();
+```
+###### Kotlin
+```kotlin
+Emarsys.config.sdkVersion
+```

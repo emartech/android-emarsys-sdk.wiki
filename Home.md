@@ -8,12 +8,13 @@
     - [1.6 enableVerboseConsoleLogging](#16-enableverboseconsolelogging)
 - [2. Push](#2-push)
     - [2.1 setPushToken](#21-setpushtoken)
-    - [2.2 clearPushToken](#22-clearpushtoken)
-    - [2.3 trackMessageOpen](#23-trackmessageopen)
-    - [2.4 setNotificationEventHandler](#24-setnotificationeventhandler)
-    - [2.5 setSilentMessageEventHandler](#25-setsilentmessageeventhandler)
-    - [2.6 setNotificationInformationListener](#26-setnotificationinformationlistener)
-    - [2.7 setSilentNotificationInformationListener](#27-setsilentnotificationinformationlistener)
+    - [2.2 getPushToken](#22-getpushtoken)
+    - [2.3 clearPushToken](#23-clearpushtoken)
+    - [2.4 trackMessageOpen](#24-trackmessageopen)
+    - [2.5 setNotificationEventHandler](#25-setnotificationeventhandler)
+    - [2.6 setSilentMessageEventHandler](#26-setsilentmessageeventhandler)
+    - [2.7 setNotificationInformationListener](#27-setnotificationinformationlistener)
+    - [2.8 setSilentNotificationInformationListener](#28-setsilentnotificationinformationlistener)
 - [3. InApp](#3-inapp)
     - [3.1 Overlay In-App](#31-overlay-in-app)
         - [3.1.1 pause](#311-pause)
@@ -211,7 +212,21 @@ Emarsys.getPush().setPushToken(String pushToken,CompletionListener completionLis
 Emarsys.push.setPushToken(pushToken: String, completionListener: CompletionListener? = null)
 ```
 
-#### 2.2 clearPushToken
+#### 2.2 getPushToken
+The pushToken value can be retreived by this method.
+
+
+###### Java
+```java
+Emarsys.getPush().getPushToken();
+```
+
+###### Kotlin
+```kotlin
+Emarsys.push.pushToken
+```
+
+#### 2.3 clearPushToken
 If you want to remove `pushToken` for the Contact, please use `clearPushToken()` method where [CompletionListener](#12-completionlistener) parameter is optional.
 
 > __`Note`__
@@ -229,7 +244,7 @@ Emarsys.getPush().removePushToken(CompletionListener completionListener);
 Emarsys.push.removePushToken(completionListener: CompletionListener? = null)
 ```
 
-#### 2.3 trackMessageOpen
+#### 2.4 trackMessageOpen
 The Emarsys SDK automatically handles whether the push messages have been opened, however, if you want to track it manually the `trackMessageOpen` method should be used, where the `intent` parameter is required but the [CompletionListener](#12-completionlistener) is optional.
 
 ###### Java
@@ -243,7 +258,7 @@ Emarsys.push.trackMessageOpen(intent: Intent, completionListener: CompletionList
 ```
 
 
-#### 2.4 setNotificationEventHandler
+#### 2.5 setNotificationEventHandler
 In order to react to an event, triggered by a push notification message, you can register for it using the setNotificationEventHandler method.
 
 ###### Java
@@ -257,7 +272,7 @@ Emarsys.push.notificationEventHandler(notificationEventHandler: EventHandler)
 ```
 
 
-#### 2.5 setSilentMessageEventHandler
+#### 2.6 setSilentMessageEventHandler
 In order to react to an event triggered by the silent message, you can register for it using the `setSilentMessageEventHandler` method.
 The eventHandler is a callback for a silent message event.
 
@@ -273,7 +288,7 @@ Emarsys.push.silentMessageHandler(silentMessageEventHandler: EventHandler)
 ```
 
 
-#### 2.6 setNotificationInformationListener
+#### 2.7 setNotificationInformationListener
 In case you need information about the received message, you can set your `NotificationInformationListener` implementation as a callback to our Emarsys.push and we will call the method of the listener with a NotificationInformation object.
 
 
@@ -288,7 +303,7 @@ Emarsys.push.notificationInformationListener(notificationInformationListener: No
 ```
 
 
-#### 2.7 setSilentNotificationInformationListener
+#### 2.8 setSilentNotificationInformationListener
 In case you need information about the received message, you can set your `NotificationInformationListener` implementation as a callback to our Emarsys.push and we will call the method of the listener with a NotificationInformation object.
 
 
