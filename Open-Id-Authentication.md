@@ -20,4 +20,4 @@ After the application setup is finished, you can use `setAuthenticatedContact` m
 
 >__`Note`__
 >
-> Please refreain from the usage of both `setContact` and `setAuthenticatedContact` because they are mutually exclusive, once one is used, the other one is invalidated.
+> Please refrain from the usage of both `setContact` and `setAuthenticatedContact` because they are mutually exclusive, once one is used, the other one is invalidated.
