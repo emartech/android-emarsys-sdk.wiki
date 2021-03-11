@@ -148,7 +148,7 @@ Emarsys.setContact(contactFieldValue: String, completionListener: CompletionList
 
 > __`Note`__
 >  
-> At the current time Predict does not support authenticating users with Open ID Connect, identifying a contact with `setAuthenticatedContact` will disable the usage of predict features!
+> At the current time Predict does not support authenticating users with Open ID Connect, identifying a contact with `setAuthenticatedContact` will disable the usage of Predict features!
 
 After the application setup is finished, you can use `setAuthenticatedContact` method to identify the user with an `openIdToken`. 
 
