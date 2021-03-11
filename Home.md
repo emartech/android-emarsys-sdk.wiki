@@ -133,7 +133,7 @@ public void onCompleted(@Nullable Throwable errorCause) {
 #### 1.3 setContact
 After the application setup is finished, you can use `setContact` method to identify the user with a `contactFieldValue`. 
 
-Without contact indentification all tracked events will be linked to an anonymous contact in Mobile Engage and will rely on visitor cookies in case of Predict. Please note that `contactFieldValue` parameter is required, but the [CompletionListener](#32-completionlistener) is optional.
+Without contact identification all tracked events will be linked to an anonymous contact in Mobile Engage and will rely on visitor cookies in case of Predict. Please note that `contactFieldValue` parameter is required, but the [CompletionListener](#32-completionlistener) is optional.
 
 ###### Java
 ```java
@@ -154,7 +154,7 @@ After the application setup is finished, you can use `setAuthenticatedContact` m
 
 More information about Open ID Connect can be found [here](https://github.com/emartech/android-emarsys-sdk/wiki/Open-Id-Authentication).
 
-Without contact indentification all tracked events will be linked to an anonymous contact in Mobile Engage and will rely on visitor cookies in case of Predict. Please note that `openIdToken` parameter is required, but the [CompletionListener](#32-completionlistener) is optional.
+Without contact identification all tracked events will be linked to an anonymous contact in Mobile Engage and will rely on visitor cookies in case of Predict. Please note that `openIdToken` parameter is required, but the [CompletionListener](#32-completionlistener) is optional.
 
 ###### Java
 ```java
