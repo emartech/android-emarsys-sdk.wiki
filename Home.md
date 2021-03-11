@@ -3,9 +3,10 @@
     - [1.1 Initialization](#11-initialization)
     - [1.2 Completion Listener](#12-completionlistener)
     - [1.3 setContact](#13-setcontact)
-    - [1.4 clearContact](#14-clearcontact)
-    - [1.5 trackCustomEvent](#15-trackcustomevent)
-    - [1.6 enableVerboseConsoleLogging](#16-enableverboseconsolelogging)
+    - [1.4 setAuthenticatedContact](#14-setauthenticatedcontact)
+    - [1.5 clearContact](#15-clearcontact)
+    - [1.6 trackCustomEvent](#16-trackcustomevent)
+    - [1.7 enableVerboseConsoleLogging](#17-enableverboseconsolelogging)
 - [2. Push](#2-push)
     - [2.1 setPushToken](#21-setpushtoken)
     - [2.2 getPushToken](#22-getpushtoken)
@@ -130,7 +131,9 @@ public void onCompleted(@Nullable Throwable errorCause) {
 ```
 
 #### 1.3 setContact
-After the application setup is finished, you can use `setContact` method to identify the user with a `contactFieldValue`. Without `setContact` all events will be tracked as anonymous usage using anonymous contacts for Mobile Engage and will rely on visitor cookies in case of Predict. Please note that `contactFieldValue` parameter is required, but the [CompletionListener](#32-completionlistener) is optional.
+After the application setup is finished, you can use `setContact` method to identify the user with a `contactFieldValue`. 
+
+Without contact indentification all tracked events will be linked to an anonymous contact in Mobile Engage and will rely on visitor cookies in case of Predict. Please note that `contactFieldValue` parameter is required, but the [CompletionListener](#32-completionlistener) is optional.
 
 ###### Java
 ```java
@@ -141,7 +144,28 @@ Emarsys.setContact(String contactFieldValue, CompletionListener completionListen
 Emarsys.setContact(contactFieldValue: String, completionListener: CompletionListener? = null)
 ```
 
-#### 1.4 clearContact
+#### 1.4 setAuthenticatedContact
+
+> __`Note`__
+>  
+> At the current time Predict does not support authenticating users with Open ID Connect, identifying a contact with `setAuthenticatedContact` will disable the usage of predict features!
+
+After the application setup is finished, you can use `setAuthenticatedContact` method to identify the user with an `openIdToken`. 
+
+More information about Open ID Connect can be found [here](https://github.com/emartech/android-emarsys-sdk/wiki/Open-Id-Authentication).
+
+Without contact indentification all tracked events will be linked to an anonymous contact in Mobile Engage and will rely on visitor cookies in case of Predict. Please note that `openIdToken` parameter is required, but the [CompletionListener](#32-completionlistener) is optional.
+
+###### Java
+```java
+Emarsys.setAuthenticatedContact(String openIdToken, CompletionListener completionListener);
+```
+###### Kotlin
+```kotlin
+Emarsys.setAuthenticatedContact(openIdToken: String, completionListener: CompletionListener? = null)
+```
+
+#### 1.5 clearContact
 When the user signs out, we should use the `clearContact` method with the [CompletionListener](#12-completionlistener) which is optional. The method is going to automatically log in an anonymous user instead of the one leaving.
 > __`Note`__
 >  
@@ -157,7 +181,7 @@ Emarsys.clearContact(CompletionListener completionListener);
 Emarsys.clearContact(completionListener: CompletionListener? = null)
 ```
 
-#### 1.5 trackCustomEvent
+#### 1.6 trackCustomEvent
 If you want to track custom events, the `trackCustomEvent` method should be used, where the `eventName` parameter is required, but the `attributes` and the [CompletionListener](#12-completionlistener) are optional.
 
 ###### Java
@@ -169,7 +193,7 @@ Emarsys.trackCustomEvent(String eventName, Map<String,String> attributes, Comple
 Emarsys.trackCustomEvent(eventName: String, attributes: Map<String, String>?, completionListener: CompletionListener? = null)
 ```
 
-#### 1.6 enableVerboseConsoleLogging
+#### 1.7 enableVerboseConsoleLogging
 > __`Note`__
 >
 > Console logging is only available in DEBUG mode!
