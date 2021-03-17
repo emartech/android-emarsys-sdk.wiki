@@ -26,7 +26,7 @@ Emarsys SDK now provides a solution for `applicationCode`, `contactFieldId` and 
 
 3. Use a different `applicationCode`
 
-   Change a previously set `applicationCode` to a new one. If there was a pushToken set, the SDK saves it, calls `clearPushToken` before executing the `applicationCode` change and restore the original pushToken under the new `applicationCode`.   
+   Change a previously set `applicationCode` to a new one. If there was a pushToken set, the SDK saves it, calls `clearPushToken` before executing the `applicationCode` change and restores the original pushToken for the new `applicationCode`.   
 
 4. Use a different `contactFieldId`
 
