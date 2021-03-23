@@ -19,6 +19,8 @@
     *   channelSettings - Dictionary<String, Any>
 *   Events
     *   AppStart
+    *   SessionStart
+    *   SessionEnd
     *   Geofence enter (requires pilot agreement)
     *   push: open and action button click events
     *   in-app: view and action button click events
