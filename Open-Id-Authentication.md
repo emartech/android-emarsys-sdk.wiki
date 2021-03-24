@@ -1,7 +1,7 @@
 # Open ID Connect Authenticaion
 > __`Note`__
 >  
->  OpenId Authenticaion is enabled from SDK version 2.14??
+>  OpenId Authenticaion is enabled from SDK version 2.14
 
 ## What is an Open ID Connect?
 OpenID Connect 1.0 is a simple identity layer on top of the OAuth 2.0 protocol. It allows Clients to verify the identity of the End-User based on the authentication performed by an Authorization Server, as well as to obtain basic profile information about the End-User in an interoperable and REST-like manner.
