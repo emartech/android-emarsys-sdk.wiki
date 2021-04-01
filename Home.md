@@ -842,7 +842,7 @@ Emarsys.messageInbox.removeTag(tag: String, message: String, completionListener:
 
 ### PILOT VERSION
  
-> `Note` The Geofence feature is still in pilot phase, please only use it if you have a pilot service order in place! If you need help with piloting, please contact István Szabó, PM of SDK @ Emarsys.
+> `Note` The Geofence feature is still in pilot phase, please only use it if you have a pilot service order in place! If you would like to use the feature please contact your CSM @ Emarsys.
 
 
 Geofence makes it available to trigger certain actions based on the users location. When the user enters a predefined region 
