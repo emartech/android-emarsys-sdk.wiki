@@ -17,46 +17,27 @@
 
 Trying to support reaching a large portion of the Android device base while also increasing the quality and efficiency of the SDK by incorporating newer and newer platform features is a delicate balancing act. We track our own SDK user base and if the share of a given API level falls below 3%, we may increase the minimum API level and cease supporting devices running an API level having less than 3% share. When this happens we issue a notice at least 3 month in advance about the planned change in platform support. To be transparent, we publish updates of the device level statistics from our user base here.
 
-Android version distribution
+Android version distribution:
 
-| Version | 2020.12 | 2020.05 |
-| --- | --- | --- |
-| 10.0.0 | 57.13% | 23.01% |
-| 9.0.0	| 19.90% | 36.82% |
-| 8.0.0 | 7.34% | 10.77% |
-| 8.1.0	| 3.85% | 7.52% |
-| 7.0.0 | 3.71% | 6.67% |
-| 11.0.0 | 2.73% |   -   |
-| 6.0.1 | 1.39% | 3.52% |
-| 5.1.1 | 1.04% | 1.40% |
-| 7.1.1 | 1.04% | 2.24% |
-| 6.0.0 | 0.81% | 5.81% |
-| 7.1.2 | 0.49% | 0.82% |
-| 5.0.2 | 0.23% | 0.31% |
-| 5.1.0 | 0.15% | 0.59% |
-| 5.0.1 | 0.06% | 0.11% |
-| 5.0.0 | 0.05% | 0.12% |
-| 4.4.2 |   -   | 0.10% |
-
-Android version distribution 2019.08:
-
-| Version | Percentage |
-| --- | --- |
-| 9.0.0	| 40.64% |
-| 8.1.0	| 14.29% | 
-| 8.0.0	| 11.63% |
-| 7.0.0	| 9.45% |
-| 6.0.1	| 6.38% |
-| 7.1.1	| 4.99% |
-| 6.0.0	| 3.39% |
-| 5.1.1	| 3.00% |
-| 7.1.2	| 2.56% |
-| 5.1.0 | 1.41% |
-| 5.0.2	| 0.71% |
-| 4.4.2	| 0.48% |
-| 4.4.4	| 0.34% |
-| 5.0.0	| 0.29% |
-| 5.0.1	| 0.16% |
+| Version | 2020.12 | 2020.05 | 2019.08 |
+| --- | --- | --- | --- |
+| 10.0.0 | 57.13% | 23.01% |  -   |
+| 9.0.0	| 19.90% | 36.82% | 40.64% |
+| 8.0.0 | 7.34% | 10.77% | 11.63% |
+| 8.1.0	| 3.85% | 7.52% | 14.29% |
+| 7.0.0 | 3.71% | 6.67% | 9.45% |
+| 11.0.0 | 2.73% |   -   |  -   |
+| 6.0.1 | 1.39% | 3.52% | 6.38% |
+| 5.1.1 | 1.04% | 1.40% | 3.00% |
+| 7.1.1 | 1.04% | 2.24% | 4.99% |
+| 6.0.0 | 0.81% | 5.81% | 3.39% |
+| 7.1.2 | 0.49% | 0.82% | 2.56% |
+| 5.0.2 | 0.23% | 0.31% | 0.71% |
+| 5.1.0 | 0.15% | 0.59% | 1.41% |
+| 5.0.1 | 0.06% | 0.11% | 0.16% |
+| 5.0.0 | 0.05% | 0.12% | 0.29% |
+| 4.4.4	| -     | -     | 0.34% |
+| 4.4.2 |   -   | 0.10% | 0.48% |
 
 #### Which version of the SDK do we support?
 
