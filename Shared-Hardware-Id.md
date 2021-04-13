@@ -41,7 +41,7 @@ In your manifest file add the provider tag inside your application tag, and the 
 ##### provider
 ```xml 
 <provider
-android:name="com.emarsys.provider.SharedHardwareIdContentProvider"
+android:name="com.emarsys.provider.SharedHardwareIdentificationContentProvider"
 android:authorities="${applicationId}"
 android:enabled="true"
 android:exported="true"
