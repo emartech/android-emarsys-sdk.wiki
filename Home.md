@@ -392,7 +392,6 @@ Emarsys.inApp.setEventHandler { eventName, payload -> ...}
 #### 3.2 Inline In-App
 In-App message, that takes place in the application's view hierarchy. Multiple inline In-App components are allowed in one screen.
 
-> `Note` The Inline In-App feature is still in pilot phase, please only use it if you have a pilot service order in place! If you need help with piloting, please contact your Client Success Manager @ Emarsys.
 
 ##### 3.2.1 Implementation
 There are three ways to implement the inline In-App.
