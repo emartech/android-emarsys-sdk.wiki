@@ -222,6 +222,8 @@ If you want to see more logs from the Emarsys SDK, you can call `enableVerboseCo
 > Event name is: `push:click`, and the payload is the whole rootParameters.
 >
 > If the push also contains an AppEvent, then the callback will be called twice, where the first one will be the `push:clicked`.
+>
+> Make sure, that if you are supporting android API levels > 26, set up your notification channels within your application.
 
 #### 2.1 setPushToken
 The Emarsys SDK automatically handles `setPushToken` for the device and it is recommended to leave this to the SDK. However if you have your custom implementation of  [MessagingService](https://github.com/emartech/android-emarsys-sdk#java), please use the `setPushToken()` method, where [CompletionListener](#12-completionlistener) parameter is optional, to set the `pushToken`.

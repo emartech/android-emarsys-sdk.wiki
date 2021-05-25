@@ -37,7 +37,8 @@ On Oreo, heads-up notifications are not set on a per notification basis, rather 
 ### Setting up Notification Channels
 Please follow the guide here if you want to use full potential of Android Oreo’s Notification Channels.
 
-* Create a Notification Channel(s) within your app.
+* Create a Notification Channel(s) within your app. 
+  * For an example on how to create notification channels in your application follow our [Sample application's implementation.](https://github.com/emartech/android-emarsys-sdk/blob/master/sample/src/main/java/com/emarsys/sample/SampleApplication.kt#L54)
 * Assign a Channel ID and Channel Name to your channels.
 * In your Emarsys account, go to __Campaigns > Mobile Engage > Apps__ and select the application you want to edit.
  
