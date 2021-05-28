@@ -169,7 +169,7 @@ Emarsys.setAuthenticatedContact(openIdToken: String, completionListener: Complet
 When the user signs out, we should use the `clearContact` method with the [CompletionListener](#12-completionlistener) which is optional. The method is going to automatically log in an anonymous user instead of the one leaving.
 > __`Note`__
 >  
-> No need to call `clearContact` every time, even if the user isn't logged in. Just make sure it is called when the user logs out of the application.
+> You only need to call clearContact when you explicitly want to sign out the contact from Emarsys even if the user isn’t logged in into your application.
 
 ###### Java
 ```java
