@@ -9,7 +9,7 @@
 The Emarsys SDK support different types of actions, what can be triggered by: `Push buttons, Silent Push, Inbox buttons, In-App and Inline In-App messages or an On Event Action`.
 
 ### Action types
-#### 1.1 App event
+#### 1.1 App Event
 App event type action is useful to trigger a registered `eventHandler` in the Emarsys SDK.
 An event is going to contain the following:
 * name - String
@@ -17,11 +17,11 @@ An event is going to contain the following:
 
 > __`Note`__
 >  
-> It is possible to set `DeepLink` type of action as well, which is not a type in the Emarsys SDK. `DeepLink` type of actions will behave like a special type of App Event, where the name parameter will be `DeepLink` and the payload  will contain the url.
+> It is possible to set `DeepLink` type of action as well on the Emarsys UI, which is not a type in the Emarsys SDK. `DeepLink` type of actions will behave like a special type of App Event, where the name parameter will be `DeepLink` and the payload  will contain the URL.
 >
 
 #### 1.2 Custom Event
-Custom event type action is useful to trigger an automation or interaction campaign at Emarsys automatically, based on the users interaction instead of calling `trackCustomEvent` manually.
+Custom event type action is useful to e.g. trigger an Interactions program at Emarsys automatically based on the users interaction instead of calling `trackCustomEvent` manually.
 
 
 #### 1.3 Open External URL
@@ -29,7 +29,7 @@ Open External URL is useful to navigate the user out of the application, by open
 
 
 #### 1.4 Dismiss
-Dismiss action is used to dismiss the shown notification. This action is only available for push type messages.
+Dismiss action is used to dismiss the shown notification. This action is only available for push messages.
 
 
 
