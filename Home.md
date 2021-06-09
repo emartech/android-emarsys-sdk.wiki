@@ -786,6 +786,60 @@ Emarsys.inbox.trackNotificationOpen(notification: Notification, completionListen
 ### 7.2 MessageInbox
 
 User centric inbox solution.
+Emarsys SDK provides a `Message` named model class to make `MessageInbox` information easily accessable.
+
+###### Kotlin
+```kotlin
+data class Message(
+        val id: String,
+        val campaignId: String,
+        val collapseId: String?,
+        val title: String,
+        val body: String,
+        val imageUrl: String?,
+        val receivedAt: Long,
+        val updatedAt: Long?,
+        val expiresAt: Long?,
+        val tags: List<String>?,
+        val properties: Map<String, String>?,
+        val actions: List<ActionModel>?
+)
+```
+The following action types are supported: 
+* App event action
+###### Kotlin
+```kotlin
+data class AppEventActionModel(
+    val id: String,
+    val title: String,
+    val type: String
+    val name: String,
+    val payload: Map<String, Any>?
+)
+```
+* Custom event action
+###### Kotlin
+```kotlin
+data class CustomEventActionModel(
+    val id: String,
+    val title: String,
+    val type: String,
+    val name: String,
+    val payload: Map<String, Any>?
+)
+```
+* Open External URL action
+###### Kotlin
+```kotlin
+data class OpenExternalUrlActionModel(
+    val id: String,
+    val title: String,
+    val type: String,
+    val url: URL
+)
+```
+
+The description of the supported actions are available [here](https://github.com/emartech/android-emarsys-sdk/wiki/Actions).
 
 #### 7.2.1 fetchMessages
 In order to receive the messageInbox content, you can use the `fetchMessages` method.
