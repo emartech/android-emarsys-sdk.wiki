@@ -717,10 +717,10 @@ Emarsys SDK provides a solution for applicationCode and merchantId change in a c
 
 
 ### 7. Inbox
-> __`Under Development`__
-> Please be aware that the Inbox feature is under development and therefore should not be included in any SDK integration at present. We estimate that we will be able to accept pilot clients for this feature by Q3 2020.
 
 ### 7.1 Device Centric Inbox
+> __`To Be Deprecated`__
+> Please be aware that the Device Centric Inbox feature is planned to be deprecated soon therefore it should not be included in any SDK integration.
 
 #### 7.1.1 fetchNotifications
 In order to receive the inbox content, you can use the `fetchNotifications` method.
