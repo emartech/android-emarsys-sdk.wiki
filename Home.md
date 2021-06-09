@@ -786,7 +786,7 @@ Emarsys.inbox.trackNotificationOpen(notification: Notification, completionListen
 ### 7.2 MessageInbox
 
 User centric inbox solution.
-Emarsys SDK provides a `Message` named model class to make `MessageInbox` information easily accessable.
+Emarsys SDK provides a `Message` named model class to make `MessageInbox` information easily accessible.
 
 ###### Kotlin
 ```kotlin
