@@ -1,5 +1,5 @@
 ## What is Config?
-Emarsys SDK now provides a solution for `applicationCode`, `contactFieldId` and `merchantId` change in a convenient way, without restarting the SDK.
+Emarsys SDK now provides a solution for `applicationCode` and `merchantId` change in a convenient way, without restarting the SDK.
 
 > `Note`
 >
@@ -9,7 +9,7 @@ Emarsys SDK now provides a solution for `applicationCode`, `contactFieldId` and 
 
 > `Note`
 >
-> When `changeApplicationCode` has been called, the SDK will log out the user and a `setContact(contactFieldValue)` must be called again with the correct `contactFieldValue`.
+> When `changeApplicationCode` has been called, the SDK will log out the user and a `setContact(contactFieldId, contactFieldValue)` must be called again with the correct `contactFieldValue` and `contactFieldId`.
 
 
 1. Turn on __Mobile Engage__ feature
@@ -27,10 +27,6 @@ Emarsys SDK now provides a solution for `applicationCode`, `contactFieldId` and 
 3. Use a different `applicationCode`
 
    Change a previously set `applicationCode` to a new one. If there was a pushToken set, the SDK saves it, calls `clearPushToken` before executing the `applicationCode` change and restores the original pushToken for the new `applicationCode`.   
-
-4. Use a different `contactFieldId`
-
-   Change a previously set `contactFieldId`, to use a different contactField for authentication.
    
 #### Use cases of merchantId change
 1. Turn on __Predict__ feature
@@ -58,17 +54,6 @@ Emarsys.getConfig().changeApplicationCode(String applicationCode);
 ###### Kotlin
 ```kotlin
 Emarsys.config.changeApplicationCode(applicationCode: String?, completionListener: CompletionListener? = null)
-```
-
-`contactFieldId` could also be changed in the same pattern, by defining it as a method parameter.
-
-###### Java
-```java
-Emarsys.getConfig().changeApplicationCode(String applicationCode, Int contactFieldId);
-```
-###### Kotlin
-```kotlin
-Emarsys.config.changeApplicationCode(applicationCode: String?, contactFieldId: Int, completionListener: CompletionListener? = null)
 ```
 
 Errors can be handled inside an optional [CompletionListener](./home/#12-completionlistener) added to the method call.

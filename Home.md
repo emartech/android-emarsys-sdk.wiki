@@ -41,15 +41,10 @@
 - [5. DeepLink](#5-deeplink)
     - [5.1 Handle DeepLink tracking](#51-handle-deeplink-tracking)
 - [6. ApplicationCode and merchantId change](#6-ApplicationCode-and-merchantId-change)
-- [7. Inbox](#7-inbox)
-    - [7.1 Device Centric Inbox](#71-device-centric-inbox) 
-        - [7.1.1 fetchNotifications](#711-fetchnotifications)
-        - [7.1.2 resetBadgeCount](#712-resetbadgecount)
-        - [7.1.3 trackNotificationOpen](#713-tracknotificationopen)
-    - [7.2 MessageInbox](#72-messageinbox) 
-        - [7.2.1 fetchMessages](#721-fetchmessages)
-        - [7.2.2 addTag](#722-addtag)
-        - [7.2.3 removeTag](#723-removetag)
+- [7. MessageInbox](#7-messageinbox)
+    - [7.1 fetchMessages](#71-fetchmessages)
+    - [7.2 addTag](#72-addtag)
+    - [7.3 removeTag](#73-removetag)
 - [8. Geofence](#8-geofence)
     - [8.1 enable](#81-enable)
     - [8.2 disable](#82-disable)
@@ -67,13 +62,17 @@ A Sample Application using the Emarsys SDK is available [here](https://github.co
 To configure the SDK, you should do the following in the `onCreate` method in the **application class**:
 > __`Note`__
 >  
-> mobileEngageApplicationCode: is needed if you want to use Mobile Engage features
+> applicationCode: is needed if you want to use Mobile Engage features
 >
-> predictMerchantId: is needed if you want to use Predict features
+> merchantId: is needed if you want to use Predict features
 >
 > inAppEventHandler: is needed if you want to handle user actions on the inApp messages
 >
 > notificationEventHandler: is needed if you want to handle user actions on the push messages
+>
+> silentMessageEventHandler: is needed if you want to handle silent messages
+>
+> onEventActionHandler: is needed if you want to handle onEventActions
 
 ###### Java
 ```java
@@ -86,11 +85,8 @@ public void onCreate() {
 super.onCreate();
     EmarsysConfig config = new EmarsysConfig.Builder()
     .application(this)
-    .mobileEngageApplicationCode(<applicationCode:String?>)
-    .contactFieldId(<contactFieldId: Integer>)
-    .predictMerchantId(<predictMerchantId:String?>)
-    .inAppEventHandler(getInAppEventHandler())
-    .notificationEventHandler(getNotificationEventHandler())
+    .applicationCode(<applicationCode:String?>)
+    .merchantId(<merchantId:String?>)
     .build();
 
     Emarsys.setup(config);
@@ -104,14 +100,10 @@ class SampleApplication: Application() {
 
     override fun onCreate() {
     super.onCreate()
-    val config = EmarsysConfig.Builder()
-    .application(this)
-    .mobileEngageApplicationCode(<applicationCode: String?>)
-    .contactFieldId(<contactFieldId: Integer>)
-    .predictMerchantId(<predictMerchantId:String?>)
-    .inAppEventHandler(getInAppEventHandler())
-    .notificationEventHandler(getNotificationEventHandler())
-    .build()
+    val config = EmarsysConfig(
+        application = this,
+        applicationCode = <applicationCode: String?>,
+        merchantId = <merchantId:String?>)
     Emarsys.setup(config)
     }
 }
@@ -132,17 +124,23 @@ public void onCompleted(@Nullable Throwable errorCause) {
 ```
 
 #### 1.3 setContact
-After the application setup is finished, you can use `setContact` method to identify the user with a `contactFieldValue`. 
+After the application setup is finished, you can use `setContact` method to identify the user with a `contactFieldId` and a `contactFieldValue`. 
 
-Without contact identification all tracked events will be linked to an anonymous contact in Mobile Engage and will rely on visitor cookies in case of Predict. Please note that `contactFieldValue` parameter is required, but the [CompletionListener](#32-completionlistener) is optional.
+Without contact identification all tracked events will be linked to an anonymous contact in Mobile Engage and will rely on visitor cookies in case of Predict. Please note that both parameters are required, but the [CompletionListener](#32-completionlistener) is optional.
 
 ###### Java
 ```java
-Emarsys.setContact(String contactFieldValue, CompletionListener completionListener);
+Emarsys.setContact(
+    Integer contactFieldId,
+    String contactFieldValue,
+    CompletionListener completionListener);
 ```
 ###### Kotlin
 ```kotlin
-Emarsys.setContact(contactFieldValue: String, completionListener: CompletionListener? = null)
+Emarsys.setContact(
+    contactFieldId: Int,
+    contactFieldValue: String,
+    completionListener: CompletionListener? = null)
 ```
 
 #### 1.4 setAuthenticatedContact
@@ -151,19 +149,25 @@ Emarsys.setContact(contactFieldValue: String, completionListener: CompletionList
 >  
 > At the current time Predict does not support authenticating users with Open ID Connect, identifying a contact with `setAuthenticatedContact` will disable the usage of Predict features!
 
-After the application setup is finished, you can use `setAuthenticatedContact` method to identify the user with an `openIdToken`. 
+After the application setup is finished, you can use `setAuthenticatedContact` method to identify the user with an `contactFieldId` and a `openIdToken`. 
 
 More information about Open ID Connect can be found [here](https://github.com/emartech/android-emarsys-sdk/wiki/Open-Id-Authentication).
 
-Without contact identification all tracked events will be linked to an anonymous contact in Mobile Engage and will rely on visitor cookies in case of Predict. Please note that `openIdToken` parameter is required, but the [CompletionListener](#32-completionlistener) is optional.
+Without contact identification all tracked events will be linked to an anonymous contact in Mobile Engage and will rely on visitor cookies in case of Predict. Please note that both parameters are required, but the [CompletionListener](#32-completionlistener) is optional.
 
 ###### Java
 ```java
-Emarsys.setAuthenticatedContact(String openIdToken, CompletionListener completionListener);
+Emarsys.setAuthenticatedContact(
+    Integer contactFieldId,
+    String openIdToken,
+    CompletionListener completionListener);
 ```
 ###### Kotlin
 ```kotlin
-Emarsys.setAuthenticatedContact(openIdToken: String, completionListener: CompletionListener? = null)
+Emarsys.setAuthenticatedContact(
+    contactFieldId: Int,
+    openIdToken: String,
+    completionListener: CompletionListener? = null)
 ```
 
 #### 1.5 clearContact
@@ -379,13 +383,7 @@ In order to react to an event, triggered by the InApp message, you can register 
 
 ###### Java
 ```java
-Emarsys.getInApp().setEventHandler(EventHandler() {
-    
-    @Override
-    public void handleEvent(String eventName, @Nullable JSONObject payload) {
-        ...
-    }
-});
+Emarsys.getInApp().setEventHandler(EventHandler inAppEventHandler);
 ```
 
 ###### Kotlin
@@ -420,9 +418,7 @@ The `onAppEventListener` is a callback for an In-App message event.
 
 ###### Java
 ```java
-inlineInAppView.setOnAppEventListener((<String property>, <JSONObject jsonObject>) -> {
-            ...
-        });
+inlineInAppView.setOnAppEventListener(EventHandler onAppEventListener);
 ```
 ###### Kotlin
 ```kotlin
@@ -563,7 +559,7 @@ With the Emarsys SDK you can ask for `product recommendations` based on differen
 >  
 > `recommendProducts` __is also going to track__ the `value` attached to the `logic` on the backend, so no additional tracking needed when using recommendations!
 
-##### 4.8.1 recommendationLogic
+##### 4.8.1 logic
 
 This is a required parameter of the `recommendProducts` method.
 
@@ -585,7 +581,7 @@ This is a required parameter of the `recommendProducts` method.
 
 You can pass the values to the chosen recommendation logic, but if you leave it empty, the SDK handles it and uses the last tracked values.
 
-##### 4.8.2 recommendationFilters
+##### 4.8.2 filters
 
 This is an optional parameter of the `recommendProducts` method.
 
@@ -711,74 +707,7 @@ override fun onNewIntent(intent:Intent) {
 Emarsys SDK provides a solution for applicationCode and merchantId change in a convenient way without restarting the SDK. Please check our Config [page](https://github.com/emartech/android-emarsys-sdk/wiki/Config "Config") for more information.
 
 
-### 7. Inbox
-
-### 7.1 Device Centric Inbox
-> __`To Be Deprecated`__
-> Please be aware that the Device Centric Inbox feature is planned to be deprecated soon therefore it should not be included in any SDK integration.
-
-#### 7.1.1 fetchNotifications
-In order to receive the inbox content, you can use the `fetchNotifications` method.
-
-###### Java
-```java
-Emarsys.getInbox().fetchNotifications(new ResultListener<Try<NotificationInboxStatus>>() {
-    @Override
-    public void onResult(@NonNull
-    Try<NotificationInboxStatus> result) {
-        if (result.getResult() != null) {
-            NotificationInboxStatus inboxStatus = result.getResult();
-            Log.i(TAG, "Badge count: " + inboxStatus.badgeCount);
-        }
-        if (result.getErrorCause() != null) {
-            Throwable cause = result.getErrorCause();
-            Log.e(TAG, "Error happened: " + cause.getMessage());
-        }
-    }
-});
-```
-
-###### Kotlin
-```kotlin 
-    Emarsys.inbox.fetchNotifications { result ->
-        result.result?.let { inboxStatus ->
-            Log.i(TAG, "Badge count: ${inboxStatus.badgeCount}")
-        }
-        result.errorCause?.let {
-            Log.e(TAG, "Error happened: ${it.message}")
-        }
-    }
-```
-
-#### 7.1.2 resetBadgeCount
-
-When your user opened the application inbox, you might want to reset the unread count (badge). To do so, you can use the `resetBadgeCount` method with an optional [CompletionListener](#12-completionlistener).
-
-###### Java
-```java
-Emarsys.getInbox().resetBadgeCount(CompletionListener completionListener);
-```
-
-###### Kotlin
-```kotlin
-Emarsys.inbox.resetBadgeCount(completionListener: CompletionListener? = null)
-```
-
-#### 7.1.3 trackNotificationOpen
-
-To track the notification opens in inbox, use the following `trackNotificationOpen` method, where the `notification` that is being viewed is required, but the [CompletionListener](#12-completionlistener) is optional.
-
-###### Java
-```java
-Emarsys.getInbox().trackNotificationOpen(Notification notification, CompletionListener completionListener);
-```
-
-###### Kotlin
-```kotlin
-Emarsys.inbox.trackNotificationOpen(notification: Notification, completionListener: CompletionListener? = null)
-```
-
-### 7.2 MessageInbox
+### 7. MessageInbox
 
 User centric inbox solution.
 Emarsys SDK provides a `Message` named model class to make `MessageInbox` information easily accessible.
@@ -836,7 +765,7 @@ data class OpenExternalUrlActionModel(
 
 The description of the supported actions are available [here](https://github.com/emartech/android-emarsys-sdk/wiki/Actions).
 
-#### 7.2.1 fetchMessages
+#### 7.1 fetchMessages
 In order to receive the messageInbox content, you can use the `fetchMessages` method.
 ###### Java
 ```java
@@ -865,7 +794,7 @@ Emarsys.messageInbox.fetchMessages {
 }
 ```
 
-#### 7.2.2 addTag
+#### 7.2 addTag
 To label a message with a tag, you can use `addTag` method. (for example: "READ", "SEEN" etc)
 ###### Java
 ```java
@@ -876,7 +805,7 @@ Emarsys.getMessageInbox().addTag(String tag, String messageId, CompletionListene
 Emarsys.messageInbox.addTag(tag: String, message: String, completionListener: CompletionListener? = null);
 ```
 
-#### 7.2.3 removeTag
+#### 7.3 removeTag
 To remove a label from a message, you can use `removeTag` method.
 ###### Java
 ```java
@@ -894,6 +823,7 @@ Emarsys.messageInbox.removeTag(tag: String, message: String, completionListener:
  
 > `Note` The Geofence feature is still in pilot phase, please only use it if you have a pilot service order in place! If you would like to use the feature please contact your CSM @ Emarsys.
 
+> `Important Note:` Geofencing is disabled on devices, that does not have Google Play Services!
 
 Geofence makes it available to trigger certain actions based on the users location. When the user enters a predefined region 
 (represented by latitude, longitude and radius) EmarsysSDK fires a customEvent which can trigger an action, for example a push notification. 

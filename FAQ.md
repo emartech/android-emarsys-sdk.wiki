@@ -1,4 +1,4 @@
-#### Contents
+### Contents
 - [When do we increase the minimum Android version required for the SDK?](#when-do-we-increase-the-minimum-android-version-required-for-the-SDK)
 - [Which version of the SDK do we support?](#which-version-of-the-SDK-do-we-support)
 - [Can the Emarsys Mobile SDK be integrated with React Native apps?](#can-the-Emarsys-Mobile-SDK-be-integrated-with-React-Native-apps)
@@ -11,9 +11,10 @@
 - [What happens with the SDK events when the device is offline?](#What-happens-with-the-SDK-events-when-the-device-is-offline)
 - [What data is collected automatically by the Emarsys SDK?](https://github.com/emartech/android-emarsys-sdk/wiki/FAQ#what-data-is-collected-automatically-by-the-emarsys-sdk)
 - [Emarsys SDK uses an other version of Kotlin than my Application, should I be concerned?](#emarsys-sdk-uses-an-other-version-of-kotlin-than-my-application-should-i-be-concerned)
+- [Emarsys SDK forces my app to use Java 1.8, isn't this a problem?](emarsys-sdk-forces-my-app-to-use-java-18-isnt-this-a-problem)
 
 
-#### When do we increase the minimum Android version required for the SDK?
+### When do we increase the minimum Android version required for the SDK?
 
 Trying to support reaching a large portion of the Android device base while also increasing the quality and efficiency of the SDK by incorporating newer and newer platform features is a delicate balancing act. We track our own SDK user base and if the share of a given API level falls below 3%, we may increase the minimum API level and cease supporting devices running an API level having less than 3% share. When this happens we issue a notice at least 3 month in advance about the planned change in platform support. To be transparent, we publish updates of the device level statistics from our user base here.
 
@@ -39,14 +40,14 @@ Android version distribution:
 | 4.4.4	| -     | -     | -     | 0.34% |
 | 4.4.2 | -     | -     | 0.10% | 0.48% |
 
-#### Which version of the SDK do we support?
+### Which version of the SDK do we support?
 
 We only offer support for the latest version of the SDK. If you run an earlier version of the SDK and report a bug, we will fix the bug only if it is still reproducible with the latest SDK version and ask you to upgrade to the newest version when released with the bug fix. In order to minimise disturbance when upgrading to a new version, we have a comprehensive regression test suite and we do our utmost best to maintain backward compatibility. In the rare case when maintaining backward compatibility is not possible, we will provide clear indication of the functionality impacted and suggestions to mitigate the problem.
 
-#### Can the Emarsys Mobile SDK be integrated with React Native apps?
+### Can the Emarsys Mobile SDK be integrated with React Native apps?
 As React Native gives good support for building wrappers around platform native SDKs, using our Emarsys Mobile SDK in this way is doable, and we have an example repository [here](https://github.com/emartech/react-native-emarsys-sdk) but we can not currently offer help to debug problems specific to using the Emarsys Mobile SDK in React Native applications.
 
-#### The Firebase dependencies are outdated in the Emarsys SDK.  When will you release a new version with up-to-date dependencies?
+### The Firebase dependencies are outdated in the Emarsys SDK.  When will you release a new version with up-to-date dependencies?
 
 We are trying our best to keep our dependencies up-to-date by periodically releasing new SDK versions with updated dependency versions.
 
@@ -66,9 +67,9 @@ dependencies {
  }
 ```
 
-#### The default `EmarsysMessagingService` that ships with the Emarsys SDK does not suite our requirements, we need extra features. How can these features be included in the service?
+### The default `EmarsysFirebaseMessagingService` or `EmarsysHuaweiMessagingService` that ships with the Emarsys SDK does not suite our requirements, we need extra features. How can these features be included in the service?
 
-The main purpose of the default FCM services in the SDK is to provide an implementation that works for you out of the box when integrating the SDK. We try to keep the services generic so that they suite the default use cases of our customers. If you have special requirements, we suggest implementing your own Firebase services based on our default implementation. When implementing your own FCM service, make sure to handle messageOpens correctly.
+The main purpose of the default FCM and HMS services in the SDK are to provide an implementation that works for you out of the box when integrating the SDK. We try to keep the services generic so that they suite the default use cases of our customers. If you have special requirements, we suggest implementing your own messaging service based on our default implementation. When implementing your own messaging service, make sure to handle messageOpens correctly.
 
 Here is a detailed example of how your implementation should look like:
 ```java
@@ -102,35 +103,47 @@ In addition make sure that in `AndroidManifest.xml` you register your own custom
 
 
 
-#### I get a 'Could not find firebase-core' error in gradle when trying to integrate the SDK
+### I get a 'Could not find firebase-core' error in gradle when trying to integrate the SDK
 
 This is not a Emarsys, but a Firebase issue, consult the Firebase [documentation](https://firebase.google.com/docs/cloud-messaging/android/client "FCM Documentation") to solve the problem.
 
 
-#### Push messages don't arrive to the device
+### Push messages don't arrive to the device
 
-Did you download `google-services.json`? If not please follow the Firebase [documentation](https://firebase.google.com/docs/cloud-messaging/android/client "FCM Documentation") to setup your app with Firebase first.
-Make sure the connection to Firebase is not limited by company firewall rules.
-Make sure you see push tokens in your SDK Logs inside Mobile Engage UI
+Did you download `google-services.json/agconnect-services.json`? If not please follow the corresponding Firebase [documentation](https://firebase.google.com/docs/cloud-messaging/android/client "FCM Documentation") or Huawei Push Kit [documentation](https://developer.huawei.com/consumer/en/doc/development/HMSCore-Guides/service-introduction-0000001050040060 "Huawei Push Kit Integration Guide") to setup your app with a messaging service first.
+Make sure the connection to Firebase / Hms is not limited by company firewall rules.
+Make sure you see push tokens in your SDK Logs inside Mobile Engage UI.
 
 
-#### Missing Push tokens
+### Missing Push tokens
 Make sure you registered our `EmarsysMessagingService` in your `AndroidManifest.xml`.
 
 
-#### Missing messageOpen events
+### Missing messageOpen events
 Make sure you registered our `EmarsysMessagingService` in your `AndroidManifest.xml`.
 
-#### What happens with the SDK events when the device is offline?
+### What happens with the SDK events when the device is offline?
 Emarsys SDK features an offline queue. All SDK events including e.g. logins, logouts, custom events, Predict related view and click events and requests enter this queue first. As long as the device is online, this queue is processed and events get sent to the backend continuously. While the device is offline, the queue stores the SDK events temporarily and when the SDK detects that network connectivity is back, it restarts the event sending. The events stay in the queue until response from the server is received, so the SDK can resend events in case a network error or a timeout occurs during sending or the server responds with a recoverable error code. If the server responds with a non-recoverable error code, e.g. authentication failure, the event is discarded.
 
-#### What data is collected automatically by the Emarsys SDK?
+### What data is collected automatically by the Emarsys SDK?
 Please find it [here](https://github.com/emartech/android-emarsys-sdk/wiki/Data-flows-in-the-SDK)
 
-#### Emarsys SDK uses an other version of Kotlin than my application, should I be concerned?
-In case your application uses Kotlin 1.3, while Emarsys SDK uses Kotlin 1.4 once your application is built your binary will contain both versions of Kotlin.
-In this case the Emarsys SDK is using Kotlin 1.4, while your own application is using Kotlin 1.3. 
+### Emarsys SDK uses an other version of Kotlin than my application, should I be concerned?
+In case your application uses an older Kotlin, while Emarsys SDK uses a newer one once your application is built your binary will contain both versions of Kotlin.
+In this case the Emarsys SDK is using the newer, while your own application is using Kotlin the older. 
 
 The same rule applies to patch version differences on any other dependencies as well. 
 
 We generally update all the SDK dependencies to the latest available backward compatible version at the time of every new SDK release. This is to ensure that the Emarsys SDK always uses the latest, most stable, most up-to-date version available of all its dependencies.
+
+### Emarsys SDK forces my app to use Java 1.8, isn't this a problem?
+From Kotlin 1.5.x, it forces the app to use java 1.8 sourceCompatibility. If you still don't use this Kotlin version, or using Java ≤ 1.8, add this snipplet to yout build.gradle:
+```groovy
+compileOptions {
+    sourceCompatibility JavaVersion.VERSION_1_8
+    targetCompatibility JavaVersion.VERSION_1_8
+}
+kotlinOptions {
+    jvmTarget = JavaVersion.VERSION_1_8
+}
+```
