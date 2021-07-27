@@ -11,7 +11,7 @@
 - [What happens with the SDK events when the device is offline?](#What-happens-with-the-SDK-events-when-the-device-is-offline)
 - [What data is collected automatically by the Emarsys SDK?](https://github.com/emartech/android-emarsys-sdk/wiki/FAQ#what-data-is-collected-automatically-by-the-emarsys-sdk)
 - [Emarsys SDK uses an other version of Kotlin than my Application, should I be concerned?](#emarsys-sdk-uses-an-other-version-of-kotlin-than-my-application-should-i-be-concerned)
-- [Emarsys SDK forces my app to use Java 1.8, isn't this a problem?](emarsys-sdk-forces-my-app-to-use-java-18-isnt-this-a-problem)
+- [Emarsys SDK forces my app to use Java 1.8, isn't this a problem?](https://github.com/emartech/android-emarsys-sdk/wiki/FAQ#emarsys-sdk-forces-my-app-to-use-java-18-isnt-this-a-problem)
 
 
 ### When do we increase the minimum Android version required for the SDK?
