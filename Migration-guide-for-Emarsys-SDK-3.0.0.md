@@ -52,7 +52,7 @@ This also means that all Kotlin lambda-based methods have been removed from our 
 
 EmarsysConfig got support for a constructor with default named parameters for a more convenient Kotlin experience. Java users should still use our Builder-based solution.
 
-The Builder has been also modified mobileEngageApplicationCode was renamed to applicationCode while predictMerchantId is now merchantId. We have also moved the contactFieldId from the setup to the setContact call.
+The Builder has been also modified, mobileEngageApplicationCode was renamed to applicationCode while predictMerchantId is now called merchantId. We have also moved the contactFieldId from the setup to the setContact call.
 
 Also, all the deprecated methods have been removed from our Config-like setters for our EventHandlers.
 
