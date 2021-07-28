@@ -111,7 +111,7 @@ This is not a Emarsys, but a Firebase issue, consult the Firebase [documentation
 ### Push messages don't arrive to the device
 
 Did you download `google-services.json/agconnect-services.json`? If not please follow the corresponding Firebase [documentation](https://firebase.google.com/docs/cloud-messaging/android/client "FCM Documentation") or Huawei Push Kit [documentation](https://developer.huawei.com/consumer/en/doc/development/HMSCore-Guides/service-introduction-0000001050040060 "Huawei Push Kit Integration Guide") to setup your app with a messaging service first.
-Make sure the connection to Firebase / Hms is not limited by company firewall rules.
+Make sure the connection to Firebase / HMS is not limited by company firewall rules.
 Make sure you see push tokens in your SDK Logs inside Mobile Engage UI.
 
 
