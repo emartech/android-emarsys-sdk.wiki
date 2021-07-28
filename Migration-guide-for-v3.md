@@ -157,6 +157,24 @@ For information abot the Huawei integration, please check the [related pharagrap
 
 Emarsys.push.onMessageOpen has been removed since creating a MessagingService and calling into our EmarsysFirebaseMessagingServiceUtils was already the recommended solution for a while now to intercept incoming push messages, while tracking is automatically handled by the SDK.
 
+### changeApplicationCode
+
+> __`Note`__
+>  
+> `changeApplicationCode(<applicationCode: String>, <contactFieldId: Int>)` and `changeApplicationCode(<applicationCode: String>, <contactFieldId: Int>, <completionListener: CompletionListener>)` method has been removed
+
+We simplified the `changeApplicationCode` by removing the methods with the `contactFieldId`. `contactFieldId` is now part of the `setContact`.
+
+#### Java
+```java
+Emarsys.getConfig().changeApplicationCode(<applicationCode: String>, <completionListener: CompletionListener> ) 
+```
+#### Kotlin
+```kotlin
+Emarsys.config.changeApplicationCode(<applicationCode: String>) { error in            
+}
+```
+
 ## Inbox
 
 The Device Centric Inbox solution has been discontinued and removed from the SDK but [MessageInbox](https://github.com/emartech/android-emarsys-sdk/wiki#7-messageinbox) can be used instead.
