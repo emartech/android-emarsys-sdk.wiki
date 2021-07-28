@@ -67,7 +67,7 @@ EmarsysConfig(application=application,
 ```java
 EmarsysConfig.Builder()
                 .application(this)
-                .applicationCodeAPP_CODE)
+                .applicationCode(APP_CODE)
                 .sharedSecret(SHARED_SECRET)
                 .sharedPackageNames(SHARED_PACKAGE_NAMES)
                 .enableVerboseConsoleLogging()
