@@ -1,7 +1,8 @@
 ### Contents
 - [When do we increase the minimum Android version required for the SDK?](#when-do-we-increase-the-minimum-android-version-required-for-the-SDK)
 - [Which version of the SDK do we support?](#which-version-of-the-SDK-do-we-support)
-- [Can the Emarsys Mobile SDK be integrated with React Native apps?](#can-the-Emarsys-Mobile-SDK-be-integrated-with-React-Native-apps)
+- [Can the Emarsys SDK be integrated with React Native apps?](#can-the-Emarsys-SDK-be-integrated-with-React-Native-apps)
+- [Can the Emarsys SDK be integrated with Flutter apps?](#can-the-Emarsys-SDK-be-integrated-with-Flutter-apps)
 - [The Firebase dependencies are outdated in the Emarsys SDK. When will you release a new version with up-to-date dependencies?](#the-firebase-dependencies-are-outdated-in-the-emarsys-sdk--when-will-you-release-a-new-version-with-up-to-date-dependencies)
 - [The default EmarsysMessagingService that ships with the Emarsys SDK does not suite our requirements, we need extra features. How can these features be included in the service?](#the-default-emarsysmessagingservice-that-ships-with-the-emarsys-sdk-does-not-suite-our-requirements-we-need-extra-features-how-can-these-features-be-included-in-the-service)
 - [I get a 'Could not find firebase-core' error in gradle when trying to integrate the SDK.](#i-get-a-could-not-find-firebase-core-error-in-gradle-when-trying-to-integrate-the-sdk)
@@ -44,8 +45,11 @@ Android version distribution:
 
 We only offer support for the latest version of the SDK. If you run an earlier version of the SDK and report a bug, we will fix the bug only if it is still reproducible with the latest SDK version and ask you to upgrade to the newest version when released with the bug fix. In order to minimise disturbance when upgrading to a new version, we have a comprehensive regression test suite and we do our utmost best to maintain backward compatibility. In the rare case when maintaining backward compatibility is not possible, we will provide clear indication of the functionality impacted and suggestions to mitigate the problem.
 
-### Can the Emarsys Mobile SDK be integrated with React Native apps?
+### Can the Emarsys SDK be integrated with React Native apps?
 As React Native gives good support for building wrappers around platform native SDKs, using our Emarsys Mobile SDK in this way is doable, and we have an example repository [here](https://github.com/emartech/react-native-emarsys-sdk) but we can not currently offer help to debug problems specific to using the Emarsys Mobile SDK in React Native applications.
+
+### Can the Emarsys SDK be integrated with Flutter apps?
+We offer a [plug-in](https://github.com/emartech/flutter-plugin-for-sap-emarsys-customer-engagement) to use the Emarsys SDK from a Flutter application.
 
 ### The Firebase dependencies are outdated in the Emarsys SDK.  When will you release a new version with up-to-date dependencies?
 
