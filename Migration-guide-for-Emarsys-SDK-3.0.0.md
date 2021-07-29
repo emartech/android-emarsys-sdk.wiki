@@ -118,15 +118,18 @@ We’ve converted our config interfaces to Kotlin. Usage from Java hasn’t chan
 
 ## [setContact](https://github.com/emartech/android-emarsys-sdk/wiki#13-setcontact), [setAuthenticatedContact](https://github.com/emartech/android-emarsys-sdk/wiki#14-setauthenticatedcontact)
 
-With Emarsys SDK 3.0.0 we’ve moved the `contactFieldId` from the setup to the setContact call to give more flexibility into the developer’s hand so the developer can decide what the `contactFieldId` is going to be when the contact needs to be identified and not at the setup where it might be an unknown what type of authentication the user might choose. 
+With Emarsys SDK 3.0.0 we’ve moved the `contactFieldId` from the setup to the `setContact/setAuthenticatedContact` call to give more flexibility into the developer’s hand so the developer can decide what the `contactFieldId` is going to be when the contact needs to be identified and not at the setup where it might be an unknown what type of authentication the user might choose. 
 
-This also means that the old setContact methods are not available anymore. To migrate, please extend the setContact call with the `contactFieldId`, like this:
+This also means that the old `setContact/setAuthenticatedContact` methods are not available anymore. To migrate, please extend the `setContact/setAuthenticatedContact` call with the `contactFieldId`, like this:
 
 ```kotlin
 Emarsys.setContact(<contactFieldId: Int>,
                    <contactFieldValue: String>) {throwable -> {}}
+
+Emarsys.setAuthenticatedContact(<contactFieldId: Int>,
+                                <openIdToken: String>) {throwable -> {}}
 ```
- Also, we renamed `contactId` parameter to `contactFieldValue`.
+ Also, we renamed `contactId` parameter to `contactFieldValue` in the `setContact` method.
 
 ## Push Providers in Emarsys SDK 3.0.0
 
