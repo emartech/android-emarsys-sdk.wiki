@@ -4,7 +4,7 @@
 - [Can the Emarsys SDK be integrated with React Native apps?](#can-the-Emarsys-SDK-be-integrated-with-React-Native-apps)
 - [Can the Emarsys SDK be integrated with Flutter apps?](#can-the-Emarsys-SDK-be-integrated-with-Flutter-apps)
 - [The Firebase dependencies are outdated in the Emarsys SDK. When will you release a new version with up-to-date dependencies?](#the-firebase-dependencies-are-outdated-in-the-emarsys-sdk--when-will-you-release-a-new-version-with-up-to-date-dependencies)
-- [The default EmarsysMessagingService that ships with the Emarsys SDK does not suit our requirements, we need extra features. How can these features be included in the service?](#the-default-emarsysmessagingservice-that-ships-with-the-emarsys-sdk-does-not-suit-our-requirements-we-need-extra-features-how-can-these-features-be-included-in-the-service)
+- [The default EmarsysFirebaseMessagingService or EmarsysHuaweiMessagingService that ships with the Emarsys SDK does not suit our requirements, we need extra features. How can these features be included in the service?](#the-default-emarsysfirebasemessagingservice-or-emarsyshuaweimessagingservice-that-ships-with-the-emarsys-sdk-does-not-suit-our-requirements-we-need-extra-features-how-can-these-features-be-included-in-the-service)
 - [I get a 'Could not find firebase-core' error in gradle when trying to integrate the SDK.](#i-get-a-could-not-find-firebase-core-error-in-gradle-when-trying-to-integrate-the-sdk)
 - [Push messages don't arrive to the device](#push-messages-dont-arrive-to-the-device)
 - [Missing Push tokens](#missing-push-tokens)
