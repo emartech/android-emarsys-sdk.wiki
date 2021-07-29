@@ -120,7 +120,7 @@ Make sure you see push tokens in your SDK Logs inside Mobile Engage UI.
 
 
 ### Missing Push tokens
-Make sure you registered our `EmarsysMessagingService` in your `AndroidManifest.xml`.
+Make sure you registered our `EmarsysFirebaseMessagingService` or `EmarsysHuaweiMessagingService ` in your `AndroidManifest.xml`.
 
 
 ### Missing messageOpen events
