@@ -146,7 +146,7 @@ implementation 'com.emarsys:emarsys-firebase:<latest-version>'
 implementation 'com.emarsys:emarsys-sdk:<latest-version>'
 ```
 
-EmarsysMessagingService is renamed to EmarsysFirebaseMessagingService
+EmarsysMessagingService is renamed to EmarsysFirebaseMessagingService, EmarsysMessagingServiceUtils to EmarsysFirebaseMessagingServiceUtils.
 
 ```xml
 <service android:name="com.emarsys.service.EmarsysFirebaseMessagingService">
@@ -156,7 +156,7 @@ EmarsysMessagingService is renamed to EmarsysFirebaseMessagingService
 </service>
 ```
 ### Huawei
-For information abot the Huawei integration, please check the [related pharagraph](https://github.com/emartech/android-emarsys-sdk#222-huawei) in our readme.
+For information about the Huawei integration, please check the [related pharagraph](https://github.com/emartech/android-emarsys-sdk#222-huawei) in our readme.
 
 ## Push
 
