@@ -66,7 +66,7 @@ EmarsysConfig(application=application,
         merchantId=MERCHANT_ID,
         sharedSecret=SHARED_SECRET,
         sharedPackageNames=SHARED_PACKAGE_NAMES,
-        enableVerboseConsoleLogging=true)
+        verboseConsoleLogging=true)
 ```
 ```java
 EmarsysConfig.Builder()
