@@ -66,7 +66,7 @@ EmarsysConfig(application=application,
         merchantId=MERCHANT_ID,
         sharedSecret=SHARED_SECRET,
         sharedPackageNames=SHARED_PACKAGE_NAMES,
-        verboseConsoleLogging=true)
+        enableVerboseConsoleLogging=true)
 ```
 ```java
 EmarsysConfig.Builder()
@@ -99,7 +99,7 @@ Since the SDK now uses Java 8, these eventHandlers can be set as lambda function
 
 Example in Java:
 ```java
-Emarsys.inapp.setEventHandler((name, payload) -> {});
+Emarsys.inapp.setEventHandler((context, name, payload) -> {});
 ```
 
 ## Config
