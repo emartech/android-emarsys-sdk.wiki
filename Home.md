@@ -211,12 +211,15 @@ If you want to see more logs from the Emarsys SDK, you can call `enableVerboseCo
     .enableVerboseConsoleLogging()
     .build();
 ```
-
+From Kotlin, this can be included as a named parameter in the `EmarsysConfig`:
 ###### Kotlin
 ```kotlin
-    EmarsysConfig.Builder()
-    .enableVerboseConsoleLogging()
-    .build()
+EmarsysConfig(application=application,
+        applicationCode=APP_CODE,
+        merchantId=MERCHANT_ID,
+        sharedSecret=SHARED_SECRET,
+        sharedPackageNames=SHARED_PACKAGE_NAMES,
+        enableVerboseConsoleLogging=true)
 ```
 ### 2. Push
 
