@@ -214,12 +214,12 @@ If you want to see more logs from the Emarsys SDK, you can call `enableVerboseCo
 From Kotlin, this can be included as a named parameter in the `EmarsysConfig`:
 ###### Kotlin
 ```kotlin
-EmarsysConfig(application=application,
-        applicationCode=APP_CODE,
-        merchantId=MERCHANT_ID,
-        sharedSecret=SHARED_SECRET,
-        sharedPackageNames=SHARED_PACKAGE_NAMES,
-        enableVerboseConsoleLogging=true)
+EmarsysConfig(application = application,
+        applicationCode = APP_CODE,
+        merchantId = MERCHANT_ID,
+        sharedSecret = SHARED_SECRET,
+        sharedPackageNames = SHARED_PACKAGE_NAMES,
+        enableVerboseConsoleLogging = true)
 ```
 ### 2. Push
 
@@ -579,7 +579,7 @@ This is a required parameter of the `recommendProducts` method.
 
 > __`Note`__
 >  
-> For more information of the recommender logics, please visit [the official documentation].(https://help.emarsys.com/hc/en-us/articles/115004662189-Web-Recommender-logics "The Official Documentation")
+> For more information on the recommender logics, please visit [the official documentation].(https://help.emarsys.com/hc/en-us/articles/115004662189-Web-Recommender-logics "The Official Documentation")
 
 
 You can pass the values to the chosen recommendation logic, but if you leave it empty, the SDK handles it and uses the last tracked values.
@@ -612,7 +612,7 @@ This is an optional parameter, by default its value is `5`.
 
 This is a required parameter of the `recommendProducts` method.
 
-The SDK is going to retrieve recommended `products` via it's `resultListener`
+The SDK is going to retrieve recommended `products` via its `resultListener`
 
 ###### Java
 ```java
@@ -651,7 +651,7 @@ Emarsys.predict.recommendProducts(RecommendationLogic.category(), listOf(filter)
 
 This is an optional parameter of the `recommendProducts` method.
 
-You can presonalize the recommendation further by setting the `availabilityZones` parameter of the recommendation, to only recommend the locally available products.
+You can personalize the recommendation further by setting the `availabilityZones` parameter of the recommendation, to only recommend the locally available products.
 
 For more information please check the [Emarsys Predict documentation](https://help.emarsys.com/hc/en-us/articles/115004667229-End-user-guides-Web-Recommender-for-localized-websites#using-availability-zones "Emarsys Predict documentation")
 
@@ -829,13 +829,13 @@ Emarsys.messageInbox.removeTag(tag: String, message: String, completionListener:
 > `Important Note:` Geofencing is disabled on devices, that does not have Google Play Services!
 
 Geofence makes it available to trigger certain actions based on the users location. When the user enters a predefined region 
-(represented by latitude, longitude and radius) EmarsysSDK fires a customEvent which can trigger an action, for example a push notification. 
+(represented by latitude, longitude and radius) EmarsysSDK fires a customEvent which can trigger an action, for example, a push notification. 
 This requires permission for background locations from the user.
 
 > `Note`
 >
 > Based on our experiences so far, the accuracy of geofencing is inconsistent and can be different based on device types and the environment of usage.
-> We recommend to use at least 100m of radius, to ensure that the triggers happen.
+> We recommend using at least 100m of radius, to ensure that the triggers happen.
 > Based on the Android documentation only 100 geofences/app can be used, so please be aware that our current geofencing solution only works well when there are no other geofencing solution used by the application.
 
 
@@ -896,7 +896,7 @@ Emarsys.getGeofence().setGeofenceEventHandler(EventHandler geofenceEventHandler)
 Emarsys.geofence.geofenceEventHandler(geofenceEventHandler: EventHandler)
 ```
 #### 8.5 initialEnterTriggerEnabled
-When `initialEnterTriggerEnabled` is `true`, Emarsys SDK will trigger all the affected geofences with Enter type triggers at the moment when the geofence is enabled if the device is already inside that geofence. By default this value is set to `false`.
+When `initialEnterTriggerEnabled` is `true`, Emarsys SDK will trigger all the affected geofences with Enter type triggers at the moment when the geofence is enabled if the device is already inside that geofence. By default, this value is set to `false`.
 ###### Java
 ```java
 Emarsys.getGeofence().setInitialEnterTriggerEnabled(true);
