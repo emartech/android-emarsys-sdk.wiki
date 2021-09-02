@@ -835,17 +835,24 @@ This requires permission for background locations from the user.
 > `Note`
 >
 > Based on our experiences so far, the accuracy of geofencing is inconsistent and can be different based on device types and the environment of usage.
-> We recommend using at least 100m of radius, to ensure that the triggers happen.
+> We recommend adding at least 100m of radius to your geofences, to ensure that the triggers happen.
 > Based on the Android documentation only 100 geofences/app can be used, so please be aware that our current geofencing solution only works well when there are no other geofencing solution used by the application.
 
 
 ### Requirements
 For the location permissions the applications AndroidManifest.xml must be extended with the following permissions:
 ```xml
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 ```
 Make sure that your app is requesting the required permissions from the user. 
+From Android 12, the `ACCESS_FINE_LOCATION` also needs the `ACCESS_COARSE_LOCATION` permission, since the user can now prevent applications from accessing the precise location of the phone. In response to this,
+both `android.permission.ACCESS_COARSE_LOCATION` and `android.permission.ACCESS_FINE_LOCATION` permissions are mandatory for geofences to work.
+
+### Limitations
+
+From Android 12, when the `ACCESS_FINE_LOCATION` permission is granted to the Application, the geofencing will work as before. If only `ACCESS_COARSE_LOCATION` is granted, then we can't guarantee that the geofences will trigger at the correct times.
 
 #### 8.1 enable
 The `enable` method is responsible for the activation of this feature
