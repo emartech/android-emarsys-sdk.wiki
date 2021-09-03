@@ -157,11 +157,12 @@ kotlinOptions {
 ### What data is stored on the device by the Emarsys SDK?
 
 URLSs of the Emarsys Mobile Engage back-end services:
-	-EVENT_SERVICE_URL
-	-CLIENT_SERVICE_URL
-	-MESSAGE_INBOX_SERVICE_URL
-	-DEEPLINK_SERVICE_URL
-	-PREDICT_SERVICE_URL
+
+* EVENT_SERVICE_URL
+* CLIENT_SERVICE_URL
+* MESSAGE_INBOX_SERVICE_URL
+* DEEPLINK_SERVICE_URL
+* PREDICT_SERVICE_URL
 
 The required tokens for the communication with the Emarsys Mobile Engage back-end services:
 	-CONTACT_TOKEN
