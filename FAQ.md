@@ -155,3 +155,25 @@ kotlinOptions {
 ```
 
 ### What data is stored on the device by the Emarsys SDK?
+
+URLSs of the Emarsys Mobile Engage back-end services:
+	EVENT_SERVICE_URL
+	CLIENT_SERVICE_URL
+	MESSAGE_INBOX_SERVICE_URL
+	DEEPLINK_SERVICE_URL
+	PREDICT_SERVICE_URL
+The required tokens for the communication with the Emarsys Mobile Engage back-end services:
+	CONTACT_TOKEN
+	CLIENT_STATE
+	REFRESH_TOKEN
+For the custom event tracking:
+	DEVICE_EVENT_STATE
+Geofence information:
+	GEOFENCE_ENABLED
+	GEOFENCE_INITIAL_ENTER_TRIGGER
+Push token:
+	PUSH_TOKEN
+Hardware details:
+	DEVICE_INFO
+
+If [verboseConsoleLogging](https://github.com/emartech/android-emarsys-sdk/wiki#17-enableverboseconsolelogging) is enabled then all this information is printed out to the console after the setup of the Emarsys SDK.
