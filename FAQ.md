@@ -13,6 +13,7 @@
 - [What data is collected automatically by the Emarsys SDK?](https://github.com/emartech/android-emarsys-sdk/wiki/FAQ#what-data-is-collected-automatically-by-the-emarsys-sdk)
 - [Emarsys SDK uses another version of Kotlin than my Application, should I be concerned?](#emarsys-sdk-uses-an-other-version-of-kotlin-than-my-application-should-i-be-concerned)
 - [Emarsys SDK forces my app to use Java 1.8, isn't this a problem?](https://github.com/emartech/android-emarsys-sdk/wiki/FAQ#emarsys-sdk-forces-my-app-to-use-java-18-isnt-this-a-problem)
+- [What data is stored on the device by the Emarsys SDK](https://github.com/emartech/android-emarsys-sdk/wiki/FAQ#what-data-is-stored-on-the-device-by-the-emarsys-sdk)
 
 
 ### When do we increase the minimum Android version required for the SDK?
@@ -140,6 +141,7 @@ The same rule applies to patch version differences on any other dependencies as 
 
 We generally update all the SDK dependencies to the latest available backward compatible version at the time of every new SDK release. This is to ensure that the Emarsys SDK always uses the latest, most stable, most up-to-date version available of all its dependencies.
 
+
 ### Emarsys SDK forces my app to use Java 1.8, isn't this a problem?
 From Kotlin 1.5.x, it forces the app to use java 1.8 sourceCompatibility. If you still don't use this Kotlin version or using Java ≤ 1.8, add this snippet to yout build.gradle:
 ```groovy
@@ -151,3 +153,5 @@ kotlinOptions {
     jvmTarget = JavaVersion.VERSION_1_8
 }
 ```
+
+### What data is stored on the device by the Emarsys SDK?
