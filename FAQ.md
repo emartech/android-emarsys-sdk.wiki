@@ -187,4 +187,4 @@ Hardware details:
 
 *DEVICE_INFO
 
-By changing the [log level](https://github.com/emartech/ios-emarsys-sdk/wiki#11-initialization) during setup of the SDK all this information can be printed out to the console after the setup of the Emarsys SDK.
+If [verboseConsoleLogging](https://github.com/emartech/android-emarsys-sdk/wiki#17-enableverboseconsolelogging) is enabled then all this information is printed out to the console after the setup of the Emarsys SDK.
