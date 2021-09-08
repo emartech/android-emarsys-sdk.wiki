@@ -20,7 +20,8 @@
     - [3.1 Overlay In-App](#31-overlay-in-app)
         - [3.1.1 pause](#311-pause)
         - [3.1.2 resume](#312-resume)
-        - [3.1.3 setEventHandler](#313-seteventhandler)
+        - [3.1.3 isPaused](#313-ispaused)
+        - [3.1.4 setEventHandler](#314-seteventhandler)
     - [3.2 Inline In-App](#32-inline-in-app)
 - [4. Predict](#4-predict)
     - [4.1 Initialization](#41-initialization)
@@ -380,8 +381,19 @@ Emarsys.getInApp().resume();
 Emarsys.inApp.resume()
 ```
 
-#### 3.1.3 setEventHandler
+#### 3.1.3 isPaused
 
+###### Java
+```java
+boolean isPaused = Emarsys.getInApp().isPaused();
+```
+
+###### Kotlin
+```kotlin
+val isPaused = Emarsys.inApp.isPaused()
+```
+
+#### 3.1.4 setEventHandler
 In order to react to an event, triggered by the InApp message, you can register for it using the `setEventHandler` method.
 
 ###### Java
