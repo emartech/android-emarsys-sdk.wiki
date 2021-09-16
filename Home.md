@@ -50,8 +50,9 @@
     - [8.1 enable](#81-enable)
     - [8.2 disable](#82-disable)
     - [8.3 isEnabled](#83-isenabled)
-    - [8.4 setEventHandler](#84-seteventhandler)
-    - [8.5 initialEnterTriggerEnabled](#85-initialentertriggerenabled)
+    - [8.4 registeredGeofences](#84-registeredGeofences)
+    - [8.5 setEventHandler](#85-seteventhandler)
+    - [8.6 initialEnterTriggerEnabled](#86-initialentertriggerenabled)
 - [9. Testing](#9-testing)
 - [10. On Event Action](#10-on-event-action)
     - [10.1 setOnEventActionEventHandler](#101-setoneventactioneventhandler)
@@ -902,7 +903,20 @@ Emarsys.getGeofence().isEnabled();
 Emarsys.geofence.isEnabled()
 ```
 
-#### 8.4 setEventHandler
+#### 8.4 registeredGeofences
+You can access the registered geofences from the device using the `registeredGeofences` method.
+
+###### Java
+```java
+Emarsys.getGeofence().getRegisteredGeofences();
+```
+
+###### Kotlin
+```kotlin
+Emarsys.geofence.registeredGeofences
+```
+
+#### 8.5 setEventHandler
 In order to react to an event triggered by a geofence, you can register for it using the `setEventHandler` method.
 The eventHandler is a callback for a Geofence event.
 ###### Java
@@ -914,7 +928,7 @@ Emarsys.getGeofence().setGeofenceEventHandler(EventHandler geofenceEventHandler)
 ```kotlin
 Emarsys.geofence.geofenceEventHandler(geofenceEventHandler: EventHandler)
 ```
-#### 8.5 initialEnterTriggerEnabled
+#### 8.6 initialEnterTriggerEnabled
 When `initialEnterTriggerEnabled` is `true`, Emarsys SDK will trigger all the affected geofences with Enter type triggers at the moment when the geofence is enabled if the device is already inside that geofence. By default, this value is set to `false`.
 ###### Java
 ```java
