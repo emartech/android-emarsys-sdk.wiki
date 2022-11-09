@@ -23,6 +23,7 @@
         - [3.1.3 isPaused](#313-ispaused)
         - [3.1.4 setEventHandler](#314-seteventhandler)
     - [3.2 Inline In-App](#32-inline-in-app)
+    - [3.3 Dark mode](#33-dark-mode)
 - [4. Predict](#4-predict)
     - [4.1 Initialization](#41-initialization)
     - [4.2 trackCart](#42-trackcart)
@@ -354,6 +355,7 @@ Emarsys.push.silentNotificationInformationListener(silentNotificationInformation
 ```
 
 ### 3. InApp
+
 #### 3.1 Overlay In-App
 #### 3.1.1 pause
 When a critical activity starts and should not be interrupted by InApp, use `pause` to pause InApp messages.
@@ -472,6 +474,23 @@ inlineInApp.onCloseListener = {
     ...
 }
 ```
+
+#### 3.3 Dark mode
+
+Starting from SDK version 3.3.0 the dark mode for InApp messages (both overlay and inline) is being supported.
+
+* The feature only works on Android API 29 or higher because WebView's dark mode is only supported from Android API 29. 
+
+* The SDK will check the applications current theme and set the WebView's theme accordingly. For this to work you need to add the following item to your application's Theme's style settings xml:
+```xml
+<style name="Theme.AppTheme" parent="Theme.AppCompat.DayNight">
+   <item name="android:forceDarkAllowed">true</item>
+   ...
+```
+This is required for applications targeting Android API levels 29-32.
+
+* In applications targeting Android API 33 or above WebView always sets the content HTML's media query ```prefers-color-scheme``` according to the app's theme attribute ```isLightTheme```, setting it light if the isLightTheme is light or not defined, and dark otherwise. This means that the inApp's dark or light style will automatically match the applications current theme, it is not necessary to set ```isLightTheme``` manually.
+
 
 ### 4 Predict
 
