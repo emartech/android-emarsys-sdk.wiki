@@ -48,13 +48,13 @@ The service has some limitations in its usage.
     </tr>
     <tr>
         <td>Notification panel collapsed</td>
-        <td>Title is one line and it is truncated if too long.  <br/>Body is one line and it is truncated if too long.  <br/>Title length varies between 20 and 55 characters, based on screen density.  <br/>Title and body length varies between 20 and 55 characters, based on screen density.</td>
+        <td>Title is one line and it is truncated if too long.  <br/>Body is one line and it is truncated if too long.  <br/>Title and body length varies between 20 and 55 characters, based on screen density.</td>
         <td>The small image preview is shown center-cropped. <br/> Title is one line and it is truncated if too long. <br/>Body is one line and it is truncated if too long. <br/>Title length varies between 20 and 55 characters, based on screen density. <br/>Title and body length varies between 20 and 55 characters, based on screen density.</td>
     </tr>
     <tr>
         <td>Notification panel expanded</td>
-        <td>Title length varies between 20 and 55 characters, based on screen density. <br/> Body length varies between 200 and 700 characters, based on screen density.</td>
-        <td>The image is shown in larger. The preview image disappears. <br/> Title is one line and it is truncated if too long. <br/>Body is one line and it is truncated if too long. <br/>Title length varies between 20 and 55 characters, based on screen density. <br/>Title and body length varies between 20 and 55 characters, based on screen density.</td>
+        <td>Title length varies between 20 and 80 characters, based on screen density. <br/> Body length varies between 200 and 460 characters, based on screen density.</td>
+        <td>The image is shown in larger. The preview image disappears. <br/> Title is one line and it is truncated if too long. <br/>Body is one line and it is truncated if too long. <br/>Title length varies between 20 and 80 characters, based on screen density. <br/>Body length varies between 20 and 90 characters, based on screen density.</td>
     </tr>
     <tr>
         <td>Lockscreen</td>
@@ -66,6 +66,10 @@ The service has some limitations in its usage.
         </td>
     </tr>
 </table>
+
+> __`Note`__
+>  
+>  The notification will crop text if longer, no scrolling.
 
 ### Images
 Keep images between 800 and 1,038 px wide.
