@@ -104,7 +104,8 @@ Emarsys.getConfig().getContactFieldId();
 Emarsys.config.contactFieldId
 ```
 
-#### hardwareId (Deprecated)
+#### hardwareId
+__`Deprecated`__ Please use clientId instead
 
 Provides what is the actual `clientId` used by the SDK. It is deprecated, please use clientId instead.
 ###### Java
