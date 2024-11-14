@@ -104,9 +104,9 @@ Emarsys.getConfig().getContactFieldId();
 Emarsys.config.contactFieldId
 ```
 
-#### hardwareId
+#### hardwareId (Deprecated)
 
-Provides what is the actual `hardwareId` used by the SDK.
+Provides what is the actual `clientId` used by the SDK. It is deprecated, please use clientId instead.
 ###### Java
 ```java
 Emarsys.getConfig().getHardwareId();
@@ -114,6 +114,18 @@ Emarsys.getConfig().getHardwareId();
 ###### Kotlin
 ```kotlin
 Emarsys.config.hardwareId
+```
+
+#### clientId
+
+Provides what is the actual `clientId` used by the SDK.
+###### Java
+```java
+Emarsys.getConfig().getClientId();
+```
+###### Kotlin
+```kotlin
+Emarsys.config.clientId
 ```
 
 #### language
