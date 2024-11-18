@@ -25,7 +25,7 @@ The following list contains the most frequently used expressions in Mobile Engag
 #### Event
  An event in Mobile Engage is a message, sent from the mobile app. It consists of information about the device, the app and a certain operation completed in the app.
 
-#### Client Id
+#### hardwareID (soon to be clientID)
  A unique string to identify the SDK instance. It is being generated at the first app start.
 
  The Client Ids are stored in the Mobile Engage database, which means that they are not available in any contact fields of the Emarsys database.
