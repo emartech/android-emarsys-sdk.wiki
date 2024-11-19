@@ -3,7 +3,7 @@
 - [Emarsys contact field/custom field](#emarsys-contact-fieldcustom-field)
 - [Emarsys contact ID](#emarsys-contact-id)
 - [Event](#event)
-- [HardwareID](#hardwareID (soon to be clientID))
+- [HardwareID](#hardwareid-soon-to-be-clientid)
 - [Mobile Engage database](#mobile-engage-database)
 - [OS version](#os-version)
 - [Platform](#platform)
