@@ -1,6 +1,7 @@
 
 ### Automatically tracked by the SDK
 
+#### Emarsys does not identify or link users across customer databases and apps using parameters tracked by the SDK, or otherwise.
 
 *   Refresh contact token
     *   refreshToken  - String
