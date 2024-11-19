@@ -26,9 +26,19 @@ The following list contains the most frequently used expressions in Mobile Engag
  An event in Mobile Engage is a message, sent from the mobile app. It consists of information about the device, the app and a certain operation completed in the app.
 
 #### hardwareID (soon to be clientID)
- A unique string to identify the SDK instance. It is being generated at the first app start.
 
- The Client Ids are stored in the Mobile Engage database, which means that they are not available in any contact fields of the Emarsys database.
+We will be renaming the hardwareID parameter in our SDK to clientID.
+The hardwareID, to be renamed clientID, is an 8-character alphanumeric string generated when the SDK is first initialised.
+
+It does not identify individual users and is used only for SDK functionalities and session management.
+
+iOS:
+- The hardwareID is stored in the Keychain as a local value and does not sync with iCloud.  
+- Different apps using our SDK generate a distinct hardwareID on the same device.  
+- Stays consistent between sessions unless the device is reset to factory settings, or the OS is reinstalled. 
+
+Android:
+- A new hardwareID is generated each time the app is downloaded.
 
  If the `setContact` call contains the `contact_field_value` key, Mobile Engage connects the Emarsys contacts to the devices. Also, if the `clientId` is known, the individual push tokens can be searched for at the __Users__ menu item on the __Apps__ tab of the __Mobile Engage__ interface.
 
