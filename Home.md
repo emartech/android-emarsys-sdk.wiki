@@ -854,10 +854,6 @@ Emarsys.messageInbox.removeTag(tag: String, message: String, completionListener:
 
 ### 8. Geofence
 
-### PILOT VERSION
- 
-> `Note` The Geofence feature is still in pilot phase, please only use it if you have a pilot service order in place! If you would like to use the feature please contact your CSM @ Emarsys.
-
 > `Important Note:` Geofencing is disabled on devices, that does not have Google Play Services!
 
 Geofence makes it available to trigger certain actions based on the users location. When the user enters a predefined region 
