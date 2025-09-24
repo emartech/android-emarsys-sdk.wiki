@@ -1,10 +1,4 @@
 ## Shared Hardware Id
-> __`Note`__
->  
-> The development of this feature is in progress, please do not use it in production releases!
->
-> Shared Hardware Id is enabled from SDK version 2.12
-
 
 ## What is shared hardware id?
 From 2.12.0 Emarsys SDK provides a solution to share the hardware identifier between your applications, that has Emarsys SDK integrated.
